@@ -1,0 +1,53 @@
+"""%TITLE%. A design of your own for the CV studio build tool.
+
+Brief (edit as the design settles; this is the record of what it is for and why):
+  feel:      %FEEL%
+  layout:    name and contact on top, profile, a row of figures, jobs on the left, a side column on the right
+  type:      Literata for text; set the display face in assets/%KEY%.css
+  colour:    one accent on the paper; see the variables at the top of assets/%KEY%.css
+  photo:     round portrait beside the name; hidden with the Photo toggle
+Styles: assets/%KEY%.css. How the pieces fit together: tools/cv-design/references/plugin-api.md.
+"""
+
+
+def register(cv):
+    cv.add_design(
+        "%KEY%", "%TITLE%",
+        lambda m, brk: design(cv, m, brk),
+        # fonts=[("Family name", "400", "file.woff2")],   # woff2 files in bank/assets/fonts/display/, open licences only
+    )
+
+
+def design(cv, m, brk):
+    """Return the sheets: one string per A4 page. `brk` is the index of the last role on page 1 (None for one page)."""
+    L = m["labels"]
+    first, second = cv._split(m, brk)
+
+    def sec(label, body, hid):
+        return f'<section class="@@-sec" aria-labelledby="{hid}"><h2 class="@@-h" id="{hid}">{label}</h2>{body}</section>'
+
+    def exp(roles, hid, cont=False):
+        if not roles:
+            return ""
+        label = cv.esc(L["experience"]) + (' <span class="@@-cont">continued</span>' if cont else "")
+        return sec(label, "".join(cv._role_box(r) for r in roles), hid)
+
+    avatar = cv._avatar(m, "@@-photo")
+    status = f'<p class="@@-status">{m["status"]}</p>' if m["status"] else ""
+    head = (f'<header class="@@-head">{avatar}<div><h1 class="@@-name">{cv.esc(m["b"]["name"])}</h1>'
+            f'<p class="@@-title">{m["headline"]}</p><p class="contact">{m["contact"]}</p>{status}</div></header>')
+    profile = sec(cv.esc(L["profile"]), f'<p class="@@-profile">{m["profile"]}</p>', "@@-h-profile")
+    figures = ('<ul class="@@-figures">' + "".join(
+        f'<li><span class="v">{v}</span><span class="l">{l}</span></li>' for v, l in m["numbers"]) + "</ul>") if m["numbers"] else ""
+
+    skills = sec(cv.esc(L["skills"]), f'<dl class="@@-facts">{cv._fact_rows(m["skills"])}</dl>', "@@-h-skills") if m["skills"] else ""
+    edu = sec(cv.esc(L["education"]), f'<div class="@@-edu">{cv._edu(m)}</div>', "@@-h-edu")
+    extras = "".join(sec(cv.esc(k), f"<p>{v}</p>", f"@@-h-x{i}") for i, (k, v) in enumerate(m["extras"]))
+
+    def cols(main, side):
+        return f'<div class="@@-cols"><div class="@@-main">{main}</div><aside class="@@-side">{side}</aside></div>'
+
+    if m["pages"] < 2:
+        return [head + profile + figures + cols(exp(first, "@@-h-exp"), skills + edu + extras)]
+    return [head + profile + figures + cols(exp(first, "@@-h-exp"), skills) + cv._foot(m, 1),
+            cols(exp(second, "@@-h-exp2", cont=True), edu + extras) + cv._foot(m, 2)]

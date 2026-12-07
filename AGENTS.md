@@ -1,6 +1,6 @@
 # CV studio: instructions for agents
 
-This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in four designs. Nothing a recruiter sees is written by hand. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers); the tool is meant to be used with a real bank in its place.
+This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in several designs (blueprint, cards, newspaper, scrapbook, plain, and any you add). Nothing a recruiter sees is written by hand. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers); the tool is meant to be used with a real bank in its place.
 
 ## Where things are
 
@@ -10,11 +10,12 @@ This repository builds a CV from an achievement bank. One bank holds every fact;
 | `bank/recipes/*.yaml` | One recipe per CV version. |
 | `bank/jobs/*.md` | Job descriptions: the ones versions were tailored to and the ones collected for reviews. |
 | `bank/assets/` | Fonts, the optional portrait, optional contact icons. |
-| `tools/cv-tailor/` | The `cv-tailor` skill: `SKILL.md`, `references/`, the build tool `scripts/build_cv.py`, CSS in `assets/`. |
+| `tools/cv-tailor/` | The `cv-tailor` skill: `SKILL.md`, `references/`, the build tool `scripts/build_cv.py`, CSS in `assets/`, designs of your own in `designs/`. |
+| `tools/cv-design/` | The `cv-design` skill: make or restyle a design by iterating over design features and the feel the person wants. `SKILL.md`, `references/`, and the scripts `new_design.py`, `preview.py`, `palette.py`. |
 | `artifacts/cvs/` | Generated site and PDFs, committed. `<recipe>/<design>/<First>-<Last>-CV.pdf`. Never edit by hand. |
 | `docs/approach.md` | How the system works and why. |
 
-The skill is linked at `.omp/skills/cv-tailor` and `.claude/skills/cv-tailor`, so it loads as `cv-tailor` in both tools.
+The skills are linked at `.omp/skills/` and `.claude/skills/`, so they load as `cv-tailor` and `cv-design` in both tools.
 
 ## When someone brings a job
 
@@ -27,6 +28,10 @@ Read `tools/cv-tailor/SKILL.md` and follow Workflow A. `tools/cv-tailor/referenc
 5. Build, fix the fit, report coverage, and ask at most five questions, each tied to a CV line.
 
 To change or add a fact, follow Workflow B in the skill: edit the bank, never a rendered CV.
+
+## When someone wants their own design
+
+Read `tools/cv-design/SKILL.md` and follow its loop: interview for the feel in at most three short rounds, turn it into the fourteen design features, scaffold with `new_design.py`, fix the colours with `palette.py`, and iterate with `preview.py` pictures, changing at most three features a round. A design changes how the CV looks, never what it says; it lives in `tools/cv-tailor/designs/<key>.py` and `assets/<key>.css` and is not allowed to edit `build_cv.py` or a rendered file. Run the skill's gates (fit, real text, contrast, photo toggle, phone, fonts) before calling it done.
 
 ## Commands
 

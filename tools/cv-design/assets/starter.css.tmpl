@@ -1,0 +1,63 @@
+/* %TITLE%. Every rule is scoped under .d-%KEY%; the variables are set there too, so nothing leaks to other designs.
+ * Replace the colours with a palette that suits the feel: tools/cv-design/scripts/palette.py finds accents that work
+ * with your paper and checks their contrast. Text must reach 4.5:1 on whatever it sits on. */
+
+.d-%KEY% {
+  --@@-paper: oklch(98% 0.006 90);
+  --@@-ink: oklch(24% 0.02 260);
+  --@@-muted: oklch(46% 0.02 260);
+  --@@-accent: oklch(46% 0.12 250);
+  --@@-soft: oklch(94% 0.025 250);
+  --@@-rule: oklch(86% 0.01 90);
+  --@@-side-w: 56mm;
+}
+.d-%KEY% .sheet { background: var(--@@-paper); color: var(--@@-ink); padding: 12mm 14mm 9mm; }
+.d-%KEY% h1, .d-%KEY% h2, .d-%KEY% h3, .d-%KEY% strong { color: var(--@@-ink); }
+.d-%KEY% .context, .d-%KEY% .scope, .d-%KEY% .pos { max-width: none; }
+.d-%KEY% .context, .d-%KEY% .yr, .d-%KEY% .r-when { color: var(--@@-muted); }
+
+/* head */
+.d-%KEY% .@@-head { display: flex; gap: 6mm; align-items: center; padding-bottom: 4mm; border-bottom: 1.2pt solid var(--@@-accent); }
+.d-%KEY% .@@-head > div { min-width: 0; flex: 1; }
+.ph-none .d-%KEY% .@@-photo { display: none; }
+.d-%KEY% .@@-photo { width: 24mm; height: 24mm; flex: none; border-radius: 50%; object-fit: cover; }
+.d-%KEY% .@@-name { font-family: var(--font-display); font-weight: 400; font-size: 28pt; line-height: 1.05; color: var(--@@-accent); }
+.d-%KEY% .@@-title { margin-top: 1.4mm; font-size: 11pt; }
+.d-%KEY% .contact, .d-%KEY% .contact a { color: var(--@@-ink); }
+.d-%KEY% .ic { color: var(--@@-accent); }
+.d-%KEY% .@@-status { display: inline-block; margin-top: 2.4mm; padding: 0.5mm 2.8mm; border-radius: 999px; background: var(--@@-soft); color: var(--@@-accent); font-weight: 700; font-size: var(--text-small); }
+
+/* profile and figures */
+.d-%KEY% .@@-profile { margin-top: 1.6mm; font-size: 9.6pt; line-height: 1.45; }
+.d-%KEY% .@@-figures { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4mm; margin: 4mm 0 0; padding: 3mm 0; border-block: 0.6pt solid var(--@@-rule); }
+.d-%KEY% .@@-figures .v { display: block; font-family: var(--font-display); font-size: 17pt; line-height: 1; color: var(--@@-accent); }
+.d-%KEY% .@@-figures .l { display: block; margin-top: 0.8mm; font-size: 7.8pt; line-height: 1.25; color: var(--@@-muted); }
+
+/* body: jobs left, side column right. Never let a column shrink below its content: a page that is too full must
+   overflow so the fit check sees it. */
+.d-%KEY% .@@-cols { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--@@-side-w); column-gap: 9mm; margin-top: 4mm; }
+.d-%KEY% .@@-main, .d-%KEY% .@@-side { min-width: 0; }
+.d-%KEY% .@@-sec + .@@-sec { margin-top: 4.4mm; }
+.d-%KEY% .@@-h { margin: 0 0 1.8mm; padding-bottom: 1mm; border-bottom: 0.8pt solid var(--@@-rule); font-size: 10.6pt; color: var(--@@-accent); }
+.d-%KEY% .@@-cont { font-size: 0.65em; font-weight: 400; color: var(--@@-muted); }
+.d-%KEY% .r { padding: 2mm 0 1.6mm; }
+.d-%KEY% .r + .r { border-top: 0.5pt solid var(--@@-rule); }
+.d-%KEY% .r li::before { color: var(--@@-accent); }
+.d-%KEY% .group { color: var(--@@-accent); }
+.d-%KEY% .@@-facts dt { margin-top: 1.8mm; font-weight: 700; }
+.d-%KEY% .@@-facts dd { margin: 0.2mm 0 0; font-size: 8.4pt; line-height: 1.38; }
+.d-%KEY% .@@-edu p, .d-%KEY% .@@-side p { font-size: 8.4pt; line-height: 1.38; }
+.d-%KEY% .@@-edu p + p { margin-top: 1.6mm; }
+.d-%KEY% .foot { margin-top: auto; color: var(--@@-muted); }
+
+/* Narrow screens (a phone, a tablet in portrait): print sizes scaled by 1.4 as one, grids stacked, a job that continues
+   on page 2 reads on without a second heading. */
+@media screen and (max-width: 235mm) {
+  .d-%KEY% { --z: 1.4; --text-body: 9.15pt; --text-small: 8.2pt; --text-role: 10.2pt; --text-section: 11pt; --text-title: 12pt; }
+  .d-%KEY% .sheet { zoom: 1.4; font-size: 9.15pt; }   /* the page's own size: the body's is a screen size here, and zoom would enlarge it */
+  .d-%KEY% .@@-cols { grid-template-columns: minmax(0, 1fr); row-gap: 5mm; }
+  .d-%KEY% .@@-head { flex-direction: column; align-items: flex-start; }
+  .d-%KEY% .@@-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-%KEY% .r.cont > .r-head { display: none; }
+  .d-%KEY% .r.cont > ul { margin-top: 0; }
+}

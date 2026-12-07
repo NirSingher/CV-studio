@@ -1,0 +1,32 @@
+# Design features
+
+Fourteen decisions make a design. Choose a value for each, put them in one table, show it to the person, then build. "Knob" says where the decision lives in a design of your own; the files are `designs/<key>.py` (structure) and `assets/<key>.css` (look). The existing designs show each option at work: `scrapbook` (`designs/scrapbook.py`, `assets/scrapbook.css`), blueprint and cards (`design_blueprint`, `design_cards` in `build_cv.py`, `assets/designs.css`), the newspaper (`assets/news.css`), plain (`assets/cv.css`).
+
+| # | Feature | Options | Knob | Watch for |
+|---|---|---|---|---|
+| 1 | **Reader and medium** | printed or PDF read by a person; a screen; an applicant tracking system (use `plain`, not your design) | the brief; the gates | A design for people can be two columns; a portal needs one column in reading order |
+| 2 | **Page structure** | one column; main column plus a side column (left or right); a framed grid; a stack of cards; a header band | the `cols()` grid in `design()`, `grid-template-columns` in CSS | Page 2 continues page 1: the side column often swaps content (skills on page 1, education and figures on page 2) |
+| 3 | **Header and name** | plain upright name; large display face; hand-lettered outlines (`cv.name_svg`, one colour or `colors=[…]` per glyph); a greeting line; a kicker line | `.name` rules; `cv.name_svg(font, [name], angle=…, jitter=…, colors=…)` | The lettered name is outlines: keep the `.name-text` copy under it so the text is still real |
+| 4 | **Photo** | none; round; rectangular; polaroid with tape; large beside the name; small in a box | `cv._avatar(m, "cls")` and CSS (`border-radius`, `transform`); `.ph-none` hides it | The Photo toggle must close the page up without a hole; a recipe may have no photo at all (`_avatar` returns "") |
+| 5 | **Typography** | text face (Literata by default) and a display face for name and headings; scale; case; tracking; mono for dates and contact; number style | `font-family`, `font-size` in pt; `fonts=[(family, weight, file)]` in `register()` | Body 8.5 to 9.6 pt; names 26 to 46 pt; line length 60 to 80 characters for prose. Open-licence fonts only, as woff2 in `bank/assets/fonts/display/` with the licence beside them. Subset and convert with fontTools (`fontTools.subset`, `flavor="woff2"`) |
+| 6 | **Colour** | paper, ink, muted ink, one accent, a soft tint; two or three accents only for playful designs | the variables at the top of the CSS; `scripts/palette.py` | Contrast 4.5:1 for text, 3:1 for large text. Ink with a hint of the accent's hue looks designed; pure black on pure white looks default. Paper colours print: set backgrounds on `.sheet` |
+| 7 | **Shape language** | hairline rules; heavy rules; boxes with borders; cards with a tinted header; rounded or square corners; tape, stickers, wavy underlines | `border`, `border-radius`, `box-shadow`, pseudo-elements | Shadows print grey and cost fit: use sparingly. Decoration is CSS or aria-hidden SVG and carries no text |
+| 8 | **Density and spacing** | airy (14 mm margins, 4 mm between blocks) to dense (10 mm, 2 mm) | `.sheet { padding }`, gaps, `line-height` | Airy pages hold fewer bullets: the same recipe may overflow. Settle spacing after colour and type, and trim bullets in the recipe only if the person agrees |
+| 9 | **Section headings** | small caps, tracked capitals, large display, underline, wavy underline, tab, box, bracketed | `.<p>-h` rules | Take the words from the bank's labels (`m["labels"]`): formal, colloquial and consulting registers exist |
+| 10 | **Job entries** | company bold and title plain on one line; dates right, left or in a margin column; scope under the title; context in muted type; group labels; a table (achievement, outcome, drivers) | `cv._role_box(r, cls)` gives `.r > .r-head` (head and `.r-when`), `.scope`, `.context`, `.group`, `ul`, `.aod`; style them under `.d-<key>`. Build your own heading from `r["company"]`, `r["note"]`, `r["title"]`, `r["span"]` if you need to | A continued job (`r["cont"]`) must read on without a second heading on a phone |
+| 11 | **Bullet glyph** | en dash; dot; square; diamond; none with a hanging indent | `.r li::before` | Keep the bullet outside the text so a copied line has no stray character |
+| 12 | **Figures** | a band of four; tiles; a list in the side column; circles; none | `m["numbers"]` (the recipe's short set, `value`/`label` pairs) and `m["numbers_pane"]` (company-grouped, the newspaper's) | Every figure comes from the bank; never draw a chart or a proficiency bar |
+| 13 | **Skills and education** | labelled lines (`dl`); a tag cloud; a plain list; in the side column or the foot | `cv._fact_rows(m["skills"])`, `m["skills_short"]`, `cv._edu(m)` | Skill percentages and star ratings claim numbers nobody can verify: do not draw them |
+| 14 | **Narrow screens and print** | print sizes scaled by 1.4 on a phone, grids stacked, a continued job reading on | the `@media screen and (max-width: 235mm)` block (copy it from the starter or `scrapbook.css`) | Under `zoom`, set the sheet's own `font-size: 9.15pt`, or text that inherits the body's size comes out 40% too large |
+
+## Fit is a feature too
+
+The sheet is A4 (`210 × 297 mm`, `overflow: hidden`); the build measures `scrollHeight − clientHeight` and picks where page 1 ends. Two rules keep that measurement honest: columns and frames use `flex: 1 0 auto` (never `min-height: 0` or a fixed height) so a too-full page overflows instead of hiding text, and nothing absolutely positioned carries content. A design that fits only after you delete bullets from the recipe changes the CV, not the design: say so and let the person choose.
+
+## Details people often ask for
+
+- *A sidebar with a coloured background.* Give `.<p>-side` a `background` and padding; make it full height with `align-self: stretch` in the grid; remember the narrow-screen block stacks it.
+- *A dark page.* Set paper dark and ink light, check 4.5:1, and print: dark backgrounds use a lot of ink and some portals' previews wash them out; offer the light `plain` design for portals.
+- *The name in the margin or rotated.* Use outlines (`cv.name_svg` with `angle`) plus the text copy; check the PDF text order.
+- *Icons.* The build already draws small line icons in `m["contact"]`; recolour with `.ic { color: … }`. Logos are the person's to supply in `bank/assets/icons/`.
+- *Two accents.* Allowed in playful designs; pick the second with `palette.py` from the same API response and check both on the paper and on each other.

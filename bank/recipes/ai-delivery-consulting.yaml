@@ -1,0 +1,35 @@
+# Written for the Palisade & Reed posting, AI Delivery Consultant (jobs/palisade-reed-ai-delivery-consultant.md).
+# Leads with pilots that became contracts and AI work for regulated clients, in client-impact wording on one page.
+name: AI Delivery Consultant, Palisade & Reed
+design: plain
+designs: [plain]                   # one page, for a consulting firm: the plain design is the one made for it
+headline: consulting
+profile: consulting
+voice: consulting
+labels: consulting
+style: plain
+photo: false
+status: null
+pages: 1
+compact: true
+numbers: [pilots, explain, data-cost, seat-activation]
+roles:
+  - id: fernhollow
+    items: [fernhollow-pilots, fernhollow-eval-gate, fernhollow-activation]
+  - id: brindlewood
+    hide_scope: true
+    hide_context: true
+    items: [brindlewood-seat-activation, brindlewood-eval-suite]
+  - id: ostrander
+    hide_scope: true
+    hide_context: true
+    items: [ostrander-explainability, ostrander-cost]
+  - id: quillon
+    hide_scope: true
+    hide_context: true
+    items: [quillon-growth-from-zero]
+  - id: halyard
+    hide_context: true
+    items: [halyard-scan-engine]
+skills: [leadership, consulting-tools]
+sections: [languages]

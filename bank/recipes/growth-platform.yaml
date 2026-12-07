@@ -1,0 +1,43 @@
+# Written for the Tidewater Commerce posting, Senior Product Manager, Growth Platform (jobs/tidewater-commerce-senior-pm-growth-platform.md).
+# Leads with activation and seat-adoption results and A/B testing; the Ostrander role is shown as achievement, outcome, drivers.
+name: Growth Platform PM, Tidewater Commerce
+design: news-a
+headline: growth
+profile: growth
+voice: i
+labels: colloquial
+style: ink
+photo: true
+status: Open to Senior Product roles in growth and platform
+pages: 2
+break_after: brindlewood
+numbers: [activation, seat-activation, invite, mau]
+numbers_pane: [activation, seat-activation, invite, mau, pricing, default-model, teacher-use, pilots]
+skills_short:
+  - "Activation, onboarding and growth loops"
+  - "A/B testing and experiment design"
+  - "Funnel and cohort analysis"
+  - "Pricing and packaging"
+  - "Seat adoption in enterprise accounts"
+  - "Roadmaps built from usage data"
+  - "AI agents and model defaults"
+  - "Enterprise pilots and proof of value"
+  - "SQL, Python and TypeScript, enough to ship tools"
+  - "Coaching product managers"
+roles:
+  - id: fernhollow
+    hide_context: true
+    items: [fernhollow-activation, fernhollow-default-model, fernhollow-pricing, fernhollow-pilots, fernhollow-eval-gate]
+  - id: brindlewood
+    items: [brindlewood-seat-activation, brindlewood-acceptance-ab, brindlewood-eval-suite, brindlewood-mentoring]
+  - id: ostrander
+    structure: aod
+    items: [ostrander-cost, ostrander-data-quality, ostrander-explainability]
+  - id: quillon
+    hide_scope: true
+    items: [quillon-growth-from-zero, quillon-invite-loop, quillon-classroom-analytics]
+  - id: halyard
+    hide_scope: true
+    items: [halyard-scan-engine]
+skills: [growth, data, hands-on]
+sections: [additional]

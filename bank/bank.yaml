@@ -1,0 +1,577 @@
+# Achievement bank for Morgan Vale. This is a fictional example: the person, the employers and every number are invented.
+#
+# Every sentence on a CV is taken from this file. Nothing is rounded up or made up at build time.
+# Each entry under `achievements` has these fields:
+#   id         <role key>-<slug>. Recipes refer to entries by id.
+#   role       a key under `roles`.
+#   caps       capabilities the entry proves (ids from taxonomy.caps).
+#   mode       strategy | execution | team: the kind of work it shows.
+#   fits       kinds of role it is good evidence for (ids from taxonomy.fits).
+#   keywords   words a job posting might use for the same work.
+#   status     verified | needs-number | needs-confirm. Only verified entries are safe to send without a question first.
+#   rating     whole number 1 to 10: how strong the point is on a CV, whatever the job.
+#              9 to 10 a company or product level result with figures and their base, clearly my own;
+#              7 to 8 a quantified result for a feature or process, or a rare capability with specifics;
+#              5 to 6 concrete work with no measured outcome, or an outcome whose base is unclear;
+#              3 to 4 a responsibility, a generic claim, or dated work; 1 to 2 unconfirmed.
+#   missing    optional: what would make the entry stronger.
+#   after      optional: print right after that entry of the same role.
+#   i          the bullet in the first person: result and base early, at most two lines on A4, numbers in **bold**.
+#   we         team-voice version that credits the team and keeps my own part visible.
+#   consulting client-impact wording for consulting firms.
+#   deployed   forward-deployed wording: the customer’s problem, what I built or ran, what changed.
+#   technical  wording for engineer readers: what I built, defined or decided, stack and production terms.
+#   aod        achievement, outcome, drivers: three short cells for the table layout.
+# A voice that is missing falls back to `i`.
+
+taxonomy:
+  caps:
+    ai-depth: Understands how models behave in production and makes product decisions about them, such as defaults, cost and quality.
+    evals-quality: Defines how AI quality is measured, builds evaluation sets and uses them to gate releases.
+    platform-devex: Builds platforms, APIs and SDKs for developers and treats their experience as a product.
+    strategy-vision: Sets product direction and chooses what not to build, with reasons from data.
+    metrics-experimentation: Designs metrics and experiments, and reads results without overclaiming.
+    growth-activation: Moves acquisition, onboarding and activation numbers, with the base stated.
+    commercial-gtm: Works on pricing, packaging, pilots and sales with revenue consequences.
+    leadership-people: Coaches, hires and leads product people and teams.
+    influence-stakeholders: Gets agreement across engineering, legal, sales and customers without formal authority.
+    ai-native-ops: Runs the product job itself with agents and automation, and checks the results.
+    trust-governance: Handles explainability, model risk, compliance and approval for regulated customers.
+    discovery-users: Finds real user problems through interviews, usage data and observation.
+    execution-delivery: Ships complex work on time across teams and migrations.
+    hands-on: Writes code, queries and tools personally and ships them to production.
+  fits:
+    devtools: Developer tools and AI coding products.
+    platform: Platform, API and infrastructure products.
+    staff-pm: Staff or principal product manager roles.
+    head-of-product: Head of product or director roles with people responsibility.
+    consulting: Client delivery and advisory roles.
+    regulated: Products in regulated industries.
+    growth: Growth, activation and monetisation roles.
+    forward-deployed: Roles embedded with customers.
+
+basics:
+  name: Morgan Vale
+  location: Manchester, UK
+  work_auth: UK citizen
+  phone: "+44 7700 900142"
+  phone_tel: "+447700900142"
+  email: morgan.vale@example.com
+  linkedin: https://www.linkedin.com/in/morgan-vale-example
+  github: https://github.com/morgan-vale-example
+  education:
+    - {degree: "B.Sc. Computer Science", school: "Eastbrook University", years: "2007 to 2010"}
+    - {degree: "B.A. Cognitive Science", school: "Northfield College", years: "2014 to 2017"}
+  languages: "English and Spanish, both fluent."
+  interests: "Trail running, board games, photography and travel."
+
+labels:
+  formal: {profile: Profile, experience: Professional experience, skills: Skills, education: Education, languages: Languages, interests: Interests, additional: Additional}
+  colloquial: {profile: About me, experience: What I’ve done, skills: What I’m good at, education: Where I studied, languages: Languages, interests: Outside work, additional: And also}
+  consulting: {profile: Summary, experience: Engagement experience, skills: Capabilities, education: Education, languages: Languages, interests: Interests, additional: Additional information}
+
+name_fonts:
+  caveat-brush: {label: Caveat Brush, file: caveat-brush.ttf}
+  kalam: {label: Kalam, file: kalam.ttf}
+  permanent-marker: {label: Permanent Marker, file: permanent-marker.ttf}
+
+headlines:
+  ai-leader: "Senior Product Manager, AI agents and developer platforms"
+  devtools: "Senior Product Manager, developer tools and AI coding assistants"
+  growth: "Senior Product Manager, growth and activation for AI platforms"
+  consulting: "Senior Product Manager, AI delivery and enterprise adoption"
+  forward-deployed: "Senior Product Manager, AI agents in customer environments"
+
+profiles:
+  ai-builder:
+    fits: [devtools, platform, staff-pm, head-of-product]
+    text: "Senior product manager for AI agents and developer platforms, with a software engineering background. I define the evaluation sets that decide what ships: at Fernhollow, customer-facing regressions fell from **9** in Q2 2025 to **2** in Q4. I also write code when it helps a team move, and raised new teams finishing setup in their first week from **6%** to **19%**."
+  growth:
+    fits: [growth, platform]
+    text: "Product manager who runs growth on evidence and states the base for every figure. At Fernhollow I raised new teams finishing setup in their first week from **6%** to **19%**. At Brindlewood, purchased seats in active use within 30 days rose from **38%** to **61%** across 70 accounts. Earlier I took a learning product from zero to **48,000** monthly active students."
+  consulting:
+    fits: [consulting]
+    text: "Product manager who turns AI pilots into working products for enterprise clients. At Fernhollow, **9** of **14** pilots (**64%**) became annual contracts. At Ostrander Risk, **6** of **9** lenders that had blocked an ML model approved it after I shipped reason codes. I work comfortably with compliance, legal and engineering."
+  forward-deployed:
+    fits: [forward-deployed, platform]
+    text: "Product manager and former engineer who starts from the customer’s problem. I wrote the run-replay tool that cut the median time to reproduce a failed agent run from **4 hours** to **25 minutes**, and ran **14** enterprise pilots, **9** of which became annual contracts. I am comfortable in Python and TypeScript."
+
+roles:
+  fernhollow:
+    company: Fernhollow
+    note: "(formerly Loomstack)"
+    title: Senior Product Manager
+    dates: [Mar 2025, to present]
+    context: "A platform where teams run and coordinate AI agents, with about 25 people."
+    context_consulting: "A software company whose platform lets client teams run and coordinate AI agents."
+    scope: "First product manager, reporting to the CTO; owns onboarding, pricing, agent quality and the enterprise pilot programme."
+    scope_builder: "The role includes hands-on building: I write and ship Python and TypeScript tooling alongside the engineers."
+  brindlewood:
+    company: Brindlewood Software
+    note: "(now part of Kestrel Group)"
+    title: Product Manager, IDE Platform
+    dates: [Feb 2023, to Feb 2025]
+    context: "Makers of an AI coding assistant for enterprise development teams."
+    scope: "Product manager for the IDE extension and its API, working with eight engineers in three squads and reporting to the Director of Product."
+  ostrander:
+    company: Ostrander Risk
+    note: "(now part of Halcyon Systems)"
+    title: Senior Product Manager
+    dates: [Jun 2020, to Jan 2023]
+    context: "A decision workbench for small-business lenders, combining application data with machine-learning credit scores in a regulated setting."
+    scope: "Senior product manager for the workbench and the scoring service, working with data science, compliance and nine lenders; reported to the VP of Product."
+  quillon:
+    company: Quillon Learning
+    note: ""
+    title: Product Lead
+    dates: [Sep 2016, to May 2020]
+    context: "Practice tools that help secondary-school students learn maths."
+    scope: "Product lead for a team of six, reporting to the CEO."
+  halyard:
+    company: Halyard Logistics
+    note: ""
+    title: Software Engineer
+    dates: [Jul 2011, to Aug 2016]
+    context: ""
+    scope: "Software engineer on the route-planning team."
+
+achievements:
+  # ---- Fernhollow ----
+  - id: fernhollow-activation
+    role: fernhollow
+    caps: [growth-activation, metrics-experimentation]
+    mode: strategy
+    fits: [platform, staff-pm, growth]
+    keywords: [activation, onboarding, funnel, self-serve]
+    status: verified
+    rating: 9
+    i: "Raised new teams finishing setup in their first week from **6%** to **19%** (about 300 sign-ups a month) by rebuilding onboarding around a first working agent."
+    we: "With design and two engineers, rebuilt onboarding around a first working agent: new teams finishing setup in their first week rose from **6%** to **19%** (about 300 sign-ups a month)."
+    consulting: "Rebuilt a self-serve onboarding flow around a first working agent; the share of new teams finishing setup in their first week rose from **6%** to **19%** of about 300 monthly sign-ups."
+    deployed: "New customers signed up and never reached a working agent. I rebuilt onboarding around a first working agent; new teams finishing setup in their first week rose from **6%** to **19%**."
+    aod:
+      achievement: "More new teams finish setup in week one"
+      outcome: "**19%** of new teams finished setup in their first week, up from **6%**, on about 300 sign-ups a month"
+      drivers: "Found the drop-off in the funnel, rewrote onboarding around a first working agent and ran four A/B tests on the steps"
+
+  - id: fernhollow-eval-gate
+    role: fernhollow
+    caps: [evals-quality, ai-depth, execution-delivery]
+    mode: strategy
+    fits: [platform, staff-pm, devtools, forward-deployed]
+    keywords: [evals, regression, release gate, test set, agents]
+    status: verified
+    rating: 9
+    i: "Defined the 340-run evaluation set that gates agent releases. Customer-facing regressions fell from **9** in Q2 2025 to **2** in Q4."
+    we: "Built the 340-run evaluation set that gates agent releases with the two ML engineers; customer-facing regressions fell from **9** in Q2 2025 to **2** in Q4."
+    consulting: "Set up a release gate for AI agents: a 340-run evaluation set scored on every build. Customer-facing regressions fell from **9** in Q2 2025 to **2** in Q4."
+    deployed: "Customers were losing trust after agent regressions. I built an evaluation set from 340 of their real runs and made it a release gate; regressions they saw fell from **9** to **2** a quarter."
+    technical: "Specified the release gate: 340 recorded production runs replayed against every build, graded by task-success checks and an LLM judge calibrated on 120 human labels; a failing score blocks the deploy in CI."
+    aod:
+      achievement: "Agent regressions stopped reaching customers"
+      outcome: "Customer-facing regressions fell from **9** in Q2 2025 to **2** in Q4"
+      drivers: "Chose 340 real runs, defined the scoring and made a failing score block the release"
+
+  - id: fernhollow-default-model
+    role: fernhollow
+    caps: [ai-depth, metrics-experimentation, evals-quality]
+    mode: execution
+    fits: [platform, staff-pm, devtools]
+    keywords: [A/B test, default model, cost per run, experiment]
+    status: verified
+    rating: 8
+    i: "Changed the default planning model after an A/B test on 3,800 workspaces: agent runs finishing the task rose from **71%** to **78%** and cost per run fell **22%**."
+    we: "Ran the default-model A/B test with ML and finance on 3,800 workspaces: runs finishing the task rose from **71%** to **78%** and cost per run fell **22%**."
+    consulting: "Used a controlled test on 3,800 workspaces to choose a model default: runs finishing the task rose from **71%** to **78%** while cost per run fell **22%**."
+    technical: "Designed the A/B test: 3,800 workspaces split by hash, task success per run as the primary metric, latency and cost as guardrails; shipped the new planner default behind a flag after four weeks."
+
+  - id: fernhollow-pricing
+    role: fernhollow
+    caps: [commercial-gtm, strategy-vision, metrics-experimentation]
+    mode: strategy
+    fits: [platform, staff-pm, head-of-product, growth]
+    keywords: [pricing, packaging, usage-based, revenue per account]
+    status: verified
+    rating: 8
+    i: "Moved pricing from flat per-seat to seat plus included agent runs: average monthly revenue per paying team rose from **£420** to **£550** across 180 teams."
+    we: "With finance and sales, moved pricing from flat per-seat to seat plus included agent runs; average monthly revenue per paying team rose from **£420** to **£550** across 180 teams."
+    consulting: "Redesigned pricing and packaging from flat per-seat to seat plus usage: average monthly revenue per paying team rose from **£420** to **£550** across 180 teams."
+    aod:
+      achievement: "Pricing now follows the value customers get"
+      outcome: "Average monthly revenue per paying team rose from **£420** to **£550** across 180 teams"
+      drivers: "Modelled three options on usage data, tested two with 12 customers and wrote the packaging"
+
+  - id: fernhollow-run-replay
+    role: fernhollow
+    caps: [hands-on, platform-devex, execution-delivery]
+    mode: execution
+    fits: [devtools, platform, forward-deployed]
+    keywords: [Python, TypeScript, debugging, replay, support tooling]
+    status: verified
+    rating: 7
+    i: "Wrote and shipped the run-replay tool in Python and TypeScript myself: support now reproduces a failed agent run in a median **25 minutes**, down from **4 hours** across 120 tickets."
+    deployed: "Customers reported failed agent runs that support could not reproduce. I wrote a replay tool that re-runs the recorded run in a sandbox; median time to reproduce fell from **4 hours** to **25 minutes** across 120 tickets."
+    technical: "Wrote run-replay in Python and TypeScript: it re-executes a recorded agent run from its event log in a sandboxed Docker image, with MCP tool calls stubbed from the recording. About 2,000 lines, in production since June 2025."
+
+  - id: fernhollow-pilots
+    role: fernhollow
+    caps: [commercial-gtm, discovery-users, influence-stakeholders]
+    mode: strategy
+    fits: [platform, forward-deployed, consulting, staff-pm]
+    keywords: [pilot, proof of value, enterprise, win rate, conversion]
+    status: verified
+    rating: 8
+    i: "Ran the enterprise pilot programme from April 2025: **9** of **14** pilots (**64%**) became annual contracts, each with a written success plan agreed in week one."
+    we: "With sales and solutions engineering, ran the enterprise pilot programme: **9** of **14** pilots (**64%**) became annual contracts, each with a written success plan agreed in week one."
+    consulting: "Ran proof-of-value pilots with a written success plan agreed with each client in week one; **9** of **14** (**64%**) became annual contracts."
+    deployed: "Each pilot started with the customer’s own use case. I agreed a written success plan in week one and ran weekly reviews; **9** of **14** pilots (**64%**) became annual contracts."
+    aod:
+      achievement: "Pilots turned into paying customers"
+      outcome: "**9** of **14** pilots (**64%**) became annual contracts"
+      drivers: "Wrote the success plan with each customer in week one and ran weekly reviews with their sponsor"
+
+  - id: fernhollow-roadmap
+    role: fernhollow
+    caps: [strategy-vision, metrics-experimentation]
+    mode: strategy
+    fits: [staff-pm, head-of-product, platform]
+    keywords: [roadmap, usage data, prioritisation, first PM]
+    status: needs-number
+    rating: 6
+    missing: "How many planned items were dropped in the first two quarters, and the engineering weeks that saved."
+    i: "As first PM, replaced the feature-request list with a quarterly roadmap decided from usage data, and dropped planned items that under **2%** of workspaces would use."
+    we: "Set up the company’s first product process with the CTO: a quarterly roadmap decided from usage data instead of a request list."
+
+  - id: fernhollow-feedback-pipeline
+    role: fernhollow
+    caps: [ai-native-ops, discovery-users]
+    mode: execution
+    fits: [platform, staff-pm, forward-deployed]
+    keywords: [agents, feedback, triage, automation, discovery]
+    status: verified
+    rating: 5
+    i: "Built an agent pipeline that clusters about 150 support and sales-call notes a week into themes; I review the clusters every Monday and they feed the roadmap."
+    technical: "Pipeline: nightly export, embeddings plus clustering, an LLM labels each cluster, and a Python job posts the top 10 themes to the product channel for review."
+
+  # ---- Brindlewood Software ----
+  - id: brindlewood-seat-activation
+    role: brindlewood
+    caps: [growth-activation, commercial-gtm, metrics-experimentation]
+    mode: strategy
+    fits: [devtools, growth, platform, staff-pm]
+    keywords: [activation, seats, enterprise onboarding, adoption, rollout]
+    status: verified
+    rating: 9
+    i: "Raised purchased seats in active use within 30 days from **38%** to **61%** across 70 enterprise accounts, by redesigning rollout around admin checklists and in-IDE tips."
+    we: "With customer success, redesigned enterprise rollout around admin checklists and in-IDE tips: purchased seats in active use within 30 days rose from **38%** to **61%** across 70 accounts."
+    consulting: "Redesigned how 70 enterprise customers roll out an AI coding assistant; purchased seats in active use within 30 days rose from **38%** to **61%**."
+    deployed: "Enterprise admins bought seats that developers did not use. I rebuilt the rollout with admin checklists and in-IDE tips; seats active within 30 days rose from **38%** to **61%** across 70 accounts."
+    aod:
+      achievement: "Bought seats actually got used"
+      outcome: "Purchased seats in active use within 30 days rose from **38%** to **61%** across 70 accounts"
+      drivers: "Found where admins stalled, rebuilt the rollout around checklists and in-IDE tips, and tracked seats weekly"
+
+  - id: brindlewood-acceptance-ab
+    role: brindlewood
+    caps: [ai-depth, metrics-experimentation]
+    mode: execution
+    fits: [devtools, staff-pm]
+    keywords: [A/B test, suggestion ranking, acceptance rate, code completion]
+    status: verified
+    rating: 8
+    i: "Changed how code suggestions are ranked and proved it in an A/B test on 22,000 developers over three weeks: acceptance rose from **24.1%** to **27.4%**."
+    we: "With the model team, changed how code suggestions are ranked; an A/B test on 22,000 developers over three weeks lifted acceptance from **24.1%** to **27.4%**."
+    technical: "Specified the re-ranking change (context-length weighted, filtered by static analysis) and the test: 22,000 developers split by user hash, acceptance rate as the primary metric, p95 latency and kept-after-edit rate as guardrails."
+
+  - id: brindlewood-eval-suite
+    role: brindlewood
+    after: brindlewood-acceptance-ab
+    caps: [evals-quality, ai-depth]
+    mode: execution
+    fits: [devtools, platform, staff-pm]
+    keywords: [evals, release gate, regression, code tasks]
+    status: verified
+    rating: 8
+    i: "Built a 1,200-task code evaluation set that gates every model release. Customer-reported regressions fell from **6** in the four releases before the gate to **1** in the four after."
+    consulting: "Introduced a 1,200-task evaluation gate for an AI coding assistant; customer-reported regressions fell from **6** in the four releases before it to **1** in the four after."
+    technical: "Assembled 1,200 tasks from opt-in, anonymised repositories with unit tests as ground truth, run per language in CI on each candidate model; a pass-rate drop of more than 1.5 points blocks the release."
+    aod:
+      achievement: "Model releases stopped surprising customers"
+      outcome: "Customer-reported regressions fell from **6** in the four releases before the gate to **1** in the four after"
+      drivers: "Chose the 1,200 tasks, set the pass threshold with the model team and made the gate part of release sign-off"
+
+  - id: brindlewood-extension-api
+    role: brindlewood
+    caps: [platform-devex, execution-delivery, influence-stakeholders]
+    mode: execution
+    fits: [devtools, platform]
+    keywords: [API, SDK, extension, migration, developer experience, support tickets]
+    status: verified
+    rating: 8
+    i: "Led the extension API rewrite: **41** partner teams migrated in six months and API support tickets fell from **190** to **70** a month."
+    we: "Led the extension API rewrite with the platform team: **41** partner teams migrated in six months and API support tickets fell from **190** to **70** a month."
+    deployed: "Partner teams broke on every API change. I led the v2 rewrite with a migration codemod; **41** partner teams migrated in six months and API support tickets fell from **190** to **70** a month."
+    technical: "Defined the v2 extension API: versioned REST plus a TypeScript SDK with typed errors, a codemod for v1 callers and a six-month deprecation window."
+
+  - id: brindlewood-mentoring
+    role: brindlewood
+    caps: [leadership-people]
+    mode: team
+    fits: [head-of-product, staff-pm]
+    keywords: [mentoring, coaching, promotion, feedback]
+    status: verified
+    rating: 7
+    i: "Coached three product managers with weekly one-to-ones and written feedback; two were promoted within 18 months and the third took over the model-quality roadmap."
+    consulting: "Coached a team of three product managers; two were promoted within 18 months."
+
+  - id: brindlewood-hackathon
+    role: brindlewood
+    caps: [discovery-users, influence-stakeholders]
+    mode: execution
+    fits: [devtools, growth]
+    keywords: [hackathon, developer community, prototypes]
+    status: needs-confirm
+    rating: 5
+    missing: "Whether the 1,400 participants are unique people, and when the two shipped features reached customers."
+    i: "Ran a quarterly hackathon for staff and customer developers: six events, about **1,400** participants, and **2** of the **9** demo-day prototypes shipped as features."
+    we: "Ran the quarterly hackathon with developer relations: six events, about **1,400** participants, and **2** of the **9** demo-day prototypes shipped as features."
+
+  - id: brindlewood-roadmap-owner
+    role: brindlewood
+    caps: [execution-delivery, strategy-vision]
+    mode: team
+    fits: [devtools, staff-pm]
+    keywords: [roadmap, squads, planning]
+    status: verified
+    rating: 4
+    i: "Owned the developer-experience roadmap for the IDE extension, working with eight engineers in three squads and two design leads."
+
+  # ---- Ostrander Risk ----
+  - id: ostrander-cost
+    role: ostrander
+    caps: [execution-delivery, strategy-vision, metrics-experimentation]
+    mode: execution
+    fits: [regulated, platform, staff-pm]
+    keywords: [cost reduction, data enrichment, caching, vendor]
+    status: verified
+    rating: 9
+    i: "Cut third-party data enrichment spend from **£1.9m** to **£1.3m** a year by caching lookups and dropping six low-value sources, with decision accuracy unchanged."
+    we: "With data engineering, cut third-party data enrichment spend from **£1.9m** to **£1.3m** a year by caching lookups and dropping six low-value sources; decision accuracy was unchanged."
+    consulting: "Reduced a lending platform’s third-party data spend from **£1.9m** to **£1.3m** a year by caching lookups and retiring six low-value sources, with accuracy unchanged."
+    aod:
+      achievement: "Data spend fell without hurting accuracy"
+      outcome: "Yearly data enrichment spend fell from **£1.9m** to **£1.3m**, with decision accuracy unchanged"
+      drivers: "Ranked 14 sources by value on a holdout set, added a lookup cache and retired the six that added least"
+
+  - id: ostrander-data-quality
+    role: ostrander
+    caps: [execution-delivery, ai-depth]
+    mode: execution
+    fits: [regulated, platform]
+    keywords: [data quality, extraction, applications, ML, re-keying]
+    status: verified
+    rating: 8
+    i: "Led a data-quality programme built on a document-extraction model: applications needing manual re-keying fell from **34%** to **12%** of about 250,000 a year."
+    consulting: "Led a data-quality programme for a small-business lender; applications needing manual re-keying fell from **34%** to **12%** of about 250,000 a year."
+    deployed: "Lenders were re-keying a third of loan applications by hand. I led the extraction model and a review queue for low-confidence fields; re-keying fell from **34%** to **12%** of about 250,000 applications a year."
+    aod:
+      achievement: "Less manual re-keying of applications"
+      outcome: "Applications needing manual re-keying fell from **34%** to **12%** of about 250,000 a year"
+      drivers: "Replaced rule-based parsing with an extraction model and routed only low-confidence fields to reviewers"
+
+  - id: ostrander-explainability
+    role: ostrander
+    caps: [trust-governance, ai-depth, influence-stakeholders]
+    mode: strategy
+    fits: [regulated, staff-pm]
+    keywords: [explainability, reason codes, model risk, regulation, credit decisions]
+    status: verified
+    rating: 8
+    i: "Built reason codes showing credit analysts the factors behind each risk score: **6** of **9** lenders whose model-risk teams had blocked the ML score then approved it."
+    consulting: "Designed an explainability feature for regulated customers, reason codes behind each risk score: **6** of **9** lenders that had blocked the model then approved it."
+    deployed: "Model-risk teams would not approve a score they could not explain. I defined reason codes with them and shipped them in the workbench; **6** of **9** lenders that had blocked the score then approved it."
+    technical: "Defined reason codes from per-prediction feature attributions (SHAP values grouped into 12 plain-language factors), validated with the model-risk teams and logged with every decision for audit."
+    aod:
+      achievement: "Regulated customers could approve the ML score"
+      outcome: "**6** of **9** lenders that had blocked the score approved it"
+      drivers: "Agreed the reason-code format with model-risk teams, shipped it in the workbench and logged it for audit"
+
+  - id: ostrander-quote-time
+    role: ostrander
+    caps: [execution-delivery, discovery-users]
+    mode: execution
+    fits: [regulated, staff-pm, platform]
+    keywords: [workbench, time to decision, credit analysts, adoption]
+    status: verified
+    rating: 8
+    i: "Launched the decision workbench at **9** lenders; median time to decision fell from **3.2 days** to **1.9 days** across 41,000 applications."
+    aod:
+      achievement: "Credit analysts decide faster"
+      outcome: "Median time to decision fell from **3.2 days** to **1.9 days** across 41,000 applications at **9** lenders"
+      drivers: "Shadowed 15 decision sessions, moved the referral queue to the first screen and phased the launch by lender"
+
+  - id: ostrander-approval-path
+    role: ostrander
+    caps: [influence-stakeholders, trust-governance]
+    mode: team
+    fits: [regulated, head-of-product, staff-pm]
+    keywords: [compliance, legal, sign-off, approval, model risk]
+    status: verified
+    rating: 7
+    i: "Agreed a sign-off path for ML scoring changes with compliance, legal and two lenders’ model-risk teams; approval per change fell from **11** to **5** weeks across the first 8 changes."
+
+  - id: ostrander-migration
+    role: ostrander
+    caps: [platform-devex, execution-delivery]
+    mode: execution
+    fits: [regulated, platform, staff-pm]
+    keywords: [migration, API, batch, real-time, SLA]
+    status: verified
+    rating: 6
+    i: "Led the move of risk scoring from a nightly batch to a real-time API for **9** lenders over seven months, with no missed service-level targets."
+    technical: "Replaced the nightly batch job with a stateless scoring API (Python, Docker) behind a queue; ran both in parallel for four weeks per lender and compared outputs before cutover."
+
+  # ---- Quillon Learning ----
+  - id: quillon-growth-from-zero
+    role: quillon
+    caps: [growth-activation, strategy-vision]
+    mode: strategy
+    fits: [growth, staff-pm, head-of-product]
+    keywords: [growth, monthly active students, schools, zero to one]
+    status: verified
+    rating: 9
+    i: "Took the practice-exercises product from zero to **48,000** monthly active students across 310 schools in 20 months."
+    we: "With a team of six, took the practice-exercises product from zero to **48,000** monthly active students across 310 schools in 20 months."
+    consulting: "Took an online practice product for schools from zero to **48,000** monthly active students across 310 schools in 20 months."
+    aod:
+      achievement: "Practice product grew from zero"
+      outcome: "**48,000** monthly active students across 310 schools after 20 months"
+      drivers: "Picked teacher-led classroom use as the way in, built the invite loop and ran weekly cohort reviews"
+
+  - id: quillon-classroom-analytics
+    role: quillon
+    caps: [discovery-users, metrics-experimentation]
+    mode: strategy
+    fits: [staff-pm, growth]
+    keywords: [analytics, teachers, dashboard, weekly active]
+    status: verified
+    rating: 7
+    i: "Defined the classroom analytics dashboard with 25 teachers; **62%** of 1,100 teacher accounts opened it weekly by the end of its first term."
+
+  - id: quillon-invite-loop
+    role: quillon
+    caps: [growth-activation, metrics-experimentation]
+    mode: execution
+    fits: [growth, platform]
+    keywords: [growth loop, referral, class code, invites]
+    status: verified
+    rating: 7
+    i: "Added a class-code invite loop: **31%** of new students in the autumn 2018 term joined through a classmate’s invite, up from **9%** the term before."
+    we: "With two engineers, added a class-code invite loop: **31%** of new students in the autumn 2018 term joined through a classmate’s invite, up from **9%** the term before."
+
+  - id: quillon-team-lead
+    role: quillon
+    caps: [leadership-people, execution-delivery]
+    mode: team
+    fits: [head-of-product]
+    keywords: [team lead, hiring, engineers, designer]
+    status: verified
+    rating: 3
+    i: "Led a team of six: three engineers, a designer and two content authors, plus a teacher advisory group."
+
+  - id: quillon-packaging
+    role: quillon
+    caps: [commercial-gtm]
+    mode: strategy
+    fits: [growth]
+    keywords: [licensing, packaging, schools, renewals]
+    status: needs-confirm
+    rating: 2
+    missing: "Renewal rate before and after, the number of school contracts, and how much of the change was my decision."
+    i: "Moved school licences from per-student pricing to three per-school tiers."
+
+  # ---- Halyard Logistics ----
+  - id: halyard-scan-engine
+    role: halyard
+    caps: [hands-on, execution-delivery]
+    mode: execution
+    fits: [devtools]
+    keywords: [C++, route planning, solver, dispatch, testing]
+    status: verified
+    rating: 3
+    i: "Built the route-planning solver in C++ for the dispatch service, with the automated regression tests that ran on every commit."
+
+numbers:
+  - {id: activation, value: "19%", label: "of new teams finish setup in their first week, up from 6%", kind: selfserve, from: fernhollow-activation, fits: [growth, platform, staff-pm]}
+  - {id: eval-gate, value: "2 in Q4", label: "customer-facing agent regressions in a quarter, down from 9 in Q2 2025", kind: ops, from: fernhollow-eval-gate, fits: [platform, devtools, staff-pm, forward-deployed]}
+  - {id: pilots, value: "64%", label: "of 14 enterprise pilots became annual contracts", kind: b2b, from: fernhollow-pilots, fits: [consulting, forward-deployed, platform]}
+  - {id: pricing, value: "£550", label: "average monthly revenue per paying team, up from £420", kind: b2b, from: fernhollow-pricing, fits: [growth, head-of-product, platform]}
+  - {id: default-model, value: "78%", label: "of agent runs finish the task, up from 71%", kind: ops, from: fernhollow-default-model, fits: [platform, devtools, staff-pm]}
+  - {id: run-replay, value: "25 minutes", label: "median time to reproduce a failed agent run, down from 4 hours", kind: ops, from: fernhollow-run-replay, fits: [forward-deployed, devtools]}
+  - {id: seat-activation, value: "61%", label: "of purchased seats in active use within 30 days, up from 38%", kind: b2b, from: brindlewood-seat-activation, fits: [growth, devtools, consulting]}
+  - {id: acceptance, value: "27.4%", label: "of code suggestions accepted, up from 24.1%", kind: selfserve, from: brindlewood-acceptance-ab, fits: [devtools, staff-pm]}
+  - {id: api-tickets, value: "70", label: "API support tickets a month, down from 190", kind: ops, from: brindlewood-extension-api, fits: [devtools, platform]}
+  - {id: data-cost, value: "£1.3m", label: "yearly data enrichment spend, down from £1.9m", kind: ops, from: ostrander-cost, fits: [regulated, consulting, staff-pm]}
+  - {id: rekey, value: "12%", label: "of about 250,000 applications a year needed manual re-keying, down from 34%", kind: ops, from: ostrander-data-quality, fits: [regulated, consulting]}
+  - {id: explain, value: "6 of 9", label: "lenders that had blocked the ML score approved it after reason codes shipped", kind: b2b, from: ostrander-explainability, fits: [regulated, consulting, staff-pm]}
+  - {id: quote-time, value: "1.9 days", label: "median time to decision across 41,000 applications, down from 3.2 days", kind: ops, from: ostrander-quote-time, fits: [regulated, consulting]}
+  - {id: mau, value: "48,000", label: "monthly active students across 310 schools after 20 months, from zero", kind: growth, from: quillon-growth-from-zero, fits: [growth, head-of-product]}
+  - {id: invite, value: "31%", label: "of new students joined through a classmate’s invite, up from 9%", kind: growth, from: quillon-invite-loop, fits: [growth, platform]}
+  - {id: teacher-use, value: "62%", label: "of 1,100 teacher accounts opened the classroom dashboard weekly", kind: selfserve, from: quillon-classroom-analytics, fits: [growth, staff-pm]}
+
+number_sets:
+  default: [activation, eval-gate, pilots, seat-activation, acceptance, data-cost, explain, mau]
+  growth-platform: [activation, seat-activation, invite, mau, pricing, default-model, teacher-use, pilots]
+  consulting: [pilots, explain, data-cost, rekey, seat-activation, quote-time]
+
+skills_short:
+  - "AI agents, evaluation sets and release gates"
+  - "A/B testing and experiment design"
+  - "Activation, onboarding and growth loops"
+  - "Pricing and packaging"
+  - "Enterprise pilots and proof of value"
+  - "Developer platforms, APIs and SDKs"
+  - "Explainability and model-risk review"
+  - "SQL, Python and TypeScript, enough to ship tools"
+  - "Roadmaps built from usage data"
+  - "Coaching product managers"
+
+skills:
+  ai:
+    label: AI product
+    text: "Agent platforms, evaluation sets and release gates, model and default selection by A/B test, LLM-judge calibration, cost per run, MCP connectors, explainability for regulated customers."
+  craft:
+    label: Product craft
+    text: "Roadmaps from usage data, discovery interviews, pricing and packaging, specifications, launch planning, enterprise pilots with written success plans."
+  data:
+    label: Data and experimentation
+    text: "SQL, experiment design and A/B test analysis, funnel and cohort analysis, metric trees, dashboards built in notebooks."
+  leadership:
+    label: Leadership
+    text: "Coaching product managers, working with engineering directors and the CTO, aligning compliance, legal and sales on a launch."
+  hands-on:
+    label: Hands-on building
+    text: "Python, TypeScript, SQL and Docker; internal tools shipped to production; code review; prototypes with MCP servers."
+  growth:
+    label: Growth
+    text: "Activation and onboarding, growth loops, seat adoption in enterprise accounts, experiment backlogs, retention analysis."
+  consulting-expertise:
+    label: Consulting expertise
+    text: "Client-facing delivery, discovery workshops, success plans, proof-of-value pilots, executive read-outs, delivery in regulated industries."
+  consulting-tools:
+    label: Tools
+    text: "SQL, Python, spreadsheets, evaluation harnesses, A/B testing platforms, MCP, roadmap and survey tools."
+
+gaps:
+  - id: pilot-contract-value
+    for: [commercial-gtm]
+    ask: "fernhollow-pilots: what was the average annual contract value of the 9 pilots that converted? It would turn a conversion rate into revenue."
+  - id: mentoring-levels
+    for: [leadership-people]
+    ask: "brindlewood-mentoring: what level were the two promoted product managers promoted to? It would show how large the step was."
+  - id: replay-savings
+    for: [hands-on, platform-devex]
+    ask: "fernhollow-run-replay: how many engineer-hours a month does the tool save support and engineering? It would turn a time saving into a cost."
+  - id: decision-throughput
+    for: [execution-delivery, discovery-users]
+    ask: "ostrander-quote-time: did decisions per credit analyst rise after the 1.9 day median was reached? A throughput figure would be stronger than a duration."

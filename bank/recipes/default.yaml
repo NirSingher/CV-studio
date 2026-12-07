@@ -1,0 +1,35 @@
+# Written for the Lumen Harbour posting, Staff Product Manager, Agent Platform (jobs/lumen-harbour-staff-pm-agent-platform.md).
+# Leads with the evaluation gate and the default-model test, then growth and revenue, and keeps the hands-on tooling visible.
+name: Senior AI PM, general
+design: blueprint
+headline: ai-leader
+profile: ai-builder
+voice: i
+labels: formal
+style: ink
+photo: true
+status: Open to Staff and Lead AI product roles
+pages: 2
+break_after: brindlewood
+numbers: [activation, eval-gate, pilots, data-cost]
+numbers_pane: [activation, eval-gate, pilots, seat-activation, acceptance, data-cost, explain]
+roles:
+  - id: fernhollow
+    scope: builder
+    hide_context: true
+    structure: groups
+    groups:
+      - label: Agent quality and tooling
+        items: [fernhollow-eval-gate, fernhollow-default-model, fernhollow-run-replay]
+      - label: Growth, revenue and discovery
+        items: [fernhollow-activation, fernhollow-pricing, fernhollow-pilots]
+  - id: brindlewood
+    items: [brindlewood-seat-activation, brindlewood-acceptance-ab, brindlewood-eval-suite, brindlewood-mentoring]
+  - id: ostrander
+    items: [ostrander-cost, ostrander-data-quality, ostrander-explainability, ostrander-quote-time]
+  - id: quillon
+    items: [quillon-growth-from-zero, quillon-classroom-analytics, quillon-invite-loop]
+  - id: halyard
+    items: [halyard-scan-engine]
+skills: [ai, data, hands-on]
+sections: [additional]

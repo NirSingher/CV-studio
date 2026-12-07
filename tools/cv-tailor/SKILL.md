@@ -20,11 +20,11 @@ Find the workspace by looking for `bank.yaml` (ask once if there are several).
 
 From the project root: `python3 tools/cv-tailor/scripts/build_cv.py <cmd> --workspace bank [--out artifacts/cvs]`.
 
-Output is one folder per version, and every PDF has the same file name: `<out>/<recipe>/index.html` (the page with the design switcher) and `<out>/<recipe>/<design>/<First>-<Last>-CV.pdf`, where design is `blueprint`, `cards`, `newspaper` or `plain`. The folder says which version it is; the file a recruiter receives never does. Everything under the output folder is generated: change the bank, a recipe or the tool, never the output.
+Output is one folder per version, and every PDF has the same file name: `<out>/<recipe>/index.html` (the page with the design switcher) and `<out>/<recipe>/<design>/<First>-<Last>-CV.pdf`, where design is `blueprint`, `cards`, `newspaper`, `scrapbook`, `plain` or one of your own (see the `cv-design` skill). The folder says which version it is; the file a recruiter receives never does. Everything under the output folder is generated: change the bank, a recipe or the tool, never the output.
 
 | Command | What it does |
 |---|---|
-| `cv bank/recipes/x.yaml --pdf` | Builds one version in the four designs (`blueprint`, `cards`, newspaper broadsheet `news-a`, `plain` for application portals), fit-checks each, puts the ones that fit behind a Design switcher in the page, exports the PDF of the recipe's design. `--pdf-all` exports every design that fits; `--designs a,b` limits them. Exit code 2 means the recipe's design overflows. |
+| `cv bank/recipes/x.yaml --pdf` | Builds one version in every design (`blueprint`, `cards`, newspaper broadsheet `news-a`, `scrapbook`, `plain` for application portals, and any of your own), fit-checks each, puts the ones that fit behind a Design switcher in the page, exports the PDF of the recipe's design. `--pdf-all` exports every design that fits; `--designs a,b` limits them. Exit code 2 means the recipe's design overflows. |
 | `all --pdf-all` | Builds every recipe, the bank page (`<out>/achievement-bank/index.html`) and the index of versions (`<out>/index.html`), and removes the folder of any version whose recipe is gone. |
 | `serve` | Builds everything with PDFs, serves the output folder at `http://localhost:8765/`, and rebuilds when the bank, a recipe, an asset or the tool changes. Open pages reload themselves and show the error when a build fails. Use it while editing. |
 | `rank --jd job.md` | Scores bank entries against a job description and lists capabilities the job stresses that have no verified evidence. A starting point, not a decision. |
@@ -32,7 +32,7 @@ Output is one folder per version, and every PDF has the same file name: `<out>/<
 | `bank` | Regenerates the bank page only. |
 | `lint` | Catches unknown ids, missing fields and broken recipe references. |
 
-Needs PyYAML, and fontTools for the hand-lettered name in `blueprint` and `cards`. Fit checks and PDFs need Playwright (`pip install playwright && playwright install chromium`); without it, say the fit is unchecked.
+Needs PyYAML, and fontTools for the hand-lettered name in `blueprint` and `scrapbook`. Fit checks and PDFs need Playwright (`pip install playwright && playwright install chromium`); without it, say the fit is unchecked. To make a design of your own, or restyle one, use the `cv-design` skill.
 
 ## What a tailored CV has to do
 

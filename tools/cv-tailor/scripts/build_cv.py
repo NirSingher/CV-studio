@@ -13,7 +13,7 @@ so the folder says which version and design it is:
   index.html                               the versions, how each design fits, and their PDFs
   achievement-bank/index.html              the bank as a browsable table
   <recipe>/index.html                      one version in every design that fits, with a design switcher
-  <recipe>/<design>/<First>-<Last>-CV.pdf  design is blueprint, cards, newspaper or plain
+  <recipe>/<design>/<First>-<Last>-CV.pdf  design is blueprint, cards, newspaper, scrapbook, plain or one of your own
 
 Commands:
   build_cv.py cv recipes/default.yaml [--pdf] [--pdf-all] [--designs blueprint,plain]
@@ -28,7 +28,8 @@ Commands:
   build_cv.py lint                               check the bank for unknown ids, missing fields, untagged entries
 
 Designs: blueprint (framed grid with a numbers band), cards (index cards and number tiles), news-a (newspaper
-broadsheet), plain (single column, for application portals). The page break is chosen per design.
+broadsheet), scrapbook (taped polaroid, lettered name), plain (single column, for application portals), and any design
+of your own: two files in designs/ and assets/ (tools/cv-design/SKILL.md). The page break is chosen per design.
 
 Requires PyYAML. Fit-checking and PDF export use Playwright (pip install playwright && playwright install chromium);
 without it the HTML is still built and the check is skipped.
@@ -106,7 +107,7 @@ def icon(name, ws):
 # A CV is built in two steps:
 #   1. build_model() turns bank + recipe into finished pieces of HTML (masthead parts, roles, skills ...)
 #   2. a design function arranges those pieces into A4 sheets.
-# Designs: blueprint, cards, news-a (newspaper broadsheet), plain (single column, ATS-safe).
+# Designs: blueprint, cards, news-a (newspaper broadsheet), plain (single column, ATS-safe), and the modules in designs/.
 # Every requested design is fit-checked; the page break is chosen per design; the output HTML
 # carries all designs that fit, with a switcher in the toolbar.
 
@@ -114,7 +115,7 @@ DESIGN_TITLES = {
     "plain": "Plain (ATS-safe)",
 }
 NAME_ANGLE = -12          # degrees; the whole name climbs
-HAND_DESIGNS = ("blueprint", "cards")  # designs that letter the name by hand: the toolbar offers a name font for them
+HAND_DESIGNS = ("blueprint",)  # designs that letter the name by hand with a name font from the bank: the toolbar offers the font menu for them
 
 # ---------- hand-lettered name ----------
 
@@ -195,18 +196,15 @@ def name_fonts(bank, ws):
     return out
 
 def name_svgs(fonts, name):
-    """Two renderings per font: two staggered lines (blueprint) and one line (cards)."""
+    """One rendering per font: the name on two staggered lines, drawn as outlines (blueprint)."""
     try:
         import fontTools  # noqa: F401
     except ImportError:
         return {}
-    parts = name.split(" ", 1)
     out = {}
     for fid, f in fonts.items():
         attrs = f'data-font="{fid}" aria-hidden="true" focusable="false"'
-        two, _ = name_svg(f["path"], parts, attrs=attrs, thin=f["thin"])
-        one, _ = name_svg(f["path"], [name], indent=0, attrs=attrs, thin=f["thin"])
-        out[fid] = {"two": two, "one": one}
+        out[fid] = name_svg(f["path"], name.split(" ", 1), attrs=attrs, thin=f["thin"])[0]
     return out
 
 def render_items(bank, ids, voice):
@@ -402,14 +400,14 @@ def _avatar(m, cls="avatar"):
         return ""
     return f'<img class="{cls}" src="{m["avatar"]}" alt="Illustrated portrait of {esc(m["b"]["name"])}" width="240" height="240">'
 
-def _name_block(m, lines, meta):
+def _name_block(m, meta):
     """Name (vector lettering plus a text copy for screen readers and PDF parsers) and the title block under it."""
     name = esc(m["b"]["name"])
     if m["hand"]:
-        svgs = "".join(v[lines] for v in m["name_svgs"].values())
+        svgs = "".join(m["name_svgs"].values())
         h1 = f'<h1 class="name nm hand-name"><span class="name-text">{name}</span>{svgs}</h1>'
     else:
-        h1 = f'<h1 class="name nm">{name.replace(" ", "<br>", 1) if lines == "two" else name}</h1>'
+        h1 = f'<h1 class="name nm">{name.replace(" ", "<br>", 1)}</h1>'
     return f'<div class="nmwrap">{h1}<div class="nm-meta">{meta}</div></div>'
 
 def _split(m, brk):
@@ -466,6 +464,7 @@ def design_plain(m, brk):
     return design_ledger(m, brk, plain_style=True)
 
 DESIGNS = {"plain": design_plain}
+DESIGN_DIRS = {"blueprint": "blueprint", "cards": "cards", "news-a": "newspaper", "plain": "plain"}  # design key → its folder in the output
 
 # ---------- display fonts (embedded as woff2 from assets/fonts/display/) ----------
 
@@ -640,7 +639,7 @@ def design_blueprint(m, brk):
     first, second = _split(m, brk)
     status = f'<p class="status">{m["status"]}</p>' if m["status"] else ""
     title_meta = f'<p class="title">{m["headline"]}</p>{status}'
-    top = (f'<div class="bp-top"><div class="bp-name">{_name_block(m, "two", title_meta)}</div>'
+    top = (f'<div class="bp-top"><div class="bp-name">{_name_block(m, title_meta)}</div>'
            f'<section class="bp-box bp-profile" aria-labelledby="bp-h-profile"><h2 id="bp-h-profile">{esc(L["profile"])}</h2>'
            f'<div class="bp-profile-body">{_avatar(m, "bp-avatar")}<p>{m["profile"]}</p></div></section></div>')
     contact = f'<p class="contact bp-contact">{m["contact"]}</p>'
@@ -667,7 +666,8 @@ def design_cards(m, brk):
     L = m["labels"]
     first, second = _split(m, brk)
     meta = f'<p class="title">{m["headline"]}</p><p class="contact">{m["contact"]}</p>'
-    head = f'<header class="cd-head">{_avatar(m, "cd-avatar")}{_name_block(m, "one", meta)}</header>'
+    name = f'<div class="nmwrap"><h1 class="name">{esc(m["b"]["name"])}</h1><div class="nm-meta">{meta}</div></div>'
+    head = f'<header class="cd-head">{_avatar(m, "cd-avatar")}{name}</header>'
     tiles = ('<div class="cd-tiles" role="list" aria-label="Key numbers">'
              + "".join(f'<div class="cd-tile" role="listitem"><span class="v">{v}</span><span class="l">{l}</span></div>' for v, l in m["numbers"])
              + "</div>") if m["numbers"] else ""
@@ -693,10 +693,39 @@ DESIGN_TITLES.update(BOXED)
 DESIGNS.update({"blueprint": design_blueprint, "cards": design_cards})
 DESIGNS = {d: DESIGNS[d] for d in ("blueprint", "cards", "news-a", "plain")}  # the order of the switcher and the index
 
+# ---------- designs of your own ----------
+# A design of your own is two files in this tool's folder: designs/<key>.py, which arranges the model's pieces into A4
+# sheets and registers itself, and assets/<key>.css. Every designs/*.py is loaded and every assets/*.css is embedded, so
+# adding a design never means editing this file. The cv-design skill (tools/cv-design/SKILL.md) walks through it.
 
+def add_design(key, title, fn, folder=None, fonts=()):
+    """Register a design. `fn(m, brk)` returns the design's sheets, one string per A4 page; `title` is what the switcher
+    shows; `folder` names the design's folder in the output (default: the key); `fonts` lists (family, weight or range,
+    file in assets/fonts/display/) to embed."""
+    if key in DESIGNS:
+        raise ValueError(f"design {key!r} is already registered")
+    DESIGNS[key] = fn
+    DESIGN_TITLES[key] = title
+    DESIGN_DIRS[key] = folder or key
+    DISPLAY_FONTS.extend(f for f in fonts if f not in DISPLAY_FONTS)
+
+def load_designs():
+    import importlib.util
+    this = sys.modules[__name__]
+    for path in sorted((SKILL_DIR / "designs").glob("*.py")):
+        spec = importlib.util.spec_from_file_location(f"cv_design_{path.stem}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.register(this)
+
+load_designs()
+DESIGNS["plain"] = DESIGNS.pop("plain")  # plain stays last
+DESIGN_DIRS = {d: DESIGN_DIRS[d] for d in DESIGNS}
 
 def page_css(ws):
-    css = "\n".join(p.read_text(encoding="utf-8") for p in (CSS_PATH, SHARED_CSS_PATH, NEWS_CSS_PATH, DESIGN_CSS_PATH) if p.exists())
+    base = [CSS_PATH, SHARED_CSS_PATH, NEWS_CSS_PATH, DESIGN_CSS_PATH]
+    extra = [p for p in sorted((SKILL_DIR / "assets").glob("*.css")) if p not in base]  # a design of your own brings its own
+    css = "\n".join(p.read_text(encoding="utf-8") for p in base + extra if p.exists())
     css += "\n" + _font_faces(ws)
     fonts = ws / "assets" / "fonts"
     for key, fn in (("FONT_REG", "Literata.woff2"), ("FONT_BOLD", "Literata_Bold.woff2"), ("FONT_DISPLAY", "Literata_Display.woff2")):
@@ -1166,8 +1195,6 @@ def lint(bank, ws):
 
 # ---------- output ----------
 
-DESIGN_DIRS = {"blueprint": "blueprint", "cards": "cards", "news-a": "newspaper", "plain": "plain"}
-
 def pdf_name(bank):
     """Every exported CV carries the same file name; its folder says which version and design it is."""
     return "-".join(bank.d["basics"]["name"].split()) + "-CV.pdf"
@@ -1308,12 +1335,13 @@ RELOAD_SNIPPET = """<script>
 def serve(ws, out, port):
     """Build everything with PDFs, serve <out> on localhost, and rebuild whenever an input changes."""
     tool = pathlib.Path(__file__).resolve()
+    design_dir = SKILL_DIR / "designs"
     recipe_dir = ws / "recipes"
     state = {"stamp": 0, "error": ""}
     rows = {}
 
     def inputs():
-        files = [ws / "bank.yaml", tool, *recipe_dir.glob("*.yaml"), *(SKILL_DIR / "assets").glob("*.css")]
+        files = [ws / "bank.yaml", tool, *recipe_dir.glob("*.yaml"), *(SKILL_DIR / "assets").glob("*.css"), *design_dir.glob("*.py")]
         files += [p for p in (ws / "assets").rglob("*") if p.is_file()]
         return {p: p.stat().st_mtime_ns for p in files if p.exists()}
 
@@ -1351,9 +1379,12 @@ def serve(ws, out, port):
             now = inputs()
             changed = {p for p in now.keys() | seen.keys() if now.get(p) != seen.get(p)}
             seen = now
-            if tool in changed:
+            code = {p for p in changed if p == tool or p.parent == design_dir}  # the tool and designs of your own are code: restart
+            if code:
                 try:
-                    compile(tool.read_text(encoding="utf-8"), str(tool), "exec")
+                    for p in code:
+                        if p.exists():
+                            compile(p.read_text(encoding="utf-8"), str(p), "exec")
                 except SyntaxError:
                     state["error"] = traceback.format_exc(limit=0)
                     state["stamp"] += 1

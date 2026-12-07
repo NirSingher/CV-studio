@@ -1,6 +1,6 @@
 /* Blueprint and index cards: two boxed layouts built on the base sheet in cv.css.
- * Blueprint is cobalt line-work on grid paper; cards are forest green on cream. Both letter the name by hand when the
- * bank lists name fonts, and both show a short set of figures from the recipe's `numbers`. */
+ * Blueprint is cobalt line-work on grid paper and letters the name by hand when the bank lists name fonts; cards are
+ * plum on cream with a plain upright name. Both show a short set of figures from the recipe's `numbers`. */
 
 /* ---------- hand-lettered name ----------
    The name is drawn as vector outlines, one SVG per font; body[data-nf] picks which shows, and the toolbar's Name
@@ -81,51 +81,52 @@
 .d-blueprint .dial .l { color: var(--bp-ink); }
 .d-blueprint .foot { color: var(--bp-muted); padding-top: 2.4mm; }
 
-/* ---------- Index cards: forest green on cream ---------- */
+/* ---------- Index cards: plum on cream ---------- */
+/* The accent was chosen with the palette tool of the cv-design skill: Colormind and The Color API, asked for colours
+ * that go with this cream, suggest lilac, thistle and plum (hue 317 to 334). Plum is deepened to read at 7:1 or more on the
+ * cream, on the card and on its own tint; the ink and the muted text keep the same hue. */
 :root {
-  --cd: oklch(42% 0.09 158);
-  --cd-ink: oklch(22% 0.02 158);
-  --cd-muted: oklch(43% 0.03 158);
+  --cd: oklch(44% 0.115 320);
+  --cd-ink: oklch(23% 0.02 320);
+  --cd-muted: oklch(46% 0.03 320);
   --cd-paper: oklch(96.8% 0.014 88);
   --cd-card: oklch(99.4% 0.004 88);
-  --cd-soft: oklch(93.5% 0.035 158);
+  --cd-soft: oklch(93.5% 0.024 320);
   --cd-line: 0.9pt;
 }
-.d-cards { --nm-h: 19mm; }
-.d-cards .sheet { background: var(--cd-paper); color: var(--cd-ink); padding: 9mm 10mm 7mm; gap: 2.6mm; }
+.d-cards .sheet { background: var(--cd-paper); color: var(--cd-ink); padding: 10mm 14mm 8mm; gap: 4.2mm; }
 .d-cards h1, .d-cards h2, .d-cards strong { color: var(--cd); }
 .d-cards h2 { font-size: 10.8pt; }
 .d-cards h3 { color: var(--cd-ink); }
-.cd-head { display: flex; gap: 5mm; align-items: center; border: var(--cd-line) solid var(--cd); background: var(--cd-card); padding: 3.4mm 5mm; }
+.cd-head { display: flex; gap: 6mm; align-items: center; border: var(--cd-line) solid var(--cd); background: var(--cd-card); padding: 3.8mm 6.5mm; }
 .cd-avatar { width: 21mm; height: 21mm; flex: none; border-radius: 50%; object-fit: cover; border: var(--cd-line) solid var(--cd); }
 .d-cards .cd-head > .nmwrap { flex: 1; }
-.d-cards .hand-name { color: var(--cd); --name-ghost: var(--cd-card); }
-.d-cards .name { font-size: 27pt; line-height: 1; }
+.d-cards .name { font-family: var(--font-display); font-weight: 400; font-size: 29pt; line-height: 1.05; letter-spacing: -0.01em; }
 .d-cards .title { margin-top: 1.6mm; font-size: 11pt; color: var(--cd-ink); }
-.d-cards .contact { margin-top: 2.6mm; }
+.d-cards .contact { margin-top: 3mm; }
 .d-cards .contact, .d-cards .contact a { color: var(--cd-ink); }
 .d-cards .ic { color: var(--cd); }
 .cd-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--cd-line) solid var(--cd); background: var(--cd-card); }
-.cd-tile { padding: 2mm 3mm; display: grid; gap: 0.6mm; align-content: start; }
+.cd-tile { padding: 2.2mm 4mm; display: grid; gap: 0.8mm; align-content: start; }
 .cd-tile + .cd-tile { border-left: var(--cd-line) solid var(--cd); }
 .cd-tile .v { font-family: var(--font-display); font-size: 19pt; line-height: 1; color: var(--cd); }
 .cd-tile .l { font-size: 7.8pt; line-height: 1.25; color: var(--cd-muted); }
-.cd-card { border: var(--cd-line) solid var(--cd); background: var(--cd-card); padding: 2.6mm 4mm; }
-.cd-profile p { margin-top: 1mm; font-size: 9.3pt; line-height: 1.42; }
-.cd-status { display: inline-block; margin-top: 2mm; padding: 0.6mm 2.6mm; border-radius: 999px; background: var(--cd-soft); color: var(--cd); font-weight: 700; font-size: 8.2pt; }
-.cd-sec { margin: 0.6mm 0 2mm; }
-.d-cards .r.cd-card { padding: 0; margin-bottom: 2.2mm; }
-.d-cards .r-head { padding: 1.5mm 4mm; border-bottom: var(--cd-line) solid var(--cd); background: var(--cd-soft); }
+.cd-card { border: var(--cd-line) solid var(--cd); background: var(--cd-card); padding: 2.8mm 5.5mm; }
+.cd-profile p { margin-top: 1.2mm; font-size: 9.3pt; line-height: 1.42; }
+.cd-status { display: inline-block; margin-top: 2.4mm; padding: 0.6mm 2.6mm; border-radius: 999px; background: var(--cd-soft); color: var(--cd); font-weight: 700; font-size: 8.2pt; }
+.cd-sec { margin: 1mm 0 2.4mm; }
+.d-cards .r.cd-card { padding: 0; margin-bottom: 4.2mm; }
+.d-cards .r-head { padding: 1.7mm 5.5mm; border-bottom: var(--cd-line) solid var(--cd); background: var(--cd-soft); }
 .d-cards .r-when { color: var(--cd); }
-.d-cards .r > .context, .d-cards .r > .scope, .d-cards .r > ul, .d-cards .r > .group, .d-cards .r > .aod { margin-left: 4mm; margin-right: 4mm; }
-.d-cards .r > .context { margin-top: 1.4mm; color: var(--cd-muted); }
-.d-cards .r > :last-child { margin-bottom: 1.8mm; }
+.d-cards .r > .context, .d-cards .r > .scope, .d-cards .r > ul, .d-cards .r > .group, .d-cards .r > .aod { margin-left: 5.5mm; margin-right: 5.5mm; }
+.d-cards .r > .context { margin-top: 1.6mm; color: var(--cd-muted); }
+.d-cards .r > :last-child { margin-bottom: 2.4mm; }
 .d-cards .group { color: var(--cd); }
 .d-cards .pos { color: var(--cd-ink); }
 .d-cards .r li::before { color: var(--cd); }
-.cd-tail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3mm; }
-.cd-stack { display: grid; gap: 3mm; align-content: start; }
-.cd-stack p { font-size: 8.6pt; line-height: 1.38; margin-top: 1mm; }
+.cd-tail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 4.2mm; }
+.cd-stack { display: grid; gap: 4.2mm; align-content: start; }
+.cd-stack p { font-size: 8.6pt; line-height: 1.38; margin-top: 1.2mm; }
 .cd-stack .yr { color: var(--cd-muted); }
 .cd-facts dt { font-weight: 700; color: var(--cd-ink); margin-top: 1.8mm; }
 .cd-facts dd { margin: 0.2mm 0 0; font-size: 8.8pt; line-height: 1.38; }
@@ -135,7 +136,7 @@
  * continues on page 2 reads on without a second heading. */
 @media screen and (max-width: 235mm) {
   .d-blueprint, .d-cards { --z: 1.4; --text-body: 9.15pt; --text-small: 8.2pt; --text-role: 10.2pt; --text-section: 11pt; --text-title: 12pt; }
-  .d-blueprint .sheet, .d-cards .sheet { zoom: 1.4; }
+  .d-blueprint .sheet, .d-cards .sheet { zoom: 1.4; font-size: 9.15pt; }   /* the page's own size: the body's is a screen size here, and zoom would enlarge it */
   .bp-top, .bp-body, .cd-tail, .bp-dials { grid-template-columns: minmax(0, 1fr); }
   .cd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cd-tile:nth-child(3) { border-left: 0; }

@@ -20,10 +20,11 @@ roles:
     structure: groups
     groups:
       - label: Agent quality and tooling
-        items: [fernhollow-eval-gate, fernhollow-default-model, fernhollow-run-replay]
+        items: [fernhollow-eval-gate, fernhollow-default-model]
       - label: Growth, revenue and discovery
         items: [fernhollow-activation, fernhollow-pricing, fernhollow-pilots]
   - id: brindlewood
+    hide_context: true
     items: [brindlewood-seat-activation, brindlewood-acceptance-ab, brindlewood-eval-suite, brindlewood-mentoring]
   - id: ostrander
     items: [ostrander-cost, ostrander-data-quality, ostrander-explainability, ostrander-quote-time]

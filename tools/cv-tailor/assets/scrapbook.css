@@ -1,0 +1,108 @@
+/* Scrapbook: cream paper, a taped polaroid, a multicolour hand-lettered name, blue capitals with a wavy underline,
+ * diamond bullets. Poppins and DM Mono (SIL Open Font License) come from assets/fonts/display/. Every rule is scoped
+ * under .d-scrapbook; the --sb-* variables are set there too. Text colours are all 4.5:1 or better on the paper. */
+
+.d-scrapbook {
+  --sb-paper: oklch(96.6% 0.025 60);
+  --sb-card: oklch(99.5% 0 0);
+  --sb-ink: oklch(30% 0.03 260);
+  --sb-blue: oklch(50% 0.09 255);
+  --sb-muted: oklch(48% 0.03 260);
+  --sb-rule: oklch(85% 0.03 60);
+  --sb-coral: oklch(55% 0.15 25);
+  --sb-blue-2: oklch(50% 0.12 255);
+  --sb-ochre: oklch(52% 0.1 75);
+  --sb-green: oklch(50% 0.1 165);
+  --sb-pink: oklch(52% 0.15 330);
+  --sb-yellow: oklch(86% 0.13 90);
+  --sb-tape: oklch(88% 0.09 95 / 0.85);
+  --sb-swash: oklch(70% 0.14 35);
+  --sb-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --sb-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --sb-side-w: 58mm;
+}
+.d-scrapbook .sheet { background: var(--sb-paper); color: var(--sb-ink); padding: 11mm 13mm 8mm; }
+.d-scrapbook h1, .d-scrapbook h2, .d-scrapbook h3, .d-scrapbook strong { color: var(--sb-ink); }
+.d-scrapbook .context, .d-scrapbook .scope, .d-scrapbook .pos { max-width: none; }
+.d-scrapbook .context, .d-scrapbook .yr, .d-scrapbook .sb-nums .l { color: var(--sb-muted); }
+
+/* head: the polaroid on the left, hello, name, profile and contact on the right */
+.d-scrapbook .sb-head {
+  display: grid; grid-template-columns: 50mm minmax(0, 1fr); column-gap: 9mm; margin-bottom: 6mm;
+  grid-template-areas: "photo hello" "photo name" "photo intro" "photo contact"; grid-template-rows: auto auto auto 1fr;
+}
+.ph-none .d-scrapbook .sb-head, .d-scrapbook .sb-head.no-photo {
+  grid-template-columns: minmax(0, 1fr); grid-template-areas: "hello" "name" "intro" "contact"; grid-template-rows: none;
+}
+.ph-none .d-scrapbook .sb-polaroid { display: none; }
+.d-scrapbook .sb-polaroid {
+  grid-area: photo; align-self: start; margin: 5mm 0 0; padding: 3mm 3mm 11mm; background: var(--sb-card);
+  transform: rotate(-3deg); box-shadow: 0 1mm 2.5mm oklch(30% 0.02 60 / 0.2);
+}
+.d-scrapbook .sb-tape { display: block; width: 22mm; height: 7mm; margin: -6mm auto -1mm; background: var(--sb-tape); transform: rotate(-5deg); position: relative; }
+.d-scrapbook .sb-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.d-scrapbook .sb-hello { grid-area: hello; font-family: var(--sb-sans); font-weight: 600; font-size: 15pt; line-height: 1.2; color: var(--sb-blue); }
+.d-scrapbook .sb-name { grid-area: name; position: relative; height: 19mm; margin: 0.4mm 0 1.4mm; }
+.d-scrapbook .sb-name:not(:has(svg)) { height: auto; font-family: var(--sb-sans); font-weight: 700; font-size: 26pt; line-height: 1.1; color: var(--sb-blue); }
+.d-scrapbook .sb-name .name-text { display: block; height: 0; overflow: visible; color: var(--sb-paper); font-family: var(--font-body); font-size: 20pt; font-weight: 400; line-height: 1; white-space: nowrap; pointer-events: none; }
+.d-scrapbook .sb-name svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.d-scrapbook .sb-intro { grid-area: intro; }
+.d-scrapbook .sb-title { font-family: var(--sb-sans); font-weight: 600; font-size: 9.4pt; line-height: 1.3; color: var(--sb-ink); }
+.d-scrapbook .sb-profile { margin-top: 1.6mm; font-family: var(--sb-mono); font-size: 7.6pt; line-height: 1.55; }
+.d-scrapbook .sb-status { display: inline-block; margin-top: 2mm; font-family: var(--sb-sans); padding: 0.4mm 2.4mm; border-radius: 999px; border: 0.8pt solid var(--sb-blue); font-size: var(--text-small); font-weight: 700; color: var(--sb-blue); }
+.d-scrapbook .sb-contact { grid-area: contact; margin-top: 2.6mm; }
+.d-scrapbook .sb-chip { display: inline-block; margin-bottom: 1.6mm; padding: 0.6mm 2.4mm; background: var(--sb-yellow); font-family: var(--sb-sans); font-weight: 700; font-size: 7.6pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sb-ink); }
+.d-scrapbook .sb-contact .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 4mm; margin: 0; font-family: var(--sb-mono); font-size: 7.2pt; }
+.d-scrapbook .sb-contact .contact > * { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.d-scrapbook .contact, .d-scrapbook .contact a { color: var(--sb-ink); }
+.d-scrapbook .ic { color: var(--sb-blue); }
+
+/* body: jobs left, side column right */
+.d-scrapbook .sb-cols { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--sb-side-w); column-gap: 9mm; }
+.d-scrapbook .sb-main, .d-scrapbook .sb-side { min-width: 0; }
+.d-scrapbook .sb-side .sb-sec + .sb-sec { margin-top: 4.4mm; }
+.d-scrapbook .sb-h { margin-bottom: 3.6mm; font-family: var(--sb-sans); font-weight: 700; font-size: 12.5pt; line-height: 1.2; text-transform: uppercase; color: var(--sb-blue); }
+.d-scrapbook .sb-h span { text-decoration: underline wavy var(--sb-swash); text-decoration-thickness: 1.3pt; text-underline-offset: 2mm; text-decoration-skip-ink: none; }
+.d-scrapbook .sb-cont { font-family: var(--sb-mono); font-size: 0.55em; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--sb-muted); text-decoration: none; }
+.d-scrapbook .sb-side p, .d-scrapbook .sb-side dd, .d-scrapbook .sb-nums { font-size: 8.3pt; line-height: 1.4; }
+.d-scrapbook .sb-edu p + p { margin-top: 1.6mm; }
+.d-scrapbook .sb-facts dt { margin-top: 1.8mm; font-weight: 700; color: var(--sb-ink); }
+.d-scrapbook .sb-facts div:first-child dt { margin-top: 0; }
+.d-scrapbook .sb-facts dd { margin: 0.2mm 0 0; }
+.d-scrapbook .sb-nums { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.8mm; }
+.d-scrapbook .sb-nums .v { display: block; font-family: var(--sb-sans); font-weight: 700; font-size: 13pt; line-height: 1.15; color: var(--sb-coral); }
+
+/* jobs: the box shape is shared (designs.css); here a rule between them, diamonds for bullets */
+.d-scrapbook .r { padding: 2mm 0 1.6mm; }
+.d-scrapbook .r + .r { border-top: 0.5pt solid var(--sb-rule); }
+.d-scrapbook .r:first-child { padding-top: 0; }
+.d-scrapbook .r h3 { font-family: var(--sb-sans); font-weight: 600; font-size: 9.6pt; color: var(--sb-blue); }
+.d-scrapbook .r .pos { color: var(--sb-ink); }
+.d-scrapbook .r .group { color: var(--sb-ink); }
+.d-scrapbook .r-when, .d-scrapbook .r .context { font-family: var(--sb-mono); font-size: 7.4pt; }
+.d-scrapbook .r-when { color: var(--sb-muted); }
+.d-scrapbook .r li::before { content: ""; top: 0.5em; left: 0.3mm; width: 1.6mm; height: 1.6mm; background: var(--sb-coral); transform: rotate(45deg); }
+.d-scrapbook .aod span { border-top-color: var(--sb-rule); }
+.d-scrapbook .foot { color: var(--sb-muted); }
+
+/* Narrow screens: print sizes scaled by zoom 1.4, everything stacked, a continued job reads on. */
+@media screen and (max-width: 235mm) {
+  .d-scrapbook { --z: 1.4; --text-body: 9.15pt; --text-small: 8.2pt; --text-role: 10.2pt; --text-section: 11pt; --text-title: 12pt; }
+  .d-scrapbook .sheet { zoom: 1.4; font-size: 9.15pt; background: var(--sb-paper); padding: 0; }
+  .d-scrapbook.sheets { background: var(--sb-paper); }
+  .d-scrapbook .sb-head { display: block; margin-bottom: 5mm; }
+  .d-scrapbook .sb-polaroid { width: 44mm; margin: 6mm 0 3mm 2mm; }
+  .d-scrapbook .sb-name { height: 17mm; }
+  .d-scrapbook .sb-contact .contact { grid-template-columns: minmax(0, 1fr); }
+  /* the columns dissolve into the page: every page's jobs read on in order, then the side columns follow */
+  .d-scrapbook .sb-cols { display: contents; }
+  .d-scrapbook .sb-main { order: 1; }
+  .d-scrapbook .sb-side { order: 2; margin-top: 6mm; }
+  .d-scrapbook .sb-head { order: 0; }
+  .d-scrapbook .sheet ~ .sheet .sb-main .sb-h { display: none; }
+  .d-scrapbook .sheet ~ .sheet .sb-main .r:first-child:not(.cont) { padding-top: 2mm; border-top: 0.5pt solid var(--sb-rule); }
+  .d-scrapbook .r-head { flex-direction: column; gap: 2px; }
+  .d-scrapbook .r.cont > .r-head { display: none; }
+  .d-scrapbook .r.cont > ul { margin-top: 0; }
+  .d-scrapbook .sheet:has(+ .sheet .r.cont) .sb-main .r:last-child { padding-bottom: 0; }
+}

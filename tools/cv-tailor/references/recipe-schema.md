@@ -9,9 +9,9 @@ profile: growth                     # key in bank.yaml → profiles
 voice: i                            # i | we | consulting | deployed | technical   (missing variants fall back to i)
 labels: colloquial                  # formal | colloquial | consulting
 style: ink                          # ink | plain; plain makes `plain` the default design
-design: news-a                      # design shown first and exported by --pdf: blueprint | cards | news-a | plain
-designs: [blueprint, news-a, plain] # optional: limit the designs offered in the switcher (default: all four)
-numbers: [activation, seat-activation, invite, mau]   # keys in bank.yaml → numbers: the short set, four ids, for the numbers band (blueprint) and the tiles (cards)
+design: news-a                      # design shown first and exported by --pdf: blueprint | cards | news-a | scrapbook | plain | one of your own
+designs: [blueprint, news-a, plain] # optional: limit the designs offered in the switcher (default: every design)
+numbers: [activation, seat-activation, invite, mau]   # keys in bank.yaml → numbers: the short set, four ids, for the numbers band (blueprint), the tiles (cards) and the side list (scrapbook)
 numbers_pane: [activation, seat-activation, invite, mau, pricing, default-model, teacher-use, pilots]   # the newspaper's figures pane; start from bank.yaml → number_sets.<role>
 skills_short: [Funnel and cohort analysis, ...]   # optional sidebar list (newspaper); omit to use the bank's list, [] to use the labelled skills below
 compact: false                      # true tightens type and spacing; use for one-page versions
@@ -21,7 +21,7 @@ status: Open to Senior Product roles in growth and platform   # one line under t
 pages: 2                            # 1 or 2
 break_after: brindlewood            # preferred role to end page 1; each design may move it, or continue a role on page 2, to fit
 aod_labels: [Achievement, Outcome, Drivers]   # column labels when a role uses structure: aod
-name_style: hand                    # hand (default): vector lettering of the name in blueprint and cards when the bank lists name_fonts; text: plain type
+name_style: hand                    # hand (default): vector lettering of the name in blueprint (and the multicolour name of scrapbook) when the bank lists name_fonts; text: plain type
 name_font: caveat-brush             # key in bank.yaml → name_fonts shown first (the toolbar's Name menu lets a reader change it)
 roles:                              # in display order
   - id: fernhollow                  # key in bank.yaml → roles
@@ -55,7 +55,8 @@ Group labels are free text. A recipe's group labels are part of its framing: "Ag
 | Design | Look | Best for |
 |---|---|---|
 | `blueprint` | Framed grid in cobalt on grid paper: the name hand-lettered in two staggered lines beside a profile box with the portrait, a contact strip, experience in the wide column and skills in the side column, and a "By the numbers" band of four figures at the foot of page 1. Page 2 continues the experience and puts education, languages and interests in the side column. | General versions and technical employers |
-| `cards` | Forest green on cream: a header card with the portrait and the hand-lettered name, a row of four number tiles, the profile card, and each job on its own card with a tinted heading. Skills, education and the closing sections sit on cards at the end. | Employers that read a CV as a set of short proofs |
+| `cards` | Plum on cream: a header card with the portrait and a plain upright name, a row of four number tiles, the profile card, and each job on its own card with a tinted heading and room around it. Skills, education and the closing sections sit on cards at the end. | Employers that read a CV as a set of short proofs |
+| `scrapbook` | Peach paper: a taped, tilted polaroid of the portrait, "Hello! I’m", the name in multicolour hand lettering, the profile in a mono face, a yellow contact chip, jobs in the main column with diamond bullets and the side column on the right with wavy-underlined headings. | Creative fields and warm, personal applications |
 | `news-a` | Newspaper broadsheet: nameplate with the portrait beside the name, dateline with contact details, headline and lede with a drop cap, slim career strip, experience in two newspaper columns, and an "in figures" pane grouped by company. | Growth and design-minded companies |
 | `plain` | Single column, conventional, no decoration, no photo | Application portals that parse the CV into fields, consulting one-pagers |
 

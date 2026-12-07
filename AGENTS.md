@@ -1,4 +1,4 @@
-# CV2026: instructions for agents
+# CV studio: instructions for agents
 
 This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in four designs. Nothing a recruiter sees is written by hand. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers); the tool is meant to be used with a real bank in its place.
 

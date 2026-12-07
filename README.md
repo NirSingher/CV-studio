@@ -1,4 +1,4 @@
-# CV2026
+# CV studio
 
 One **achievement bank**, many **tailored CV versions**, four **designs**, and a build tool that turns them into fit-checked HTML and PDF. Every fact lives once, in `bank/bank.yaml`; a small recipe per version picks from it; the build checks each version fits its page.
 
@@ -13,7 +13,7 @@ To tailor the CV to a job, follow Workflow A in `tools/cv-tailor/SKILL.md`. Agen
 ## What is here
 
 ```
-CV2026/
+CV-studio/
   README.md                 this file
   AGENTS.md                 instructions for agents: where things are, the tailoring order, commands, rules (CLAUDE.md imports it)
   .omp/RULES.md             the few rules that stay in force through a long session and reach subagents

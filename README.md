@@ -1,14 +1,14 @@
 # CV studio
 
-One **achievement bank**, many **tailored CV versions**, four **designs**, and a build tool that turns them into fit-checked HTML and PDF. Every fact lives once, in `bank/bank.yaml`; a small recipe per version picks from it; the build checks each version fits its page.
+One **achievement bank**, many **tailored CV versions**, five **designs** (and a skill for making your own), and a build tool that turns them into fit-checked HTML and PDF. Every fact lives once, in `bank/bank.yaml`; a small recipe per version picks from it; the build checks each version fits its page.
 
 The data here is a **fictional example**: Morgan Vale, invented employers (Fernhollow, Brindlewood Software, Ostrander Risk, Quillon Learning, Halyard Logistics) and invented figures. It shows every feature of the tool. Replace `bank/` with your own bank to build your own CV.
 
-| blueprint | cards | newspaper | plain |
-|---|---|---|---|
-| <img src="docs/img/blueprint.png" alt="Blueprint design, page 1" width="200"> | <img src="docs/img/cards.png" alt="Index cards design, page 1" width="200"> | <img src="docs/img/newspaper.png" alt="Newspaper design, page 1" width="200"> | <img src="docs/img/plain.png" alt="Plain design, one page" width="200"> |
+| blueprint | cards | newspaper | scrapbook | plain |
+|---|---|---|---|---|
+| <img src="docs/img/blueprint.png" alt="Blueprint design, page 1" width="160"> | <img src="docs/img/cards.png" alt="Index cards design, page 1" width="160"> | <img src="docs/img/newspaper.png" alt="Newspaper design, page 1" width="160"> | <img src="docs/img/scrapbook.png" alt="Scrapbook design, page 1" width="160"> | <img src="docs/img/plain.png" alt="Plain design, one page" width="160"> |
 
-To tailor the CV to a job, follow Workflow A in `tools/cv-tailor/SKILL.md`. Agents start from `AGENTS.md`, which both Claude Code and omp load on their own.
+To tailor the CV to a job, follow Workflow A in `tools/cv-tailor/SKILL.md`. To make a design of your own, follow `tools/cv-design/SKILL.md`. Agents start from `AGENTS.md`, which both Claude Code and omp load on their own.
 
 ## What is here
 
@@ -17,7 +17,7 @@ CV-studio/
   README.md                 this file
   AGENTS.md                 instructions for agents: where things are, the tailoring order, commands, rules (CLAUDE.md imports it)
   .omp/RULES.md             the few rules that stay in force through a long session and reach subagents
-  .omp/skills, .claude/skills   links to tools/cv-tailor, so the skill loads as `cv-tailor`
+  .omp/skills, .claude/skills   links to tools/cv-tailor and tools/cv-design, so the skills load as `cv-tailor` and `cv-design`
   docs/
     approach.md             how the system works: principles, the bank, recipes, designs, build, tailoring
   bank/                     the workspace: everything that is content
@@ -29,8 +29,11 @@ CV-studio/
   tools/cv-tailor/          the build tool, also usable as a Claude or omp skill
     SKILL.md                workflows: tailor to a job, add evidence, mine sources, review against postings; rules
     scripts/build_cv.py     bank + recipe → HTML (all designs, with a switcher) → fit check → PDF; `serve` runs the live site
-    assets/*.css            base, shared, newspaper, and blueprint and cards styles
+    assets/*.css            base, shared, newspaper, blueprint and cards, scrapbook, and one stylesheet per design of your own
+    designs/*.py            designs of your own (scrapbook is the first), each loaded without editing build_cv.py
     references/             recipe schema, role archetypes with figure sets, and screening.md: what each role family wants proven
+  tools/cv-design/          the skill for making your own design: SKILL.md (the loop, the interview, the gates), references/, and scripts
+                            new_design.py (scaffold), preview.py (build one design and take pictures), palette.py (colours that go with a paper colour)
   artifacts/cvs/            the site and the PDFs: a folder per version and design
 ```
 
@@ -89,8 +92,9 @@ Each folder holds every design that fits, for example `default/blueprint/` for a
 | Key | Design | Use |
 |---|---|---|
 | `blueprint` | **Blueprint**: cobalt line-work on grid paper; the name hand-lettered in two staggered lines beside a profile box, experience in the wide column, skills in the side column, a band of four figures at the foot of page 1 | General versions |
-| `cards` | **Index cards**: forest green on cream; a header card, a row of four number tiles, each job on its own card | Employers that read a CV as a set of short proofs |
+| `cards` | **Index cards**: plum on cream; a header card with a plain upright name, a row of four number tiles, each job on its own card with room around it | Employers that read a CV as a set of short proofs |
 | `news-a` | **Newspaper broadsheet**: nameplate with the portrait beside the name, lede, slim career strip, experience in two columns, "in figures" pane | Growth and design-minded companies |
+| `scrapbook` | **Scrapbook**: a taped polaroid, "Hello! I’m", the name in multicolour hand lettering, diamond bullets, wavy-underlined headings | Creative fields, warm and personal applications |
 | `plain` | **Plain**: one column, no decoration | Application portals that parse CVs, consulting one-pagers |
 
 Every design keeps every word as real text in the PDF. Upload the plain design to application portals: its reading order survives every text extractor tried, which the multi-column designs do not always manage.
@@ -99,11 +103,21 @@ Every design keeps every word as real text in the PDF. Upload the plain design t
 
 Keep the structure and replace the content: `bank/bank.yaml` (the header comment documents every field), `bank/recipes/`, `bank/jobs/`, and the portrait at `bank/assets/avatar.jpg` (drop the file to build without a photo). Optional `bank/assets/icons/linkedin.svg` and `github.svg` replace the generic contact glyphs. Run `lint` after every change.
 
-To use the tool as a skill elsewhere, copy `tools/cv-tailor/` into the skills folder of your agent.
+To use the tools as skills elsewhere, copy `tools/cv-tailor/` and `tools/cv-design/` into the skills folder of your agent.
+
+## Your own design
+
+A design is two files, `tools/cv-tailor/designs/<key>.py` and `tools/cv-tailor/assets/<key>.css`, loaded without touching the build tool. `tools/cv-design/SKILL.md` is the skill for making one: it interviews you about the feel you want, turns it into fourteen design features, scaffolds a working starter, finds colours that work with your paper colour (Colormind and The Color API, checked for contrast), and iterates with pictures until it feels right.
+
+```bash
+python3 tools/cv-design/scripts/new_design.py atelier "Atelier: quiet editorial" --feel "calm, editorial"
+python3 tools/cv-design/scripts/preview.py atelier                       # fit line, pages, no-photo and phone pictures in /tmp/cv-preview
+python3 tools/cv-design/scripts/palette.py --paper "#f7f2e4" --card "#fdfbf6"
+```
 
 ## Fonts
 
-Text is set in Literata. The newspaper uses Archivo Black, Montserrat and Playfair Display; the lettered name of blueprint and cards uses Caveat Brush, Kalam or Permanent Marker. All are open-licence fonts (SIL Open Font License; Permanent Marker is Apache 2.0). Each licence sits beside its font file under `bank/assets/fonts/`.
+Text is set in Literata. The newspaper uses Archivo Black, Montserrat and Playfair Display; the lettered name uses Caveat Brush, Kalam or Permanent Marker; the scrapbook adds Poppins and DM Mono. All are open-licence fonts (SIL Open Font License; Permanent Marker is Apache 2.0). Each licence sits beside its font file under `bank/assets/fonts/`.
 
 ## Ground rules
 

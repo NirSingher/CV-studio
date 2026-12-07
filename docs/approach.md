@@ -60,11 +60,16 @@ Output is a folder per version and, inside it, a folder per design; every PDF is
 | Key | Design | Use |
 |---|---|---|
 | `blueprint` | Cobalt line-work on grid paper: hand-lettered name beside a profile box, wide experience column, side column of skills, a band of four figures | General versions |
-| `cards` | Forest green on cream: header card, number tiles, each job on its own card | Employers that read a CV as a set of short proofs |
+| `cards` | Plum on cream: header card with a plain upright name, number tiles, each job on its own card with room around it | Employers that read a CV as a set of short proofs |
 | `news-a` | Newspaper broadsheet: nameplate, lede, career strip, two-column experience, figures pane | Growth and design-minded companies |
+| `scrapbook` | Taped polaroid, "Hello! I’m", multicolour lettered name, mono profile, diamond bullets | Creative fields, warm and personal applications |
 | `plain` | Single column, no decoration | Application portals that parse CVs, consulting one-pagers |
 
-The hand-lettered name of `blueprint` and `cards` is drawn from a vector name font (`name_fonts`), tilted glyph by glyph, with a text copy of the name underneath.
+The hand-lettered name of `blueprint` (and the multicolour name of `scrapbook`) is drawn from a vector name font (`name_fonts`), tilted glyph by glyph, with a text copy of the name underneath. The cards design keeps a plain upright name on purpose.
+
+### Designs of your own
+
+A design is a Python module in `tools/cv-tailor/designs/` and a stylesheet in `tools/cv-tailor/assets/`; the build loads every one without being edited (`add_design` in `build_cv.py`). The `cv-design` skill (`tools/cv-design/`) makes them: a short interview about the feel, fourteen design features to choose, a working starter, colours found with Colormind and The Color API and checked for contrast, and a preview script that shows the page, the page without a photo and a phone-width page after every round. Scrapbook is the first design built this way.
 
 ## Tailoring a version to a job
 
@@ -84,4 +89,5 @@ A posting lists what the employer wants already proven. The full workflow is `to
 - Figures carry the company they come from, not a category. A label such as "B2B" invites a reader to skip figures outside their own category; a company name ties the number to a job on the page.
 - A figure is stated at its real scope: one onboarding step, not the funnel; a pilot count beside the conversion rate. A claim whose terms are unclear is printed in its plainest form and kept off the profile and the figures until it is clarified.
 - The page does not shrink to fit: a design that overflows is left out of the switcher, and a recipe whose own design overflows fails the build with exit code 2.
-- Fonts are open-licence only (Literata for text, Archivo Black, Montserrat and Playfair Display for the newspaper, Caveat Brush, Kalam and Permanent Marker for the lettered name); each licence sits beside its font file.
+- Fonts are open-licence only (Literata for text, Archivo Black, Montserrat and Playfair Display for the newspaper, Caveat Brush, Kalam and Permanent Marker for the lettered name, Poppins and DM Mono for the scrapbook); each licence sits beside its font file.
+- The cards design carries a plum accent chosen with the palette tool (Colormind and The Color API suggested the lilac, thistle and plum family for its cream paper), deepened to 7:1 or more; its name and title are plain upright type, and its pages keep wide margins and a clear gap between cards, which costs about one bullet per page compared with a dense layout.

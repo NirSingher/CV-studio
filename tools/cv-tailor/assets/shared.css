@@ -1,0 +1,26 @@
+/* Shared rules for the newspaper design, which adds the class "rm" to its pages.
+ * Bullet rules are scoped to job entries: the page itself is an <article class="sheet">. */
+
+.rm h1, .rm h2, .rm h3, .rm p { margin: 0; }
+.rm h1, .rm h2, .rm h3, .rm strong { color: inherit; }
+.rm ul { list-style: none; padding: 0; margin: 0; }
+.rm article:not(.sheet) ul { margin-top: 0.8mm; }
+.rm article:not(.sheet) li { position: relative; padding-left: 3.4mm; margin-top: 0.5mm; }
+.rm article:not(.sheet) li::before { content: "•"; position: absolute; left: 0.3mm; top: 0; }
+.rm .group { margin-top: 1.6mm; font-weight: 700; }
+.rm a { color: inherit; text-decoration: none; }
+.rm .foot { margin-top: auto; padding-top: 2mm; }
+/* never squeeze page content to fit: multi-column text squeezed in height spills into hidden columns
+   instead of overflowing, which would hide text from the fit check */
+.rm .sheet > * { flex-shrink: 0; }
+.rm .sheet > .nw-body { flex: none; min-height: auto; }
+.ph-none .rm .bx-photo { display: none; }
+
+/* Narrow screens: the print sizes are scaled up as one, so the 8.6pt body reads at 16px. `zoom` scales lengths and
+ * leaves percentages alone, so every column still fits the screen. --z turns a screen pixel into a scaled one.
+ * The base sheet's sizes are in screen pixels at this width; these designs take the print values back before scaling. */
+@media screen and (max-width: 235mm) {
+  .rm { --z: 1.4; --text-body: 9.15pt; --text-small: 8.2pt; --text-role: 10.2pt; --text-section: 11pt; --text-title: 12pt; }
+  .rm .sheet { zoom: 1.4; }
+}
+

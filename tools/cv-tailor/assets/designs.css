@@ -1,0 +1,152 @@
+/* Blueprint and index cards: two boxed layouts built on the base sheet in cv.css.
+ * Blueprint is cobalt line-work on grid paper; cards are forest green on cream. Both letter the name by hand when the
+ * bank lists name fonts, and both show a short set of figures from the recipe's `numbers`. */
+
+/* ---------- hand-lettered name ----------
+   The name is drawn as vector outlines, one SVG per font; body[data-nf] picks which shows, and the toolbar's Name
+   menu changes it. .name-text is a plain-text copy in the background colour under the lettering, so screen readers
+   and PDF parsers still read the name (no transparency: some parsers skip semi-transparent text). */
+.nmwrap { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2.2mm; min-width: 0; }
+.nmwrap > .nm { margin: 0; min-width: 0; }
+.nmwrap > .nm-meta { min-width: 0; }
+.hand-name { height: var(--nm-h, 26mm); }
+.hand-name svg { display: none; width: 100%; height: 100%; overflow: visible; }
+.hand-name .name-text { display: block; height: 0; overflow: visible; color: var(--name-ghost, var(--color-paper)); font-family: var(--font-body); font-size: 20pt; font-weight: 400; line-height: 1; white-space: nowrap; pointer-events: none; }
+.ph-none .bp-avatar, .ph-none .cd-avatar { display: none; }
+
+/* a job as a box, shared by both layouts */
+.r-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.r-head > .head { display: block; min-width: 0; }
+.r-head .head h3, .r-head .head .pos { display: inline; }
+.r-when { font-size: var(--text-small); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.r ul { list-style: none; padding: 0; margin: 1mm 0 0; }
+.r li { position: relative; padding-left: 3.6mm; margin-top: 0.5mm; }
+.r li::before { content: "\2013"; position: absolute; left: 0; top: 0; }
+.r .context, .r .scope { max-width: none; }
+
+/* ---------- Blueprint: cobalt line-work on grid paper ---------- */
+:root {
+  --bp: oklch(46% 0.19 266);
+  --bp-ink: oklch(26% 0.07 266);
+  --bp-muted: oklch(44% 0.07 266);
+  --bp-paper: oklch(97.6% 0.004 266);
+  --bp-rule: oklch(82% 0.05 266);
+  --bp-soft: oklch(93.5% 0.035 266);
+  --bp-line: 1pt;
+}
+.d-blueprint { --nm-h: 37mm; }
+.d-blueprint .sheet { background: var(--bp-paper); color: var(--bp-ink); padding: 10mm 11mm 8mm; }
+.d-blueprint h1, .d-blueprint h2, .d-blueprint h3, .d-blueprint strong { color: var(--bp); }
+.d-blueprint h2 { font-size: 11pt; }
+/* the frame and its body never shrink below their content, so a page that is too full overflows the sheet and the fit
+   check sees it, instead of the body running under the band at the foot */
+.bp-frame { flex: 1 0 auto; display: flex; flex-direction: column; border: var(--bp-line) solid var(--bp); background: var(--bp-paper); }
+.bp-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border-bottom: var(--bp-line) solid var(--bp); }
+.bp-name { padding: 4mm 5mm; }
+.d-blueprint .hand-name { color: var(--bp); --name-ghost: var(--bp-paper); }
+.d-blueprint .name { font-size: 38pt; line-height: 0.92; letter-spacing: -0.01em; }
+.d-blueprint .title { margin-top: 4mm; font-size: 10.6pt; color: var(--bp-ink); }
+.d-blueprint .status { margin-top: 2.6mm; border-radius: 2mm; background: var(--bp-soft); color: var(--bp); }
+.bp-profile { border-left: var(--bp-line) solid var(--bp); }
+.bp-profile h2 { padding: 2mm 4mm; border-bottom: var(--bp-line) solid var(--bp); }
+.bp-profile-body { padding: 3mm 4mm; display: flex; gap: 3.5mm; align-items: flex-start; }
+.bp-profile-body p { font-size: 9.1pt; line-height: 1.42; color: var(--bp-ink); }
+.bp-avatar { width: 17mm; height: 17mm; flex: none; border-radius: 50%; object-fit: cover; border: var(--bp-line) solid var(--bp); }
+.bp-contact { margin: 0; padding: 2mm 4mm; border-bottom: var(--bp-line) solid var(--bp); }
+.d-blueprint .contact, .d-blueprint .contact a { color: var(--bp-ink); }
+.d-blueprint .ic { color: var(--bp); }
+.bp-body { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 54mm; }
+.bp-main { padding: 3mm 4mm 2mm; min-width: 0; }
+.bp-main > h2 { margin-bottom: 0.6mm; }
+.bp-side { border-left: var(--bp-line) solid var(--bp); padding: 3mm 3.6mm; display: grid; align-content: start; gap: 3.6mm; min-width: 0; }
+.bp-side p, .bp-side dd { font-size: 8.3pt; line-height: 1.36; }
+.bp-side p + p { margin-top: 1.6mm; }
+.bp-side .yr { color: var(--bp-muted); }
+.bp-facts dt { font-weight: 700; color: var(--bp); font-size: 8.6pt; margin-top: 1.8mm; }
+.bp-facts dd { margin: 0.3mm 0 0; }
+.d-blueprint .r { padding: 2.2mm 0 1.6mm; border-top: 0.6pt dashed var(--bp-rule); }
+.d-blueprint .r:first-of-type { border-top: 0; }
+.d-blueprint .r-when, .d-blueprint .context { color: var(--bp-muted); }
+.d-blueprint .pos { color: var(--bp-ink); }
+.d-blueprint .group { color: var(--bp); }
+.d-blueprint .r li::before { color: var(--bp); }
+.d-blueprint .aod span { border-top-color: var(--bp-rule); }
+.bp-band { border-top: var(--bp-line) solid var(--bp); }
+.bp-band h2 { padding: 1.8mm 4mm; border-bottom: var(--bp-line) solid var(--bp); }
+.bp-dials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; padding: 3mm 4mm; }
+.dial { display: flex; align-items: center; gap: 2.2mm; min-width: 0; }
+.dial .v { flex: none; width: 13.5mm; height: 13.5mm; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 9pt; font-variant-numeric: lining-nums; }
+.dial .l { font-size: 7.8pt; line-height: 1.25; }
+.d-blueprint .dial .v { border: var(--bp-line) solid var(--bp); color: var(--bp); }
+.d-blueprint .dial .l { color: var(--bp-ink); }
+.d-blueprint .foot { color: var(--bp-muted); padding-top: 2.4mm; }
+
+/* ---------- Index cards: forest green on cream ---------- */
+:root {
+  --cd: oklch(42% 0.09 158);
+  --cd-ink: oklch(22% 0.02 158);
+  --cd-muted: oklch(43% 0.03 158);
+  --cd-paper: oklch(96.8% 0.014 88);
+  --cd-card: oklch(99.4% 0.004 88);
+  --cd-soft: oklch(93.5% 0.035 158);
+  --cd-line: 0.9pt;
+}
+.d-cards { --nm-h: 19mm; }
+.d-cards .sheet { background: var(--cd-paper); color: var(--cd-ink); padding: 9mm 10mm 7mm; gap: 2.6mm; }
+.d-cards h1, .d-cards h2, .d-cards strong { color: var(--cd); }
+.d-cards h2 { font-size: 10.8pt; }
+.d-cards h3 { color: var(--cd-ink); }
+.cd-head { display: flex; gap: 5mm; align-items: center; border: var(--cd-line) solid var(--cd); background: var(--cd-card); padding: 3.4mm 5mm; }
+.cd-avatar { width: 21mm; height: 21mm; flex: none; border-radius: 50%; object-fit: cover; border: var(--cd-line) solid var(--cd); }
+.d-cards .cd-head > .nmwrap { flex: 1; }
+.d-cards .hand-name { color: var(--cd); --name-ghost: var(--cd-card); }
+.d-cards .name { font-size: 27pt; line-height: 1; }
+.d-cards .title { margin-top: 1.6mm; font-size: 11pt; color: var(--cd-ink); }
+.d-cards .contact { margin-top: 2.6mm; }
+.d-cards .contact, .d-cards .contact a { color: var(--cd-ink); }
+.d-cards .ic { color: var(--cd); }
+.cd-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--cd-line) solid var(--cd); background: var(--cd-card); }
+.cd-tile { padding: 2mm 3mm; display: grid; gap: 0.6mm; align-content: start; }
+.cd-tile + .cd-tile { border-left: var(--cd-line) solid var(--cd); }
+.cd-tile .v { font-family: var(--font-display); font-size: 19pt; line-height: 1; color: var(--cd); }
+.cd-tile .l { font-size: 7.8pt; line-height: 1.25; color: var(--cd-muted); }
+.cd-card { border: var(--cd-line) solid var(--cd); background: var(--cd-card); padding: 2.6mm 4mm; }
+.cd-profile p { margin-top: 1mm; font-size: 9.3pt; line-height: 1.42; }
+.cd-status { display: inline-block; margin-top: 2mm; padding: 0.6mm 2.6mm; border-radius: 999px; background: var(--cd-soft); color: var(--cd); font-weight: 700; font-size: 8.2pt; }
+.cd-sec { margin: 0.6mm 0 2mm; }
+.d-cards .r.cd-card { padding: 0; margin-bottom: 2.2mm; }
+.d-cards .r-head { padding: 1.5mm 4mm; border-bottom: var(--cd-line) solid var(--cd); background: var(--cd-soft); }
+.d-cards .r-when { color: var(--cd); }
+.d-cards .r > .context, .d-cards .r > .scope, .d-cards .r > ul, .d-cards .r > .group, .d-cards .r > .aod { margin-left: 4mm; margin-right: 4mm; }
+.d-cards .r > .context { margin-top: 1.4mm; color: var(--cd-muted); }
+.d-cards .r > :last-child { margin-bottom: 1.8mm; }
+.d-cards .group { color: var(--cd); }
+.d-cards .pos { color: var(--cd-ink); }
+.d-cards .r li::before { color: var(--cd); }
+.cd-tail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3mm; }
+.cd-stack { display: grid; gap: 3mm; align-content: start; }
+.cd-stack p { font-size: 8.6pt; line-height: 1.38; margin-top: 1mm; }
+.cd-stack .yr { color: var(--cd-muted); }
+.cd-facts dt { font-weight: 700; color: var(--cd-ink); margin-top: 1.8mm; }
+.cd-facts dd { margin: 0.2mm 0 0; font-size: 8.8pt; line-height: 1.38; }
+.d-cards .foot { margin-top: auto; color: var(--cd-muted); }
+
+/* Narrow screens: the print sizes are scaled up as one (the newspaper does the same), the grids stack, and a job that
+ * continues on page 2 reads on without a second heading. */
+@media screen and (max-width: 235mm) {
+  .d-blueprint, .d-cards { --z: 1.4; --text-body: 9.15pt; --text-small: 8.2pt; --text-role: 10.2pt; --text-section: 11pt; --text-title: 12pt; }
+  .d-blueprint .sheet, .d-cards .sheet { zoom: 1.4; }
+  .bp-top, .bp-body, .cd-tail, .bp-dials { grid-template-columns: minmax(0, 1fr); }
+  .cd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-tile:nth-child(3) { border-left: 0; }
+  .cd-tile:nth-child(n+3) { border-top: var(--cd-line) solid var(--cd); }
+  .bp-profile, .bp-side { border-left: 0; border-top: var(--bp-line) solid var(--bp); }
+  .d-blueprint .sheet ~ .sheet .bp-frame, .d-cards .sheet ~ .sheet > :first-child { margin-top: 3mm; }
+  .r-head { flex-direction: column; gap: 2px; }
+  .r.cont > .r-head { display: none; }
+  .r.cont > ul { margin-top: 0; }
+  .cd-head { flex-direction: column; text-align: left; align-items: flex-start; }
+}
+
+/* keep tints, photos and paper colours when printing from a browser with "background graphics" off */
+@media print { .sheet, .sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

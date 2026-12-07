@@ -1,0 +1,60 @@
+# CV2026: instructions for agents
+
+This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in four designs. Nothing a recruiter sees is written by hand. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers); the tool is meant to be used with a real bank in its place.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `bank/bank.yaml` | Every achievement, profile, headline, figure and open question. The only place facts live. |
+| `bank/recipes/*.yaml` | One recipe per CV version. |
+| `bank/jobs/*.md` | Job descriptions: the ones versions were tailored to and the ones collected for reviews. |
+| `bank/assets/` | Fonts, the optional portrait, optional contact icons. |
+| `tools/cv-tailor/` | The `cv-tailor` skill: `SKILL.md`, `references/`, the build tool `scripts/build_cv.py`, CSS in `assets/`. |
+| `artifacts/cvs/` | Generated site and PDFs, committed. `<recipe>/<design>/<First>-<Last>-CV.pdf`. Never edit by hand. |
+| `docs/approach.md` | How the system works and why. |
+
+The skill is linked at `.omp/skills/cv-tailor` and `.claude/skills/cv-tailor`, so it loads as `cv-tailor` in both tools.
+
+## When someone brings a job
+
+Read `tools/cv-tailor/SKILL.md` and follow Workflow A. `tools/cv-tailor/references/screening.md` says what each kind of role wants already proven and what a screener rewards. The order is fixed:
+
+1. Save the posting in `bank/jobs/`.
+2. Check the hard filters and give a fit read (strong, reachable, stretch, blocked) before any wording.
+3. Map each requirement, in the posting's words, to verified bank entries or mark it GAP.
+4. Compose a recipe that puts the proof for the top three requirements in the top third of page 1.
+5. Build, fix the fit, report coverage, and ask at most five questions, each tied to a CV line.
+
+To change or add a fact, follow Workflow B in the skill: edit the bank, never a rendered CV.
+
+## Commands
+
+Python needs PyYAML, fontTools, Brotli and Playwright. With `uv`:
+
+```
+alias cv='uv run -q --with pyyaml --with fonttools --with brotli --with playwright==1.65.2 python tools/cv-tailor/scripts/build_cv.py'
+cv lint  --workspace bank
+cv serve --workspace bank --out artifacts/cvs --port 8765     # live site, rebuilds on every change
+cv all   --workspace bank --out artifacts/cvs --pdf-all       # one full build
+cv rank  --workspace bank --jd bank/jobs/<file>.md
+cv order --workspace bank [bank/recipes/<file>.yaml]          # each job's bullets in print order, with their ratings
+```
+
+Chromium for Playwright is installed once with `uv run --with playwright==1.65.2 playwright install chromium`.
+
+## Rules
+
+- Never invent or round up a metric, title, date, team size, client or employer detail. An entry is `verified` only when the candidate stated the fact themselves. If a line needs a fact the bank lacks, ask.
+- State each figure at its real scope, with its base where known. A claim whose terms are unclear is printed in its plainest form and kept out of profiles and figure sets.
+- Titles are the ones the candidate held and must match LinkedIn. Years are counted from the dates on the page.
+- The candidate's standing decisions (a client never named, a reason for leaving never given, a figure kept off the page) stand until they change them.
+- Questions to the candidate: few, specific, each tied to the CV line it would change. No placeholders on the CV while waiting.
+- Curly apostrophes and quotes in CV prose.
+- Under each job the bullets open with three strong points and close with a strong one. The build orders them by the `rating` on each bank entry (1 to 10); change a rating, not a recipe's order.
+
+## Before you finish
+
+- `lint` passes, and each version you touched fits its own design (the build prints the page counts; exit code 2 means overflow).
+- `artifacts/cvs/` is rebuilt and committed together with the bank, recipe and job description that produced it.
+- A gap you closed is removed from `gaps` in the bank; a new one is added.

@@ -1,0 +1,99 @@
+/* Hallmark · newspaper broadsheet: nameplate with portrait, lede, career strip, story-first experience, figures pane
+ * One accent (newsprint red) marks figures and years; everything else is ink on newsprint. */
+
+:root {
+  --nw-paper: oklch(97.4% 0.012 92); --nw-ink: oklch(13% 0 0); --nw-muted: oklch(42% 0 0); --nw-rule: oklch(74% 0.01 92);
+  --nw-accent: oklch(50% 0.17 28); --nw-tint: oklch(94.2% 0.016 92);
+}
+
+.nw .sheet { background: var(--nw-paper); color: var(--nw-ink); padding: 11mm 12mm 9mm; font-size: 8.5pt; line-height: 1.4; }
+.nw .nw-mast { padding-top: 1.4mm; border-top: 3pt solid var(--nw-ink); }
+.nw .nw-kicker { display: flex; justify-content: space-between; gap: 4mm; padding-bottom: 1.4mm; border-bottom: 0.6pt solid var(--nw-ink);
+  font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 6.9pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nw-muted); }
+.nw .nw-nameplate { display: flex; align-items: center; justify-content: center; gap: 5mm; margin-top: 2.4mm; }
+.nw .nw-av { flex: none; width: 20mm; height: 20mm; margin: 0; padding: 1mm; border: 0.8pt solid var(--nw-ink); border-radius: 50%; background: var(--nw-paper); }
+.nw .nw-img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.nw .nw-nameplate .nw-name { margin-top: 0; }
+.nw .nw-name { margin-top: 2.4mm; font-family: "Playfair Display", serif; font-weight: 900; font-size: 46pt; line-height: 0.95; letter-spacing: -0.02em; text-align: center; }
+.nw .nw-dateline { justify-content: center; margin-top: 2.6mm; padding: 1.4mm 0; border-top: 0.6pt solid var(--nw-ink); border-bottom: 3pt double var(--nw-ink); }
+.nw .nw-dateline a, .nw .nw-dateline { color: var(--nw-ink); }
+.nw .nw-mast-compact .nw-name { text-align: left; font-size: 38pt; }
+.nw .nw-mast-compact .nw-dateline { justify-content: flex-start; }
+.nw .nw-lede { margin-top: 4mm; }
+.nw .nw-headline { font-family: "Playfair Display", serif; font-weight: 700; font-size: 17pt; line-height: 1.12; }
+.nw .nw-lede-p { margin-top: 2mm; font-size: 10.6pt; line-height: 1.45; }
+.nw .nw-lede-p::first-letter { float: left; margin: 0.8mm 1.6mm 0 0; font-family: "Playfair Display", serif; font-weight: 900; font-size: 3.05em; line-height: 0.82; }
+.nw .nw-status { margin-top: 1.6mm; font-weight: 700; font-size: 8.6pt; color: var(--nw-accent); }
+
+/* career strip: present but quiet */
+.nw .nw-strip { margin-top: 4mm; border-top: 0.6pt solid var(--nw-ink); border-bottom: 0.6pt solid var(--nw-ink); }
+.nw .nw-strip ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nw .nw-strip li { display: grid; align-content: start; gap: 0.2mm; padding: 1.5mm 2.2mm; font-size: 7.1pt; line-height: 1.25; }
+.nw .nw-strip li + li { border-left: 0.5pt solid var(--nw-rule); }
+.nw .nw-strip .y { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 6.7pt; letter-spacing: 0.08em; color: var(--nw-accent); }
+.nw .nw-strip strong { font-size: 7.9pt; }
+.nw .nw-strip .t { color: var(--nw-muted); }
+
+/* body: story plus pane */
+.nw .nw-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 56mm; column-gap: 6mm; margin-top: 4mm; }
+.nw .nw-main, .nw .nw-pane { min-width: 0; }
+.nw .nw-pane { padding-left: 6mm; border-left: 0.6pt solid var(--nw-rule); }
+.nw .nw-h { margin-bottom: 2mm; padding-top: 1.4mm; border-top: 4pt solid var(--nw-ink); font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 16pt; line-height: 1; letter-spacing: -0.01em; text-transform: lowercase; }
+.nw .nw-h-big { font-size: 23pt; }
+.nw .nw-cont { margin-left: 2mm; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 6.9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nw-muted); vertical-align: middle; }
+.nw .nw-sec + .nw-sec { margin-top: 5mm; }
+.nw .nw-role + .nw-role { margin-top: 3mm; padding-top: 2.2mm; border-top: 0.5pt solid var(--nw-rule); }
+.nw .nw-rt { font-family: "Playfair Display", serif; font-weight: 800; font-size: 11.6pt; line-height: 1.15; break-after: avoid; }
+.nw .nw-rs { margin-top: 0.4mm; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 6.8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nw-muted); break-after: avoid; }
+.nw .nw-ctx, .nw .nw-scope { margin-top: 0.8mm; font-size: 7.6pt; color: var(--nw-muted); break-after: avoid; }
+.nw .nw-scope { font-size: 8.2pt; color: var(--nw-ink); }
+.nw .nw-rhead { break-inside: avoid; break-after: avoid; }
+.nw .nw-role > ul > li:first-child { break-before: avoid; }
+.nw article:not(.sheet) li { break-inside: avoid; font-size: 8.4pt; }
+.nw article:not(.sheet) li::before { content: "■"; top: 0.5em; font-size: 0.5em; color: var(--nw-ink); }
+.nw .group { margin-top: 1.8mm; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 6.9pt; letter-spacing: 0.1em; text-transform: uppercase; break-after: avoid; }
+
+/* figures, grouped by what they prove */
+.nw .nw-fk { margin: 2.4mm 0 0.6mm; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 6.7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nw-muted); }
+.nw .nw-figs li { display: grid; grid-template-columns: 19mm minmax(0, 1fr); column-gap: 2mm; align-items: baseline; padding: 1mm 0; border-bottom: 0.5pt solid var(--nw-rule); }
+.nw .nw-figs .v { font-family: "Playfair Display", serif; font-weight: 900; font-size: 14.5pt; line-height: 1; color: var(--nw-accent); }
+.nw .nw-figs .l { font-size: 7.5pt; line-height: 1.28; }
+.nw .nw-list li { padding: 0.6mm 0; border-bottom: 0.5pt dotted var(--nw-rule); font-size: 7.9pt; line-height: 1.4; }
+.nw .nw-item { font-size: 7.9pt; line-height: 1.4; }
+.nw .nw-item + .nw-item { margin-top: 1.6mm; }
+.nw .nw-d { color: var(--nw-muted); }
+.nw .nw-contact li { display: flex; align-items: center; gap: 2mm; padding: 0.6mm 0; font-size: 7.8pt; }
+.nw .foot { color: var(--nw-muted); }
+
+/* N1 broadsheet: two-column story, pane right */
+.d-news-a .nw-flow { columns: 2; column-gap: 6mm; column-rule: 0.5pt solid var(--nw-rule); }
+
+@media screen and (max-width: 235mm) {
+  .nw.sheets { background: var(--nw-paper); color: var(--nw-ink); }
+  /* one column in reading order: masthead, lede, career strip, experience from both pages, figures, then the rest */
+  .nw .nw-body { display: contents; }
+  .nw .nw-main { margin-top: 5mm; }
+  .nw .sheet ~ .sheet .nw-main { order: 1; margin-top: 0; }
+  .nw .nw-pane { order: 2; padding: 0; border: 0; margin-top: 7mm; }
+  .nw .sheet ~ .sheet .nw-pane { order: 3; }
+  .nw .nw-flow { columns: 1; }
+  /* page 2 carries on where page 1 stopped: no second heading, no "continued" header */
+  .nw .sheet ~ .sheet .nw-exp > .nw-h, .nw .nw-role.cont .nw-rhead { display: none; }
+  .nw .sheet ~ .sheet .nw-role:first-child { margin-top: 3mm; padding-top: 2.2mm; border-top: 0.5pt solid var(--nw-rule); }
+  .nw .sheet ~ .sheet .nw-role.cont:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .nw .nw-role.cont .nw-rhead + ul { margin-top: 0; }
+  /* masthead and lede at a phone's width */
+  .nw .nw-nameplate { flex-direction: column; gap: 3mm; }
+  .nw .nw-name { font-size: min(34pt, 10vw); }
+  .nw .nw-headline { font-size: 15pt; }
+  .nw .nw-lede-p { font-size: 9.4pt; }
+  /* the career strip as five short rows: the years, then company and title; a second line hangs under the company */
+  .nw .nw-strip ol { display: block; margin: 0; padding: 0; }
+  .nw .nw-strip li { display: block; padding: 1.4mm 0 1.4mm 18mm; text-indent: -18mm; }
+  .nw .nw-strip li + li { border-left: 0; border-top: 0.5pt solid var(--nw-rule); }
+  .nw .nw-strip .y { display: inline-block; min-width: 18mm; text-indent: 0; }
+  .nw .nw-strip strong::after { content: ", "; font-weight: 400; }
+  /* title on one line, the date range whole on the next */
+  .nw .nw-rs > [aria-hidden] { display: none; }
+  .nw .nw-when { display: block; white-space: nowrap; }
+}

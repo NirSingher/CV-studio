@@ -13,6 +13,7 @@ pages: 2
 break_after: brindlewood
 numbers: [activation, eval-gate, pilots, data-cost]
 numbers_pane: [activation, eval-gate, pilots, seat-activation, acceptance, data-cost, explain]
+figures: live
 roles:
   - id: fernhollow
     scope: builder

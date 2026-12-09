@@ -1,6 +1,6 @@
 # Writing a design: the extension point
 
-A design is a Python module and a stylesheet. The build loads every `tools/cv-tailor/designs/*.py` at start-up and embeds every `tools/cv-tailor/assets/*.css` in every page. `tools/cv-design/scripts/new_design.py` writes a working pair; `designs/scrapbook.py` is a finished one. In the rest of this page `<key>` is the design's key (`scrapbook`) and `<p>` is the short class prefix its stylesheet uses (`sb`).
+A design is a Python module and a stylesheet. The build loads every `tools/cv-tailor/designs/*.py` at start-up and embeds every `tools/cv-tailor/assets/*.css` in every page. `tools/cv-design/scripts/new_design.py` writes a working pair; `designs/scrapbook.py` and `designs/tn-b.py` are finished plugins. In the rest of this page `<key>` is the design's key (`scrapbook`) and `<p>` is the short class prefix its stylesheet uses (`sb`).
 
 ## The module
 
@@ -25,10 +25,11 @@ Built from the bank and the recipe. Strings that are HTML are already escaped (`
 
 | Key | What it is |
 |---|---|
-| `m["b"]` | the bank's `basics`: `name`, `location`, `email`, `phone`, `linkedin`, `github`, `education`, `languages`, `interests` (raw) |
+| `m["b"]` | the bank's raw `basics`, including `name`, `location`, `email`, `phone`, `education`, `languages`, `interests` and optional social links |
 | `m["labels"]` | section names in the recipe's register: `profile`, `experience`, `skills`, `education`, `languages`, `interests`, `additional` |
 | `m["headline"]`, `m["profile"]`, `m["status"]` | the recipe's title, the intro paragraph, and the one line under it (`""` when null); HTML |
 | `m["contact"]` | HTML: location, phone, email and links as icon plus text, in `<span>`/`<a>` children of whatever element you give class `contact` (styled in `cv.css`: wrap it in `<p class="contact">`) |
+| `m["contact_items"]` | individual HTML contact items for a stacked contact block, including optional extra social links |
 | `m["avatar"]` | the portrait as a data URI, or `""` when the recipe has no photo or the file is missing. Use `cv._avatar(m, "cls")` rather than building the `<img>` |
 | `m["roles"]` | the jobs as they print, a list of dicts (below). Use `cv._split(m, brk)` to get page 1 and page 2 |
 | `m["skills"]` | `(label, html)` pairs from the recipe's `skills`; `m["skills_short"]` is the one-line list |
@@ -36,6 +37,7 @@ Built from the bank and the recipe. Strings that are HTML are already escaped (`
 | `m["extras"]` | `(label, html)` for languages and interests (or one merged "Additional"), in the recipe's order |
 | `m["numbers"]` | `(value, label)` pairs, the recipe's short set (four) |
 | `m["numbers_pane"]` | `(value, label, company)` triples, the longer set, with the company each figure comes from |
+| `m["figures"]`, `m["figures_style"]` | the pane figures as `{id, value, label, company, chart}` mappings; `chart` is optional raw metadata from the bank, and the style is `charts`, `live` or `plain` |
 | `m["pages"]` | 1 or 2. For 1, return one sheet and put everything on it |
 | `m["fonts"]`, `m["hand"]` | the name fonts the bank lists (`id → {label, path, thin}`) and whether the recipe wants the lettered name |
 | `m["recipe"]`, `m["ws"]` | the recipe's dict and the workspace folder |
@@ -69,6 +71,7 @@ A job `r` in `m["roles"]`: `r["head"]` (company, note and title as `<div class="
   ```
   with `<h1 class="<p>-name"><span class="name-text">Name</span>{svg}</h1>`.
 - **Narrow screens.** Copy the `@media screen and (max-width: 235mm)` block of `scrapbook.css` or the starter: set `--z: 1.4` and the five `--text-*` print sizes on `.d-<key>`, `.sheet { zoom: 1.4; font-size: 9.15pt }`, stack the grids, hide a continued job's heading (`.r.cont > .r-head { display: none }`). Without the explicit `font-size`, text that inherits the body's size is 40% too large.
+- **Scrollable strips.** Mark an intentional horizontal scroll region with `data-scroll-region="Accessible label"`. The toolbar script makes it a labelled, keyboard-focusable group when the selected design's region actually overflows.
 - **Fonts.** Name the file in `register(…, fonts=[…])`; the build embeds it as base64, so the HTML is self-contained. Put the licence text next to the file.
 
 ## What a recipe does with it

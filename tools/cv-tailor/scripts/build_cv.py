@@ -6,14 +6,14 @@ Workspace layout (default: current directory):
   recipes/<name>.yaml       one recipe per CV version
   assets/fonts/*.woff2      optional: Literata.woff2, Literata_Bold.woff2, Literata_Display.woff2
   assets/avatar.jpg         optional photo
-  assets/icons/*.svg        optional: linkedin.svg, github.svg replace the generic icons
+  assets/icons/*.svg        optional contact icon overrides
 
 Output (default: <workspace>/out, or --out DIR). One folder per version; every PDF carries the same file name,
 so the folder says which version and design it is:
   index.html                               the versions, how each design fits, and their PDFs
   achievement-bank/index.html              the bank as a browsable table
   <recipe>/index.html                      one version in every design that fits, with a design switcher
-  <recipe>/<design>/<First>-<Last>-CV.pdf  design is blueprint, cards, newspaper, scrapbook, plain or one of your own
+  <recipe>/<design>/<First>-<Last>-CV.pdf  design is blueprint, cards, newspaper, scrapbook, tall-name, plain or one of your own
 
 Commands:
   build_cv.py cv recipes/default.yaml [--pdf] [--pdf-all] [--designs blueprint,plain]
@@ -28,8 +28,9 @@ Commands:
   build_cv.py lint                               check the bank for unknown ids, missing fields, untagged entries
 
 Designs: blueprint (framed grid with a numbers band), cards (index cards and number tiles), news-a (newspaper
-broadsheet), scrapbook (taped polaroid, lettered name), plain (single column, for application portals), and any design
-of your own: two files in designs/ and assets/ (tools/cv-design/SKILL.md). The page break is chosen per design.
+broadsheet), scrapbook (taped polaroid, lettered name), tn-b (tall name with a figures panel), plain (single column for
+application portals), and any design of your own: two files in designs/ and assets/ (tools/cv-design/SKILL.md).
+The page break is chosen per design.
 
 Requires PyYAML. Fit-checking and PDF export use Playwright (pip install playwright && playwright install chromium);
 without it the HTML is still built and the check is skipped.
@@ -44,6 +45,7 @@ except ImportError:  # pragma: no cover
 SKILL_DIR = pathlib.Path(__file__).resolve().parent.parent
 CSS_PATH = SKILL_DIR / "assets" / "cv.css"
 GENERATOR = "cv-tailor recipe: "  # marks a page as built by this tool; only folders that carry it are ever pruned
+FIGURE_STYLES = ("charts", "live", "plain")
 
 # ---------- helpers ----------
 
@@ -87,6 +89,8 @@ GENERIC_ICONS = {
     "mail": '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 7 12 13l8.2-6"/>',
     "linkedin": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.8" cy="10.6" r="2.1"/><path d="M5.6 16c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/>',
     "github": '<path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.3 5.5l-2.6 13"/>',
+    "whatsapp": '<path d="M4 5h16v12H9l-5 4z"/><path d="M8 11h.01m4 0h.01m4 0h.01"/>',
+    "instagram": '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.3"/>',
 }
 
 def icon(name, ws):
@@ -340,16 +344,25 @@ def build_model(bank, recipe, ws):
     place = esc(b["location"]) + (f' · {esc(b["work_auth"])}' if b.get("work_auth") else "")
     def bare(url):  # a link as printed text, so parsers and paper keep it
         return esc(re.sub(r"^https?://(www\.)?", "", url).rstrip("/"))
-    links = [(k, b[k]) for k in ("linkedin", "github") if b.get(k)]
-    contact = (
-        f'<span>{icon("pin", ws)}{place}</span>'
-        f'<a href="tel:{esc(b["phone_tel"])}">{icon("phone", ws)}{esc(b["phone"])}</a>'
-        f'<a href="mailto:{esc(b["email"])}">{icon("mail", ws)}{esc(b["email"])}</a>'
-        + "".join(f'<a href="{esc(u)}">{icon(k, ws)}{bare(u)}</a>' for k, u in links))
+    def social(k):
+        url = b[k]
+        return f'<a href="{esc(url)}">{icon(k, ws)}<span>{bare(url)}</span></a>'
+    contact_items = [
+        f'<span>{icon("pin", ws)}{place}</span>',
+        f'<a href="tel:{esc(b["phone_tel"])}">{icon("phone", ws)}{esc(b["phone"])}</a>',
+        f'<a href="mailto:{esc(b["email"])}">{icon("mail", ws)}{esc(b["email"])}</a>',
+        *(social(k) for k in ("linkedin", "github") if b.get(k)),
+    ]
+    contact = "".join(contact_items)
+    contact_items.extend(social(k) for k in ("whatsapp", "instagram") if b.get(k))
     def source(n):  # the company a figure comes from, printed on its card
         a = bank.ach.get(n.get("from")) or {}
         role = bank.d["roles"].get(a.get("role"))
         return esc(role["company"]) if role else ""
+    figures = [
+        {"id": n["id"], "value": esc(n["value"]), "label": esc(n["label"]), "company": source(n), "chart": n.get("chart")}
+        for n in pane
+    ]
     skills = [(bank.d["skills"][k]["label"], md(bank.d["skills"][k]["text"])) for k in recipe.get("skills", [])]
     skills_short = recipe.get("skills_short")
     if skills_short is None:
@@ -376,6 +389,7 @@ def build_model(bank, recipe, ws):
         "headline": esc(bank.d["headlines"][recipe["headline"]]),
         "profile": md(bank.d["profiles"][recipe["profile"]]["text"]),
         "contact": contact,
+        "contact_items": contact_items,
         "status": esc(recipe["status"]) if recipe.get("status") else "",
         "avatar": data_uri(avatar, "image/jpeg") if (recipe.get("photo", True) and avatar.exists()) else "",
         "roles": [role_parts(bank, s, recipe) for s in recipe["roles"]],
@@ -384,7 +398,8 @@ def build_model(bank, recipe, ws):
         "education": [(esc(e["degree"]), esc(e["school"]), esc(e["years"])) for e in b["education"]],
         "extras": extras, "closing": closing,
         "numbers": [(esc(n["value"]), esc(n["label"])) for n in picked],
-        "numbers_pane": [(esc(n["value"]), esc(n["label"]), source(n)) for n in pane],
+        "numbers_pane": [(f["value"], f["label"], f["company"]) for f in figures],
+        "figures": figures, "figures_style": recipe.get("figures", "charts"),
         "kicker": recipe.get("kicker", True),
         "figure_order": [esc(bank.d["roles"][s["id"]]["company"]) for s in recipe["roles"]],
         "pages": recipe.get("pages", 2),
@@ -747,7 +762,7 @@ def main_block(m, design, sheets, hidden):
     arts = re.sub(r'((?<![\w-])id="ic-|url\(#ic-)', rf"\g<1>{design}-", arts)  # one copy of each icon per design: see icon()
     return f'<main class="{" ".join(cls)}" data-design="{design}"{" hidden" if hidden else ""}>{arts}</main>'
 
-def assemble(m, css, blocks, default, notes, recipe_name):
+def assemble(m, css, blocks, default, notes, recipe_name, *, measuring=False):
     """blocks: {design: sheets}; notes: {design: text for designs left out}."""
     order = [d for d in DESIGNS if d in blocks]
     mains = "".join(main_block(m, d, blocks[d], d != default) for d in order)
@@ -764,6 +779,7 @@ def assemble(m, css, blocks, default, notes, recipe_name):
             opts += f'<optgroup label="{label}">{inner}</optgroup>'
 
     has_photo = bool(m["avatar"])
+    photo_hidden = not measuring and m["recipe"].get("photo_position") == "none"
     nf = m["name_font"] or ""
     font_opts = "".join(f'<option value="{k}"{" selected" if k == nf else ""}>{esc(v["label"])}</option>' for k, v in m["fonts"].items() if k in m["name_svgs"])
     font_css = "\n".join(f'body[data-nf="{k}"] .hand-name svg[data-font="{k}"] {{ display: block; }}' for k in m["name_svgs"])
@@ -782,11 +798,11 @@ def assemble(m, css, blocks, default, notes, recipe_name):
 {font_css}
 </style>
 </head>
-<body class="ph-classic" data-nf="{esc(nf)}" data-hand-designs="{hand_designs}">
+<body class="ph-{"none" if photo_hidden else "classic"}" data-nf="{esc(nf)}" data-hand-designs="{hand_designs}">
 <div class="bar" role="toolbar" aria-label="CV view options">
   <label class="pick"><span class="pick-l">Design</span><select id="design">{opts}</select></label>
   {f'<label class="pick hand-only"><span class="pick-l">Name</span><select id="nf">{font_opts}</select></label>' if font_opts else ''}
-  {f'<label class="pick check"><input type="checkbox" id="photo" checked>Photo</label>' if has_photo else ''}
+  {f'<label class="pick check"><input type="checkbox" id="photo"{"" if photo_hidden else " checked"}>Photo</label>' if has_photo else ''}
   <button type="button" class="primary" id="print">Save as PDF</button>
 </div>
 {mains}
@@ -800,15 +816,30 @@ def assemble(m, css, blocks, default, notes, recipe_name):
   const sel = document.getElementById('design');
   const mains = [...document.querySelectorAll('main.sheets')];
   const handDesigns = (body.dataset.handDesigns || '').split(' ');
+  function updateScrollRegions() {{
+    document.querySelectorAll('main:not([hidden]) [data-scroll-region]').forEach(region => {{
+      if (region.scrollWidth > region.clientWidth + 1) {{
+        region.tabIndex = 0;
+        region.setAttribute('role', 'group');
+        region.setAttribute('aria-label', region.dataset.scrollRegion);
+      }} else {{
+        region.removeAttribute('tabindex');
+        region.removeAttribute('role');
+        region.removeAttribute('aria-label');
+      }}
+    }});
+  }}
   function show(d) {{
     mains.forEach(x => {{ x.hidden = x.dataset.design !== d; }});
     document.querySelectorAll('.hand-only').forEach(l => {{ l.hidden = !handDesigns.includes(d); }});
     store.set('cv-design', d);
+    updateScrollRegions();
   }}
   const savedD = store.get('cv-design');
   if (savedD && mains.some(x => x.dataset.design === savedD)) sel.value = savedD;
   show(sel.value);
   sel.addEventListener('change', () => show(sel.value));
+  addEventListener('resize', updateScrollRegions);
 
   const nf = document.getElementById('nf');
   if (nf) {{
@@ -870,7 +901,8 @@ class Measurer:
             self._pw.stop()
 
 def render_design(m, css, design, brk, recipe_name):
-    return assemble(m, css, {design: DESIGNS[design](m, brk)}, design, {}, recipe_name)
+    # Measure with the photo shown: readers can reveal it even if the recipe starts with it hidden.
+    return assemble(m, css, {design: DESIGNS[design](m, brk)}, design, {}, recipe_name, measuring=True)
 
 def best_break(m, css, design, recipe, meas, recipe_name):
     """Choose where page 1 ends. Tries the recipe's break_after, then every role boundary (latest first),
@@ -1175,6 +1207,8 @@ def lint(bank, ws):
         for k, table in (("headline", "headlines"), ("profile", "profiles"), ("labels", "labels")):
             if rec.get(k) and rec[k] not in bank.d[table]:
                 problems.append(f"{r.name}: unknown {k} {rec[k]}")
+        if rec.get("figures", "charts") not in FIGURE_STYLES:
+            problems.append(f"{r.name}: unknown figures style {rec['figures']}")
         for spec in rec.get("roles", []):
             if spec.get("scope") and not bank.d["roles"].get(spec["id"], {}).get(f'scope_{spec["scope"]}'):
                 problems.append(f"{r.name}: role {spec['id']} has no scope_{spec['scope']}")

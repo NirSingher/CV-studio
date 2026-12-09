@@ -1,6 +1,6 @@
 # CV studio: instructions for agents
 
-This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in several designs (blueprint, cards, newspaper, scrapbook, plain, and any you add). Nothing a recruiter sees is written by hand. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers); the tool is meant to be used with a real bank in its place.
+This repository builds tailored CVs, cover letters, and interview prep from an achievement bank. A CV recipe selects from the bank; a build tool renders each version in several designs. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers). Replace it with verified evidence for a real candidate.
 
 ## Where things are
 
@@ -12,10 +12,12 @@ This repository builds a CV from an achievement bank. One bank holds every fact;
 | `bank/assets/` | Fonts, the optional portrait, optional contact icons. |
 | `tools/cv-tailor/` | The `cv-tailor` skill: `SKILL.md`, `references/`, the build tool `scripts/build_cv.py`, CSS in `assets/`, designs of your own in `designs/`. |
 | `tools/cv-design/` | The `cv-design` skill: make or restyle a design by iterating over design features and the feel the person wants. `SKILL.md`, `references/`, and the scripts `new_design.py`, `preview.py`, `palette.py`. |
+| `tools/cover-letter/`, `bank/letters/` | Draft a letter against verified bank evidence, check it, render it, and prepare independent review briefs. |
+| `tools/interview-prep/` | Map interview questions to bank evidence and coach one answer at a time. |
 | `artifacts/cvs/` | Generated site and PDFs, committed. `<recipe>/<design>/<First>-<Last>-CV.pdf`. Never edit by hand. |
 | `docs/approach.md` | How the system works and why. |
 
-The skills are linked at `.omp/skills/` and `.claude/skills/`, so they load as `cv-tailor` and `cv-design` in both tools.
+The skills are linked at `.omp/skills/` and `.claude/skills/`: `cv-tailor`, `cv-design`, `cover-letter`, and `interview-prep`.
 
 ## When someone brings a job
 
@@ -28,6 +30,12 @@ Read `tools/cv-tailor/SKILL.md` and follow Workflow A. `tools/cv-tailor/referenc
 5. Build, fix the fit, report coverage, and ask at most five questions, each tied to a CV line.
 
 To change or add a fact, follow Workflow B in the skill: edit the bank, never a rendered CV.
+
+## Cover letters and interview prep
+
+Read `tools/cover-letter/SKILL.md` before drafting a letter. Start with the tailored CV, get the candidate’s motivation in their own words, and cite the source of each paragraph.
+
+Read `tools/interview-prep/SKILL.md` before practice. Ask one question cold, score the answer, then map newly confirmed evidence back to the bank. Don’t supply an answer for the candidate.
 
 ## When someone wants their own design
 
@@ -61,5 +69,6 @@ Chromium for Playwright is installed once with `uv run --with playwright==1.65.2
 ## Before you finish
 
 - `lint` passes, and each version you touched fits its own design (the build prints the page counts; exit code 2 means overflow).
+- Run `letter.py --workspace bank lint` and `interview.py --workspace bank lint` when their bank sections change (scripts under the matching `tools/` directory).
 - `artifacts/cvs/` is rebuilt and committed together with the bank, recipe and job description that produced it.
 - A gap you closed is removed from `gaps` in the bank; a new one is added.

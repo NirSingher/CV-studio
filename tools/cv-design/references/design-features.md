@@ -27,6 +27,6 @@ The sheet is A4 (`210 × 297 mm`, `overflow: hidden`); the build measures `scrol
 
 - *A sidebar with a coloured background.* Give `.<p>-side` a `background` and padding; make it full height with `align-self: stretch` in the grid; remember the narrow-screen block stacks it.
 - *A dark page.* Set paper dark and ink light, check 4.5:1, and print: dark backgrounds use a lot of ink and some portals' previews wash them out; offer the light `plain` design for portals.
-- *The name in the margin or rotated.* Use outlines (`cv.name_svg` with `angle`) plus the text copy; check the PDF text order.
+- *The name in the margin or rotated.* Use real vertical text (`tn-b.py`) or outlines (`cv.name_svg` with `angle`) plus a text copy. Check the PDF text order.
 - *Icons.* The build already draws small line icons in `m["contact"]`; recolour with `.ic { color: … }`. Logos are the person's to supply in `bank/assets/icons/`.
 - *Two accents.* Allowed in playful designs; pick the second with `palette.py` from the same API response and check both on the paper and on each other.

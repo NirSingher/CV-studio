@@ -502,9 +502,9 @@ achievements:
     i: "Built the route-planning solver in C++ for the dispatch service, with the automated regression tests that ran on every commit."
 
 numbers:
-  - {id: activation, value: "19%", label: "of new teams finish setup in their first week, up from 6%", kind: selfserve, from: fernhollow-activation, fits: [growth, platform, staff-pm]}
+  - {id: activation, value: "19%", label: "of new teams finish setup in their first week, up from 6%", kind: selfserve, from: fernhollow-activation, fits: [growth, platform, staff-pm], chart: {type: step, a: 6, b: 19, al: "6%", bl: "19%", event: Onboarding redesign}}
   - {id: eval-gate, value: "2 in Q4", label: "customer-facing agent regressions in a quarter, down from 9 in Q2 2025", kind: ops, from: fernhollow-eval-gate, fits: [platform, devtools, staff-pm, forward-deployed]}
-  - {id: pilots, value: "64%", label: "of 14 enterprise pilots became annual contracts", kind: b2b, from: fernhollow-pilots, fits: [consulting, forward-deployed, platform]}
+  - {id: pilots, value: "64%", label: "of 14 enterprise pilots became annual contracts", kind: b2b, from: fernhollow-pilots, fits: [consulting, forward-deployed, platform], chart: {type: ring, pct: 64}}
   - {id: pricing, value: "£550", label: "average monthly revenue per paying team, up from £420", kind: b2b, from: fernhollow-pricing, fits: [growth, head-of-product, platform]}
   - {id: default-model, value: "78%", label: "of agent runs finish the task, up from 71%", kind: ops, from: fernhollow-default-model, fits: [platform, devtools, staff-pm]}
   - {id: run-replay, value: "25 minutes", label: "median time to reproduce a failed agent run, down from 4 hours", kind: ops, from: fernhollow-run-replay, fits: [forward-deployed, devtools]}
@@ -515,7 +515,7 @@ numbers:
   - {id: rekey, value: "12%", label: "of about 250,000 applications a year needed manual re-keying, down from 34%", kind: ops, from: ostrander-data-quality, fits: [regulated, consulting]}
   - {id: explain, value: "6 of 9", label: "lenders that had blocked the ML score approved it after reason codes shipped", kind: b2b, from: ostrander-explainability, fits: [regulated, consulting, staff-pm]}
   - {id: quote-time, value: "1.9 days", label: "median time to decision across 41,000 applications, down from 3.2 days", kind: ops, from: ostrander-quote-time, fits: [regulated, consulting]}
-  - {id: mau, value: "48,000", label: "monthly active students across 310 schools after 20 months, from zero", kind: growth, from: quillon-growth-from-zero, fits: [growth, head-of-product]}
+  - {id: mau, value: "48,000", label: "monthly active students across 310 schools after 20 months, from zero", kind: growth, from: quillon-growth-from-zero, fits: [growth, head-of-product], chart: {type: growth, a: 0, b: 48000, start: From zero, end: 20 months, bl: "48,000"}}
   - {id: invite, value: "31%", label: "of new students joined through a classmate’s invite, up from 9%", kind: growth, from: quillon-invite-loop, fits: [growth, platform]}
   - {id: teacher-use, value: "62%", label: "of 1,100 teacher accounts opened the classroom dashboard weekly", kind: selfserve, from: quillon-classroom-analytics, fits: [growth, staff-pm]}
 
@@ -575,3 +575,298 @@ gaps:
   - id: decision-throughput
     for: [execution-delivery, discovery-users]
     ask: "ostrander-quote-time: did decisions per credit analyst rise after the 1.9 day median was reached? A throughput figure would be stronger than a duration."
+
+stories:
+  - id: story-lumen-platform
+    status: verified
+    caps: [evals-quality, ai-depth, execution-delivery]
+    entries: [fernhollow-eval-gate]
+    situation: Customer-facing agent regressions at Fernhollow were eroding trust.
+    call: Morgan chose to replay recorded customer runs against each build and use the score as a release gate rather than discover failures after deployment.
+    with: Morgan worked with the ML engineers, defining which runs to replay and how to score them.
+    result: Customer-facing regressions fell from 9 in Q2 2025 to 2 in Q4.
+    shows: How to turn actual agent failures into a measurable pre-release decision.
+    source: Fictional Morgan Vale example, based on the verified Fernhollow evaluation-gate entry.
+
+views:
+  - id: motivation-lumen-harbour
+    kind: motivation
+    job: lumen-harbour-staff-pm-agent-platform
+    status: verified
+    caps: [evals-quality, platform-devex]
+    text: After using real agent failures to decide what could ship at Fernhollow, I want to make that same evidence useful to the engineers running agents. Lumen Harbour puts evaluations and observability in the same remit as the runtime, so the quality signals can inform decisions on both sides of a release.
+    source: Fictional Morgan Vale motivation for the example posting.
+
+letter:
+  logistics:
+    location: Manchester, UK
+    work_auth: UK citizen; no sponsorship needed to work in the UK.
+  sign_off: Kind regards,
+  never: [guaranteed zero regressions]
+  good_enough: 75
+  cv_lines_free: 3
+  cv_line_penalty: 5
+
+# Interview questions and fictional practice mappings for the example bank.
+interview:
+  questions:
+    - id: q-about-you
+      ask: "Tell me about yourself."
+      also: ["Walk me through your CV.", "Give me the short version of your career."]
+      kind: pitch
+      tests: "A thread from the first role to this one, told at the level the job hires for, with one or two results the interviewer will want to ask about next."
+      probes: ["What led to the biggest change in your career?", "What do you want to do more of in your next role?"]
+      source: "The usual opening question (Tech Interview Handbook, Hired; Aced, “Introducing yourself”); present, past, future in 60 to 90 seconds (Huru)"
+
+    - id: q-proud
+      ask: "Tell me about a project you’re proud of."
+      also: ["What’s the most impactful thing you’ve worked on?", "Which product that you led are you most proud of, and why?"]
+      kind: impact
+      caps: [execution-delivery, strategy-vision, growth-activation]
+      tests: "Scope at the level hired for, a real decision with the alternative the candidate ruled out, their part alongside the team’s, a result with its base, and why it mattered to them."
+      probes: ["What was your part, exactly?", "What did you decide against, and why?", "What would you do differently?"]
+      source: "One of the five recurring themes in PM leadership-and-drive rounds (Aced); Tech Interview Handbook nos. 13 and 15"
+
+    - id: q-conflict-colleague
+      ask: "Tell me about a time you had a conflict with a colleague."
+      also: ["Tell me about a disagreement with someone on your team and how you handled it.", "How do you deal with a difficult co-worker? Give an example."]
+      kind: conflict
+      caps: [influence-stakeholders]
+      tests: "A real disagreement, not a misunderstanding; the other side’s view stated fairly; how the candidate resolved it; whose position changed, including the candidate’s; and how they worked together afterwards."
+      probes: ["What was their argument?", "What did you concede?", "How did you work together after that?"]
+      source: "The most common PM leadership-and-drive question (Aced); Tech Interview Handbook nos. 4 and 23; conflict management is a core structured-interview competency (OPM)"
+
+    - id: q-failure
+      ask: "Tell me about a time you failed."
+      also: ["Tell me about something that went wrong on your watch.", "Tell me about a project that didn’t go as planned."]
+      kind: growth
+      caps: [execution-delivery]
+      tests: "A real failure, owned in the first sentence and without blame; what it cost; what the candidate did about it; and what they do differently now, with an example."
+      probes: ["What was your part in it?", "What did it cost?", "What do you do differently now?"]
+      source: "Amazon asks for examples of how you “succeeded, failed and grown”; McKinsey’s Growth dimension (formerly Courageous Change); Tech Interview Handbook (ByteDance)"
+
+    - id: q-disagree-manager
+      ask: "Tell me about a time you disagreed with your manager or with leadership."
+      also: ["Tell me about a decision from above that you pushed back on."]
+      kind: conflict
+      caps: [influence-stakeholders, strategy-vision]
+      tests: "Raises disagreements openly and with evidence, commits once there is a decision, and acknowledges being wrong."
+      probes: ["How did you raise it?", "What happened when they still disagreed?", "Looking back, who was right?"]
+      source: "Aced (asked at Amazon, OpenAI, Microsoft); Tech Interview Handbook no. 14"
+
+    - id: q-ownership
+      ask: "Tell me about a time you took ownership of something that wasn’t yours."
+      also: ["Tell me about a time you stepped in when something was failing.", "Did you ever hit a major roadblock, and how did you unblock the team?"]
+      kind: ownership
+      caps: [execution-delivery, hands-on]
+      tests: "Drive: sees the risk, steps in without being asked, makes a plan, and owns the outcome."
+      probes: ["Why you?", "Who owned it before, and how did you handle that?", "What did you leave out?"]
+      source: "Aced (asked at Amazon, Anduril, Google DeepMind); McKinsey’s Drive dimension"
+
+    - id: q-feedback
+      ask: "What’s the most useful critical feedback you’ve received?"
+      also: ["Tell me about a time you received negative feedback.", "How have you handled criticism of your work?"]
+      kind: growth
+      caps: [leadership-people]
+      tests: "Takes direct feedback without becoming defensive, makes a change, and shows its effect."
+      probes: ["How did you react at the time?", "What did you change?", "How do you know it changed?"]
+      source: "Aced (Netflix, Meta, Google); Tech Interview Handbook nos. 18 and 25"
+
+    - id: q-data-decision
+      ask: "Tell me about a decision you made based on data."
+      also: ["Tell me about a time data changed your roadmap."]
+      kind: decision
+      caps: [metrics-experimentation, discovery-users]
+      tests: "Uses data to change a plan and checks whether the change worked."
+      probes: ["Where did the data come from?", "What else could have explained it?", "How did you check the change worked?"]
+      source: "Amazon lists data-driven among its PM traits and asks for metrics in answers"
+
+    - id: q-influence
+      ask: "Tell me about a time you convinced people who disagreed with you, without authority over them."
+      also: ["Tell me about a time you needed to convince a disagreeing team.", "Tell me about something you had to push for."]
+      kind: influence
+      caps: [influence-stakeholders]
+      tests: "Influence: states the other side’s objection fairly, presents the evidence or trial in their terms, and shows what the candidate changed in their own position."
+      probes: ["What was their objection?", "What exactly did you say or show them?", "What did you give up?"]
+      source: "Aced (asked at Amazon, Google); McKinsey’s Connection dimension (formerly Personal Impact); Tech Interview Handbook nos. 5 and 17"
+
+    - id: q-deadline
+      ask: "Tell me about a time you delivered under a tight deadline."
+      also: ["Tell me about a time your work got overwhelming. What did you do?"]
+      kind: ownership
+      caps: [execution-delivery]
+      tests: "Scoping under time pressure: what the candidate cut, what they protected, and how they knew it was ready."
+      probes: ["What did you cut?", "How did you know it was good enough?", "What would you have done with another week?"]
+      source: "Aced (frontier AI labs); Tech Interview Handbook no. 20"
+
+    - id: q-weakness
+      ask: "What’s your biggest weakness?"
+      also: ["What would your last manager say you should work on?", "If this were your first annual review here, what would I be telling you?"]
+      kind: growth
+      tests: "Self-awareness: a real weakness, not a strength in disguise; a time it showed; what the candidate does about it; and evidence that it works."
+      probes: ["When did it last show?", "What do you do about it now?"]
+      source: "Tech Interview Handbook (Hired, Palantir; no. 21)"
+
+    - id: q-end-to-end
+      ask: "Walk me through a product you took from idea to launch."
+      also: ["Tell me about a time you led a product from start to finish."]
+      kind: impact
+      caps: [execution-delivery, discovery-users, strategy-vision]
+      families: [pm]
+      tests: "The whole arc: where the problem came from, how success was defined before launch, the path to launch (pilot, beta, general availability), and what happened after."
+      probes: ["How did you decide what went into the first version?", "How did you define success before launch?", "What happened after launch?"]
+      source: "Aced (“Tell me about a time you led a product from start to finish”); Tech Interview Handbook (ByteDance)"
+
+    - id: q-complex
+      ask: "Tell me about the most complex project you’ve led."
+      also: ["What’s the hardest technical problem you’ve worked on?"]
+      kind: impact
+      caps: [ai-depth, platform-devex, execution-delivery]
+      tests: "How the candidate breaks a sprawling problem into parts, what technical work they can do themselves, and how they kept it moving."
+      probes: ["What made it complex?", "How did you break it down?", "What went wrong along the way?"]
+      source: "Aced (asked at Cognition AI, Microsoft and over 20 more); Tech Interview Handbook (Stack Overflow)"
+
+    - id: q-priorities
+      ask: "Tell me about stakeholders with conflicting priorities, and how you aligned them."
+      also: ["How do you prioritise when everyone wants something different? Give an example."]
+      kind: conflict
+      caps: [influence-stakeholders, strategy-vision]
+      tests: "How the candidate gets teams to agree on a plan without authority: what each side wanted, how the candidate decided, and who gave something up."
+      probes: ["Who lost out?", "How did you decide?", "How did you keep them aligned afterwards?"]
+      source: "Aced (asked at Amazon, Stripe, Scale AI and seven more)"
+
+    - id: q-tradeoff
+      ask: "Tell me about a hard trade-off you made."
+      kind: decision
+      caps: [strategy-vision, ai-depth]
+      tests: "Names the tension, weighs the cost of being wrong in each direction, and commits with a guardrail or a reversal condition."
+      probes: ["What did you give up?", "What would have made you reverse it?"]
+      source: "Aced, on conflicting metrics: name the tension, compare the cost of being wrong each way, commit with a reversal condition"
+
+    - id: q-ambiguity
+      ask: "Tell me about a time you had to act with incomplete information."
+      also: ["Tell me about a decision you made under uncertainty."]
+      kind: decision
+      caps: [strategy-vision, commercial-gtm]
+      tests: "Judgement under ambiguity: what the candidate knew and assumed, how they reduced uncertainty or limited downside, and how they found out whether they were right."
+      probes: ["What would have told you that you were wrong?", "What did you do to reduce the uncertainty?"]
+      source: "Aced (frontier AI labs favour questions heavy with constraints)"
+
+    - id: q-said-no
+      ask: "Tell me about a time you said no, or stopped something already planned."
+      also: ["Tell me about a time you killed a project.", "What would make you delay a launch under pressure from above?"]
+      kind: decision
+      caps: [evals-quality, strategy-vision, influence-stakeholders]
+      tests: "Shows when evidence justified stopping work and how the candidate worked with the people whose plan it was."
+      probes: ["Whose plan was it?", "How did they take it?", "What did you do instead?"]
+      source: "Aced (OpenAI: “What would make you delay a major launch even under executive pressure?”)"
+
+    - id: q-success
+      ask: "How do you know a launch worked? Give an example."
+      also: ["How did you define success for something you shipped?"]
+      kind: decision
+      caps: [metrics-experimentation, evals-quality]
+      families: [pm]
+      tests: "Success defined before launch, the metric chosen and the ones rejected, the guardrails, and what the numbers said after."
+      probes: ["Which metric did you pick, and which did you reject?", "What happened to the guardrail metrics?"]
+      source: "Amazon’s PM traits (results-driven, data-driven)"
+
+    - id: q-wrong
+      ask: "Tell me about a time you were confident and turned out to be wrong."
+      also: ["Tell me about a time data changed your mind."]
+      kind: growth
+      caps: [evals-quality, discovery-users]
+      tests: "Intellectual honesty: what the candidate believed, the evidence that changed their mind, how fast they changed course, and what it cost."
+      probes: ["When did you realise?", "What did it cost?", "What do you check now that you didn’t then?"]
+      source: "Aced (asked at Anthropic)"
+
+    - id: q-develop
+      ask: "Tell me about someone you helped grow."
+      also: ["Tell me about a time you mentored someone."]
+      kind: people
+      caps: [leadership-people]
+      tests: "Developing people: where they started, what they needed, what the candidate did, and where they got to."
+      probes: ["What did you do, specifically?", "What did they find hard?", "What did you learn from it?"]
+      source: "McKinsey’s Leadership dimension, which includes developing people (StrategyCase)"
+
+    - id: q-team-change
+      ask: "Tell me about a time you changed how a team works."
+      also: ["Tell me about leading a team through a difficult change."]
+      kind: people
+      caps: [leadership-people, ai-native-ops]
+      tests: "Leading people through change: why it changed, how the candidate brought people along, who resisted, and what stuck."
+      probes: ["Who resisted, and why?", "What stuck, and what didn’t?"]
+      source: "McKinsey’s Leadership and Growth dimensions (StrategyCase)"
+
+    - id: q-quality-bar
+      ask: "Tell me about a time you raised the quality bar."
+      kind: people
+      caps: [evals-quality, execution-delivery]
+      tests: "How the candidate defines “good”, makes it testable, and gets others to work to it."
+      probes: ["How did you measure quality?", "Who challenged the bar?"]
+      source: "Amazon’s PM traits (high-quality results)"
+
+    - id: q-customer-insight
+      ask: "Tell me about a time a customer insight changed what you built."
+      also: ["How do you stay close to users? Give an example."]
+      kind: customer
+      caps: [discovery-users, commercial-gtm]
+      tests: "Closeness to users: where the insight came from, how the candidate checked it, what they changed, and the result for the customer."
+      probes: ["How many customers said it?", "What did you decide not to build because of it?"]
+      source: "Amazon’s PM traits (user-centric)"
+
+    - id: q-difficult-customer
+      ask: "Tell me about a difficult customer situation and how you handled it."
+      also: ["Tell me about a time you had to give a customer bad news."]
+      kind: customer
+      caps: [discovery-users, commercial-gtm]
+      families: [consulting, fde]
+      tests: "Composure and ownership: what the customer needed, what the candidate promised, and whether they delivered."
+      probes: ["What did the customer need that they weren’t saying?", "What did you promise, and did you deliver?"]
+      source: "Tech Interview Handbook (Airbnb, Hired); the customer-facing core of forward deployed and consulting roles"
+
+    - id: q-initiative
+      ask: "Tell me about a problem you found and solved that nobody asked you to solve."
+      also: ["What’s something you started on your own initiative?"]
+      kind: ownership
+      caps: [strategy-vision, ai-native-ops]
+      tests: "The senior signal: a problem the candidate identified and pursued rather than being assigned."
+      probes: ["How did you notice it?", "Who did you need to convince?", "Is it still running?"]
+      source: "Aced’s senior bar (problems the candidate identified and pursued); McKinsey’s Drive dimension"
+
+    - id: q-ai-work
+      ask: "How have you used AI to change how you or your team work?"
+      kind: ownership
+      caps: [ai-native-ops, ai-depth, hands-on]
+      tests: "A concrete AI workflow, a failure the candidate fixed, the human check they kept, and what it changed."
+      probes: ["What broke?", "How do you know it helps?", "What do you still do by hand?"]
+      source: "Aced (asked at Amazon: “How have you used AI to bring about innovation and change?”)"
+
+    - id: q-cross-functional
+      ask: "Tell me about working closely with another function, such as sales, design or data science, to get something done."
+      kind: influence
+      caps: [commercial-gtm, influence-stakeholders]
+      tests: "How the candidate works across functions: what each side needed, their own part, and what they learned from others."
+      probes: ["What did they need from you?", "Where did you disagree?"]
+      source: "IamExpat (teamwork and consensus decisions, “polderen”); Amazon (PMs work cross-functionally)"
+
+    - id: q-trust
+      ask: "Tell me about a time you had to win users’ trust in something new."
+      also: ["How do you get users to trust AI output? Give an example."]
+      kind: customer
+      caps: [trust-governance, ai-depth]
+      tests: "How the candidate finds that trust is the problem, designs for it, and measures it."
+      probes: ["How did you know trust was the problem?", "How did you measure it?"]
+      source: "Role-specific prompt for work where adoption depends on users trusting a new system"
+
+  answers:
+    - question: q-data-decision
+      entries: [fernhollow-default-model]
+      fit: partial
+      angle: "Compare the planning models in an A/B test on 3,800 workspaces. Runs finishing their task rose from 71% to 78%, and cost per run fell 22%; tie the change in default to that evidence."
+      missing: "The result does not say how the latency guardrail affected the decision. What did it show, and what would have made you keep the previous default?"
+
+    - question: q-quality-bar
+      story: story-lumen-platform
+      fit: strong
+      angle: "Use recorded production runs to define release quality with the ML engineers and make a failing result block deployment. Customer-facing regressions fell from 9 in Q2 2025 to 2 in Q4."

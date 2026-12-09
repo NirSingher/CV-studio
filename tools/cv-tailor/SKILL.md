@@ -12,7 +12,7 @@ bank/
   bank.yaml            every achievement, profile, headline, label set, skills line, figure and open question
   recipes/*.yaml       one recipe per CV version (which entries, in which voice, in which design)
   jobs/*.md            job descriptions: the ones versions were tailored to and the ones collected for reviews
-  assets/              fonts, avatar.jpg (optional photo), icons/ (optional linkedin.svg and github.svg to replace the generic glyphs)
+  assets/              fonts, avatar.jpg (optional photo), icons/ (optional overrides for the generic contact glyphs)
   out/                 default output folder (not committed); pass --out to build elsewhere, as this repository does with artifacts/cvs
 ```
 
@@ -20,11 +20,11 @@ Find the workspace by looking for `bank.yaml` (ask once if there are several).
 
 From the project root: `python3 tools/cv-tailor/scripts/build_cv.py <cmd> --workspace bank [--out artifacts/cvs]`.
 
-Output is one folder per version, and every PDF has the same file name: `<out>/<recipe>/index.html` (the page with the design switcher) and `<out>/<recipe>/<design>/<First>-<Last>-CV.pdf`, where design is `blueprint`, `cards`, `newspaper`, `scrapbook`, `plain` or one of your own (see the `cv-design` skill). The folder says which version it is; the file a recruiter receives never does. Everything under the output folder is generated: change the bank, a recipe or the tool, never the output.
+Output is one folder per version, and every PDF has the same file name: `<out>/<recipe>/index.html` holds the design switcher and `<out>/<recipe>/<design>/<Name>-CV.pdf` holds the PDF. The name comes from `basics.name`, with spaces replaced by hyphens. The design folder is `blueprint`, `cards`, `newspaper`, `scrapbook`, `tall-name`, `plain` or one of your own (see the `cv-design` skill). Change the bank, a recipe or the tool, never the generated output.
 
 | Command | What it does |
 |---|---|
-| `cv bank/recipes/x.yaml --pdf` | Builds one version in every design (`blueprint`, `cards`, newspaper broadsheet `news-a`, `scrapbook`, `plain` for application portals, and any of your own), fit-checks each, puts the ones that fit behind a Design switcher in the page, exports the PDF of the recipe's design. `--pdf-all` exports every design that fits; `--designs a,b` limits them. Exit code 2 means the recipe's design overflows. |
+| `cv bank/recipes/x.yaml --pdf` | Builds one version in every design (`blueprint`, `cards`, newspaper broadsheet `news-a`, `scrapbook`, tall name `tn-b`, `plain` for application portals, and any of your own), fit-checks each, puts the ones that fit behind a Design switcher in the page, exports the PDF of the recipe's design. `--pdf-all` exports every design that fits; `--designs a,b` limits them. Exit code 2 means the recipe's design overflows. |
 | `all --pdf-all` | Builds every recipe, the bank page (`<out>/achievement-bank/index.html`) and the index of versions (`<out>/index.html`), and removes the folder of any version whose recipe is gone. |
 | `serve` | Builds everything with PDFs, serves the output folder at `http://localhost:8765/`, and rebuilds when the bank, a recipe, an asset or the tool changes. Open pages reload themselves and show the error when a build fails. Use it while editing. |
 | `rank --jd job.md` | Scores bank entries against a job description and lists capabilities the job stresses that have no verified evidence. A starting point, not a decision. |
@@ -52,7 +52,7 @@ Read `references/screening.md` before choosing entries. It holds what each role 
    - `profile`: at most three results, the ones that answer the top three requirements.
    - Order: the proof for the top three requirements within the top third of page 1. The build orders the bullets under each job by their `rating` in the bank: the three strongest open, the fourth closes, the rest sit between. Equal ratings keep the recipe's order; groups keep theirs and are ordered inside. A recipe chooses which bullets a job gets, not their order. If this employer needs another bullet to lead, raise that entry's rating only if it is stronger whatever the job; otherwise say so to the candidate. An entry that refers to another carries `after: <id>` and prints right after it. Run `order` to see the result.
    - `voice`: `i` by default; `consulting` for consulting firms; `deployed` for forward deployed and deployment-strategist roles; `technical` for engineer-type roles and for product roles read by engineers (developer infrastructure, databases); `we` when the posting stresses team credit.
-   - `numbers` and `numbers_pane`: the figures this employer measures, starting from `bank.yaml → number_sets`. Each is printed with the company it comes from.
+   - `numbers` and `numbers_pane`: choose the figures this employer measures, starting from `bank.yaml → number_sets`. Give the number's source and scope. Use `figures: plain` for a tall-name panel without charts, or `figures: live` for explicitly labelled illustrative curves. `kicker: false` removes the newspaper's edition line.
    - Their vocabulary: if the posting uses another word for something the candidate did, add or edit a variant in `bank.yaml` that uses their word. The fact does not change.
 7. **Build and fix the fit.** Keep `serve` running while editing, or run `cv … --pdf-all`. Two pages by default; one page, plain, for consulting and for forward deployed. If the recipe's design overflows, drop the lowest-rated items first, never the top-three evidence; then hide a scope or context line; then shorten wording; then use `sections: [additional]` or `[languages]`. A design that does not fit stays out of the switcher, which is fine unless it is the recipe's design.
 8. **Report**: the fit read with each hard filter; the coverage table (requirement, entry ids or **GAP**); which file to send where (`plain` to any application portal, another design to a person); and anything the application form asks for beyond the CV (a profile URL, a note, a project description).

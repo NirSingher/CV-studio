@@ -14,7 +14,7 @@ tools/cv-tailor/designs/<key>.py     arranges the pieces into A4 sheets and regi
 tools/cv-tailor/assets/<key>.css     its styles, every rule under .d-<key>
 ```
 
-`tools/cv-tailor/designs/scrapbook.py` and `assets/scrapbook.css` are a finished example of the same mechanism. The blueprint, cards, newspaper and plain designs are the other references (`build_cv.py`, `assets/designs.css`, `assets/news.css`, `assets/cv.css`).
+`tools/cv-tailor/designs/scrapbook.py` and `designs/tn-b.py` are finished plugins with matching stylesheets in `tools/cv-tailor/assets/`. The blueprint, cards, newspaper and plain designs are built into `build_cv.py`.
 
 ## Tools
 
@@ -31,7 +31,7 @@ All from the project root. Python needs the same packages as the build: `uv run 
 
 1. **Find the feel (ask, do not guess).** Run the interview below in at most three short rounds. Offer concrete either/or choices rather than open questions; use the `ask` tool when you have it. Write the answers down as a brief in the design's docstring (the starter has the fields).
 2. **Turn the feel into features.** Walk `references/design-features.md` (fourteen features, each with the options and the knob that sets it here) and `references/feel-to-features.md` (feels mapped to bundles of features). Choose a value for every feature, in one table, and show it to the person before building: "calm and editorial means a narrow measure, a serif display face, one muted accent, hairline rules, no boxes. Right?"
-3. **Pick the nearest existing design** to learn from (`scrapbook.py` for a head-and-columns layout with decoration, `designs.css` for boxes and cards, `news.css` for a dense multi-column page) and read its code before writing yours.
+3. **Pick the nearest existing design** and read its code (`scrapbook.py` for decorative lettering, `tn-b.py` for rotated text and a responsive figures panel, `designs.css` for boxes and cards, `news.css` for dense columns).
 4. **Scaffold, then colour first.** `new_design.py`, then fix the palette with `palette.py` for the paper colour you chose and put the variables at the top of the CSS. Colour carries most of the feel; settle it before spacing.
 5. **Iterate.** Run `preview.py`, read the PNGs, and change **at most three features per round**. After each render tell the person what changed and ask one question: closer or further from the feel, and what is the one thing that feels off. When they are unsure, show two variants side by side (build each under its own key, delete the loser).
 6. **Run the gates** below. A design that looks right but fails a gate is not done.
@@ -51,7 +51,7 @@ Round 3, after the first render: what is the first thing your eye goes to; what 
 - **Real text.** `pdftotext` of the PDF shows the name first or early, the profile, every job and every figure. Nothing is an image of text; the lettered name has a text copy under it (copy the `.name-text` pattern).
 - **Contrast.** Every text colour reaches 4.5:1 on its background (3:1 for text of 18 pt or bold 14 pt and larger). Check with `palette.py --accent`. Decoration may be lighter.
 - **Photo toggle.** With the Photo box off (`nophoto-1.png`) the page closes up without a hole.
-- **Phone.** `phone.png` and `phone-top.png`: one column in reading order, text at a size you can read (16 px or more), no sideways scroll (`preview.py` says so).
+- **Phone.** `phone.png` and `phone-top.png`: one column in reading order, body text at 16 px or more, and no document-wide sideways scroll. Give any deliberate horizontal strip a keyboard focus target (see `tn-b.py`).
 - **Print.** Backgrounds and tints survive printing (`print-color-adjust: exact` is already set for every sheet); no shadow or colour is the only thing carrying meaning.
 - **Fonts.** Open-licence fonts only, shipped as woff2 under `bank/assets/fonts/display/` with their licence text beside them; never a font you merely have installed.
 - **Words.** The design adds no claim, number or label that is not on the CV. Section names come from the bank's labels; a heading the design adds ("By the numbers", "Hello! I’m") is decoration and must be true to the page.

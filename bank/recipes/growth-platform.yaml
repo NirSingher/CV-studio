@@ -13,6 +13,7 @@ pages: 2
 break_after: brindlewood
 numbers: [activation, seat-activation, invite, mau]
 numbers_pane: [activation, seat-activation, invite, mau, pricing, default-model, teacher-use, pilots]
+figures: plain
 skills_short:
   - "Activation, onboarding and growth loops"
   - "A/B testing and experiment design"

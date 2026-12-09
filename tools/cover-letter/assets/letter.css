@@ -1,0 +1,57 @@
+/* Cover letter: one A4 page in the CV's plain voice (Literata, ink on paper, no decoration). */
+
+@font-face { font-family: "Literata"; src: url("{{FONT_REG}}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("{{FONT_BOLD}}") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata Display"; src: url("{{FONT_DISPLAY}}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: oklch(99.5% 0.003 100);
+  --desk: oklch(93.5% 0.004 100);
+  --ink: oklch(16% 0 0);
+  --ink-2: oklch(28% 0 0);
+  --muted: oklch(44% 0 0);
+  --rule: oklch(86% 0.004 100);
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-display: "Literata Display", "Literata", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--desk); color: var(--ink-2);
+  font-family: var(--font-body); font-size: 10.6pt; line-height: 1.5;
+  font-variant-numeric: lining-nums; font-kerning: normal; -webkit-font-smoothing: antialiased;
+}
+p, h1 { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.sheet {
+  width: 210mm; height: 297mm; overflow: hidden; margin: 10mm auto;
+  padding: 18mm 22mm; background: var(--paper);
+  box-shadow: 0 6px 24px oklch(20% 0 0 / 0.12);
+}
+
+.head { padding-bottom: 4mm; border-bottom: 0.9pt solid var(--ink); }
+.name { font-family: var(--font-display); font-weight: 400; font-size: 24pt; line-height: 1; color: var(--ink); }
+.contact { display: flex; flex-wrap: wrap; column-gap: 5mm; row-gap: 1mm; margin-top: 3mm; font-size: 8.4pt; color: var(--muted); }
+
+.meta { display: flex; justify-content: space-between; gap: 6mm; margin-top: 7mm; font-size: 9.4pt; color: var(--muted); }
+.to { color: var(--ink); }
+
+.body { margin-top: 8mm; }
+.body p + p { margin-top: 3.2mm; }
+.salute { margin-bottom: 4mm; }
+.close { margin-top: 6mm; }
+.close .who { margin-top: 1mm; color: var(--ink); }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: var(--paper); }
+  .sheet { margin: 0; box-shadow: none; }
+}
+@media screen and (max-width: 215mm) {
+  .sheet { width: auto; height: auto; overflow: visible; margin: 0; padding: 24px 20px 40px; box-shadow: none; font-size: 16px; }
+  .contact { font-size: 14px; }
+  .meta { flex-direction: column; gap: 4px; font-size: 14px; }
+}

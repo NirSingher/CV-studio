@@ -6,7 +6,7 @@ Every story answer is STARR underneath: situation, task, action, result, reflect
 
 1. **Headline first.** One sentence that names the story and its result, so the interviewer knows where it goes and can steer (StrategyCase: open with a three-sentence summary, then expand).
 2. **Time on what you did.** About 20% situation, 10% task, 60% action, 10% result (MIT). Do not dwell on the situation (Leiden).
-3. **“I” for your part, the team named for theirs.** Employers want to hear your own contribution in a team story (Leiden); interviewers are trained to probe every “we did” (OPM). Dutch interviewers also listen for how you worked with the team (IamExpat), so the team stays in the story: “I defined the evals; data science built the harness.”
+3. **“I” for your part, the team named for theirs.** Employers want to hear your own contribution in a team story (Leiden); interviewers are trained to probe every “we did” (OPM). Dutch interviewers also listen for how you worked with the team (IamExpat), so the team stays in the story: “I drafted the checklist; the shift leads ran the trial.”
 4. **One real decision, with the alternative you ruled out.** A list of activities is not a decision (Aced, the senior bar).
 5. **The result with its base and scope, as the bank states it.** Amazon asks for metrics where they apply.
 6. **Close on the reflection.** What changed, what you learned, what you would do differently: STARR's second R, and the probe every structured interviewer has ready (OPM). A senior answer closes on an insight that carries over, not only a metric (Aced).

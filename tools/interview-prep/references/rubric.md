@@ -15,6 +15,8 @@ The coach scores the way a structured interviewer does: the same dimensions for 
 
 For a pitch, Decision scores the moves in the arc (why the candidate moved from one role to another) and Reflection the “next” beat.
 
+Use the question’s `rubric` anchors to identify what the candidate said or omitted on the dimensions it covers. Apply the global scale to all six dimensions; use it alone where the question has no anchors. Calibration excerpts illustrate signals, not complete scores or model answers. Keep them out of practice before the cold answer, and never cite them as candidate evidence.
+
 ## Two gates
 
 - **True to the CV and the bank.** Every figure, title, date, team size, scope and verb matches the bank. A rounded-up number, a figure at a bigger scope, a title the candidate did not hold or a verb they cannot defend fails the answer whatever its scores: the interviewer holds the CV and can ask about a discrepancy straight away. `interview check` catches figures; the coach catches the rest.
@@ -38,7 +40,25 @@ Ask at most one before assessing (Workflow I, step 1): the one for the weakest b
 | Result | What was the outcome? How did you measure it? (OPM, Amazon) |
 | Reflection | Is there anything you would have done differently? (OPM) What would you need to do that next time? (Intermediair) |
 
-Each question in the bank lists its own `probes` too.
+Start with the question’s own `probes`. A probe should invite the missing evidence, not tell the candidate what a strong answer would say.
+
+## Worked calibration contrast
+
+This fictional example tests a trade-off about missed handoffs. It is behavioral: the same decision evidence would count across roles.
+
+- **Form 1:** “Tell me about a time you chose between two ways to prevent missed handoffs.”
+- **Form 2:** “Describe a past decision where you weighed two approaches to avoiding missed handoffs.”
+- **Neutral probe:** “How did you decide which approach to use?”
+- **Decision anchors:** `good`: names the two options and explains why one fit the situation better. `bad`: describes implementing the chosen option but leaves the alternative and rationale unstated.
+- **Strong excerpt:** “I chose a shared log over a live overlap. Shift times changed often, so a log would still work if people couldn’t meet.”
+- **Weak excerpt:** “I went with a shared log. I made a template and showed the team how to use it at the next meeting.”
+
+| Form | Strong excerpt | Weak excerpt |
+|---|---|---|
+| 1 | “A shared log over a live overlap” names both options; the changing shift times explain the choice. | “I made a template” shows implementation, not what the candidate weighed or why. |
+| 2 | “If people couldn’t meet” explains the trade-off between the same two options. | “I went with a shared log” names the choice but not the other approach or why it lost. |
+
+Both excerpts distinguish the same decision signals under both forms. The probe could recover the missing reasoning without naming an alternative or suggesting a rationale. If one form instead asked how the candidate *measured* the change, this contrast would no longer calibrate that form: measuring the result requires different evidence.
 
 ## What sinks an answer
 

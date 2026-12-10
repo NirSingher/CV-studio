@@ -49,6 +49,16 @@ taxonomy:
     regulated: Products in regulated industries.
     growth: Growth, activation and monetisation roles.
     forward-deployed: Roles embedded with customers.
+  interview_roles:
+    product-manager: Chooses which problems a product should solve and measures the results.
+    product-leadership: Sets product direction across teams and develops other product managers.
+    product-engineer: Discovers user needs, prototypes solutions and ships product changes in code.
+    software-engineer: Designs, implements and operates reliable software.
+    technical-program-manager: Coordinates technical delivery across teams and manages dependencies.
+    consultant: Diagnoses client problems and helps clients put recommendations into practice.
+    forward-deployed-engineer: Builds and deploys software alongside customers in their environments.
+    deployment-strategist: Turns customer needs into a rollout plan and helps teams adopt the system.
+    solutions-engineer: Translates customer needs into technical designs, demonstrations and integrations.
 
 basics:
   name: Morgan Vale
@@ -611,254 +621,554 @@ letter:
 interview:
   questions:
     - id: q-about-you
-      ask: "Tell me about yourself."
-      also: ["Walk me through your CV.", "Give me the short version of your career."]
       kind: pitch
-      tests: "A thread from the first role to this one, told at the level the job hires for, with one or two results the interviewer will want to ask about next."
+      tags: [behavioral]
+      forms:
+        - "Tell me about yourself."
+        - "Walk me through your CV."
+        - "Give me the short version of your career."
       probes: ["What led to the biggest change in your career?", "What do you want to do more of in your next role?"]
+      rubric:
+        structure:
+          good: ["Starts with their current scope, connects the relevant earlier work and closes on why this role is next."]
+          bad: ["Recites job titles in date order without explaining how they connect or what the candidate wants next."]
+        evidence:
+          good: ["Uses a specific result to illustrate the kind of work they want to do more of."]
+          bad: ["Offers a list of strengths without a result the interviewer can ask about."]
       source: "The usual opening question (Tech Interview Handbook, Hired; Aced, “Introducing yourself”); present, past, future in 60 to 90 seconds (Huru)"
 
     - id: q-proud
-      ask: "Tell me about a project you’re proud of."
-      also: ["What’s the most impactful thing you’ve worked on?", "Which product that you led are you most proud of, and why?"]
       kind: impact
       caps: [execution-delivery, strategy-vision, growth-activation]
-      tests: "Scope at the level hired for, a real decision with the alternative the candidate ruled out, their part alongside the team’s, a result with its base, and why it mattered to them."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a project you’re proud of."
+        - "Which project are you most proud of, and why?"
       probes: ["What was your part, exactly?", "What did you decide against, and why?", "What would you do differently?"]
+      rubric:
+        ownership:
+          good: ["Names a decision they made and distinguishes their work from the team’s."]
+          bad: ["Describes a team success without saying what they contributed."]
+        decision:
+          good: ["Names another viable approach and explains why they did not take it."]
+          bad: ["Lists milestones without explaining what they had to choose."]
+        reflection:
+          good: ["Connects what changed because of the project to why it made them proud."]
+          bad: ["Calls it their best project without saying what mattered to them about the outcome."]
       source: "One of the five recurring themes in PM leadership-and-drive rounds (Aced); Tech Interview Handbook nos. 13 and 15"
 
     - id: q-conflict-colleague
-      ask: "Tell me about a time you had a conflict with a colleague."
-      also: ["Tell me about a disagreement with someone on your team and how you handled it.", "How do you deal with a difficult co-worker? Give an example."]
       kind: conflict
       caps: [influence-stakeholders]
-      tests: "A real disagreement, not a misunderstanding; the other side’s view stated fairly; how the candidate resolved it; whose position changed, including the candidate’s; and how they worked together afterwards."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you had a conflict with a colleague."
+        - "Tell me about a disagreement with someone on your team and how you handled it."
+        - "Describe a time you and a colleague took different positions on a real decision. What happened?"
       probes: ["What was their argument?", "What did you concede?", "How did you work together after that?"]
+      rubric:
+        fit:
+          good: ["Names what both colleagues wanted and why the two positions conflicted."]
+          bad: ["Describes someone as difficult without naming a decision they disagreed about."]
+        structure:
+          good: ["Sets out the disagreement before describing what each person did to resolve it."]
+          bad: ["Jumps to the resolution without making it clear why there was a disagreement."]
+        ownership:
+          good: ["Describes what they said or proposed in response to the colleague’s concern."]
+          bad: ["Skips their own response and moves directly to what a manager did."]
+        decision:
+          good: ["Shows how the resolution addressed a concern on each side and what changed in their own position."]
+          bad: ["Claims compromise without naming what either side agreed to change."]
+        evidence:
+          good: ["Points to what the people involved did after the agreement as evidence it held."]
+          bad: ["Reports that the tension went away without saying how they worked together afterwards."]
+        reflection:
+          good: ["Names something they would do earlier in a future disagreement based on what they learned."]
+          bad: ["Ends with a generic statement about communication or puts the lesson entirely on the colleague."]
       source: "The most common PM leadership-and-drive question (Aced); Tech Interview Handbook nos. 4 and 23; conflict management is a core structured-interview competency (OPM)"
+      # Invented calibration excerpts, unrelated to Morgan Vale or to any answer link.
+      examples:
+        good:
+          - "For a volunteer trail cleanup, the equipment lead wanted everyone to collect supplies at the depot so nothing went missing. I wanted people to start at their assigned trailheads. I dropped my idea of unattended pickups and proposed keeping the sign-out list with a runner at each trailhead. We both used that setup again at the next cleanup."
+        bad:
+          - "I disagreed with the scheduler about weekend coverage. I set up a meeting with the coordinator, who settled the roster. After that we got back to work."
 
     - id: q-failure
-      ask: "Tell me about a time you failed."
-      also: ["Tell me about something that went wrong on your watch.", "Tell me about a project that didn’t go as planned."]
       kind: growth
       caps: [execution-delivery]
-      tests: "A real failure, owned in the first sentence and without blame; what it cost; what the candidate did about it; and what they do differently now, with an example."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you failed."
+        - "Tell me about something that went wrong on your watch."
+        - "Describe a time you fell short of an outcome you were responsible for."
       probes: ["What was your part in it?", "What did it cost?", "What do you do differently now?"]
+      rubric:
+        ownership:
+          good: ["Says what they did or neglected to do that contributed to the failure."]
+          bad: ["Selects a setback caused entirely by others and never identifies their own part."]
+        evidence:
+          good: ["Names the intended outcome and the consequence of missing it."]
+          bad: ["Says things went badly without saying who or what was affected."]
+        reflection:
+          good: ["Describes a later occasion when they changed how they worked because of the failure."]
+          bad: ["Promises to do better without giving an example of changed behaviour."]
       source: "Amazon asks for examples of how you “succeeded, failed and grown”; McKinsey’s Growth dimension (formerly Courageous Change); Tech Interview Handbook (ByteDance)"
 
     - id: q-disagree-manager
-      ask: "Tell me about a time you disagreed with your manager or with leadership."
-      also: ["Tell me about a decision from above that you pushed back on."]
       kind: conflict
       caps: [influence-stakeholders, strategy-vision]
-      tests: "Raises disagreements openly and with evidence, commits once there is a decision, and acknowledges being wrong."
-      probes: ["How did you raise it?", "What happened when they still disagreed?", "Looking back, who was right?"]
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you disagreed with your manager or with leadership. How did you handle it?"
+        - "Tell me about a decision from above that you pushed back on."
+      probes: ["How did you raise it?", "What did you do once the decision was made?", "What do you think now about the position you took?"]
+      rubric:
+        ownership:
+          good: ["Says how they raised the objection and what they personally did once the decision was made."]
+          bad: ["Complains about the decision but does not say whether or how they raised their concern."]
+        decision:
+          good: ["Explains the leader’s reasons as well as their own and states what evidence they brought to the discussion."]
+          bad: ["Treats seniority or personal preference as the whole explanation for the disagreement."]
       source: "Aced (asked at Amazon, OpenAI, Microsoft); Tech Interview Handbook no. 14"
 
     - id: q-ownership
-      ask: "Tell me about a time you took ownership of something that wasn’t yours."
-      also: ["Tell me about a time you stepped in when something was failing.", "Did you ever hit a major roadblock, and how did you unblock the team?"]
       kind: ownership
       caps: [execution-delivery, hands-on]
-      tests: "Drive: sees the risk, steps in without being asked, makes a plan, and owns the outcome."
-      probes: ["Why you?", "Who owned it before, and how did you handle that?", "What did you leave out?"]
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you took ownership of something that wasn’t yours."
+        - "When did you step in to take responsibility for work outside your remit?"
+      probes: ["What was at risk if nobody stepped in?", "Who owned it before, and how did you handle that?", "What did you leave out?"]
+      rubric:
+        fit:
+          good: ["Makes it clear why the work was outside their remit and what was at risk."]
+          bad: ["Describes doing an assigned task without showing a gap in ownership."]
+        ownership:
+          good: ["Shows how they took on responsibility, worked with the original owner if there was one and followed through."]
+          bad: ["Points out the problem, then leaves another person to decide what to do about it."]
       source: "Aced (asked at Amazon, Anduril, Google DeepMind); McKinsey’s Drive dimension"
 
     - id: q-feedback
-      ask: "What’s the most useful critical feedback you’ve received?"
-      also: ["Tell me about a time you received negative feedback.", "How have you handled criticism of your work?"]
       kind: growth
       caps: [leadership-people]
-      tests: "Takes direct feedback without becoming defensive, makes a change, and shows its effect."
+      tags: [behavioral]
+      forms:
+        - "What’s the most useful critical feedback you’ve received?"
+        - "What piece of criticism most helped you improve how you work?"
       probes: ["How did you react at the time?", "What did you change?", "How do you know it changed?"]
+      rubric:
+        ownership:
+          good: ["States the feedback in recognisable terms and describes how they responded at the time."]
+          bad: ["Turns the criticism into a compliment or avoids saying what was said."]
+        reflection:
+          good: ["Connects the feedback to a specific change they made and an observation that showed it had taken hold."]
+          bad: ["Says they listened and learned but gives no later example of working differently."]
       source: "Aced (Netflix, Meta, Google); Tech Interview Handbook nos. 18 and 25"
 
     - id: q-data-decision
-      ask: "Tell me about a decision you made based on data."
-      also: ["Tell me about a time data changed your roadmap."]
       kind: decision
       caps: [metrics-experimentation, discovery-users]
-      tests: "Uses data to change a plan and checks whether the change worked."
-      probes: ["Where did the data come from?", "What else could have explained it?", "How did you check the change worked?"]
+      tags: [product-manager, product-leadership, product-engineer]
+      forms:
+        - "Tell me about a product decision you made based on data."
+        - "Give me an example of a product choice that turned on what the data showed."
+        - "What’s a product decision you made where the data drove your call?"
+      probes: ["What about the data pointed you toward that choice?", "How did you check what happened after the decision?"]
+      rubric:
+        decision:
+          good:
+            - "Identifies the alternative they considered before making the decision."
+            - "Names what the data showed about the problem and why that favoured the chosen option."
+          bad:
+            - "Uses a metric to justify a choice they had already made."
+            - "Quotes a trend without making clear why it favoured one option over another."
+        evidence:
+          good:
+            - "Compares what happened after the decision with a baseline or a relevant comparison group."
+            - "Checks a plausible competing explanation or tracks a side effect that could offset the gain."
+          bad:
+            - "Treats shipping the change as evidence that the decision worked."
+            - "Credits the change for an improvement without accounting for another event that could explain it."
       source: "Amazon lists data-driven among its PM traits and asks for metrics in answers"
+      # Invented calibration excerpts, unrelated to Morgan Vale or to any answer link.
+      examples:
+        good:
+          - "I planned to add a pickup reminder to a tool-lending app. Checkout logs showed borrowers were leaving before they could book, on the deposit page. I tested moving the deposit terms earlier instead. More borrowers completed a pickup in the test group, with no increase in deposit disputes."
+          - "When I checked workshop bookings, I found that most empty seats came from last-minute cancellations, not a shortage of sign-ups. I tested a standby list instead of adding sessions. Fewer seats went unused than at sites on the old flow, and the number of people turned away at the door did not rise."
+        bad:
+          - "We’d already decided to move the parcel pickup button. When I presented the change, I included the weekly dashboard showing pickup volumes. We shipped the new button with the next update."
+          - "When I saw garden-plot applications fall, I moved the form to the front page. They went up the following month, so I reported the move as the reason. That was also the month the spring sign-up drive went out; I hadn’t separated those applicants from other visitors."
 
     - id: q-influence
-      ask: "Tell me about a time you convinced people who disagreed with you, without authority over them."
-      also: ["Tell me about a time you needed to convince a disagreeing team.", "Tell me about something you had to push for."]
       kind: influence
       caps: [influence-stakeholders]
-      tests: "Influence: states the other side’s objection fairly, presents the evidence or trial in their terms, and shows what the candidate changed in their own position."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you convinced people who disagreed with you, without authority over them."
+        - "How did you win over a team that disagreed with you when you had no authority over it?"
       probes: ["What was their objection?", "What exactly did you say or show them?", "What did you give up?"]
+      rubric:
+        fit:
+          good: ["Names a genuine objection and why the other people were free to reject the proposal."]
+          bad: ["Uses a routine request to a receptive colleague or a decision they could impose."]
+        ownership:
+          good: ["Shows what they said, tested or changed to address the objection in the other side’s terms."]
+          bad: ["Says they persuaded the group without naming anything they did to move it."]
+        evidence:
+          good: ["Describes what the other people agreed to do or did differently afterwards."]
+          bad: ["Assumes silence after a presentation meant agreement."]
       source: "Aced (asked at Amazon, Google); McKinsey’s Connection dimension (formerly Personal Impact); Tech Interview Handbook nos. 5 and 17"
 
     - id: q-deadline
-      ask: "Tell me about a time you delivered under a tight deadline."
-      also: ["Tell me about a time your work got overwhelming. What did you do?"]
       kind: ownership
       caps: [execution-delivery]
-      tests: "Scoping under time pressure: what the candidate cut, what they protected, and how they knew it was ready."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you delivered under a tight deadline."
+        - "Walk me through an example of delivering something when you had very little time."
       probes: ["What did you cut?", "How did you know it was good enough?", "What would you have done with another week?"]
+      rubric:
+        decision:
+          good: ["Explains what they cut or simplified and what they protected despite the deadline."]
+          bad: ["Says they worked harder without identifying the choice that made the date feasible."]
+        evidence:
+          good: ["Names the check they ran before handing the work over and what they delivered by the deadline."]
+          bad: ["Reports that it shipped on time without saying whether the work was usable."]
       source: "Aced (frontier AI labs); Tech Interview Handbook no. 20"
 
     - id: q-weakness
-      ask: "What’s your biggest weakness?"
-      also: ["What would your last manager say you should work on?", "If this were your first annual review here, what would I be telling you?"]
       kind: growth
-      tests: "Self-awareness: a real weakness, not a strength in disguise; a time it showed; what the candidate does about it; and evidence that it works."
-      probes: ["When did it last show?", "What do you do about it now?"]
+      tags: [behavioral]
+      forms:
+        - "What’s your biggest weakness?"
+        - "What would a manager who knows your work say you most need to work on?"
+      probes: ["When did it last show?", "What do you do about it now?", "What tells you that is helping?"]
+      rubric:
+        fit:
+          good: ["Names a current limitation and describes a time it affected someone or something at work."]
+          bad: ["Offers a strength in disguise or a shortcoming they claim no longer applies."]
+        reflection:
+          good: ["Names a habit used to manage the limitation and a specific sign that it helps."]
+          bad: ["Offers a general intention to improve without saying what has changed."]
       source: "Tech Interview Handbook (Hired, Palantir; no. 21)"
 
     - id: q-end-to-end
-      ask: "Walk me through a product you took from idea to launch."
-      also: ["Tell me about a time you led a product from start to finish."]
       kind: impact
       caps: [execution-delivery, discovery-users, strategy-vision]
-      families: [pm]
-      tests: "The whole arc: where the problem came from, how success was defined before launch, the path to launch (pilot, beta, general availability), and what happened after."
+      tags: [product-manager, product-leadership, product-engineer, forward-deployed-engineer]
+      forms:
+        - "Walk me through a product you took from idea to launch."
+        - "Tell me about a time you led a product from the initial idea through launch."
       probes: ["How did you decide what went into the first version?", "How did you define success before launch?", "What happened after launch?"]
+      rubric:
+        structure:
+          good: ["Follows the work from the user problem to the first released version and what happened after it reached users."]
+          bad: ["Starts with a settled specification or stops the story when the build is done."]
+        ownership:
+          good: ["Makes their part in discovering, scoping and releasing the product clear."]
+          bad: ["Describes one handoff in isolation without showing responsibility across the work."]
+        evidence:
+          good: ["Compares what the first release achieved with the success measure set before launch."]
+          bad: ["Names a success criterion only after describing the results."]
       source: "Aced (“Tell me about a time you led a product from start to finish”); Tech Interview Handbook (ByteDance)"
 
     - id: q-complex
-      ask: "Tell me about the most complex project you’ve led."
-      also: ["What’s the hardest technical problem you’ve worked on?"]
       kind: impact
       caps: [ai-depth, platform-devex, execution-delivery]
-      tests: "How the candidate breaks a sprawling problem into parts, what technical work they can do themselves, and how they kept it moving."
+      tags: [product-engineer, software-engineer, technical-program-manager, forward-deployed-engineer, solutions-engineer]
+      forms:
+        - "Tell me about the most technically complex project you’ve led."
+        - "What’s the most technically demanding project you’ve been responsible for leading?"
       probes: ["What made it complex?", "How did you break it down?", "What went wrong along the way?"]
+      rubric:
+        fit:
+          good: ["Explains a concrete technical dependency, constraint or failure that made the work difficult."]
+          bad: ["Uses team size or technical jargon as the only evidence of complexity."]
+        decision:
+          good: ["Shows how the technical risks or dependencies dictated the order of work."]
+          bad: ["Lists parallel workstreams without explaining how that split made the problem tractable."]
+        ownership:
+          good: ["Names what they investigated, designed or coordinated to make progress through a setback."]
+          bad: ["Relates what engineers built without showing their own technical contribution or understanding."]
       source: "Aced (asked at Cognition AI, Microsoft and over 20 more); Tech Interview Handbook (Stack Overflow)"
 
     - id: q-priorities
-      ask: "Tell me about stakeholders with conflicting priorities, and how you aligned them."
-      also: ["How do you prioritise when everyone wants something different? Give an example."]
       kind: conflict
       caps: [influence-stakeholders, strategy-vision]
-      tests: "How the candidate gets teams to agree on a plan without authority: what each side wanted, how the candidate decided, and who gave something up."
-      probes: ["Who lost out?", "How did you decide?", "How did you keep them aligned afterwards?"]
+      tags: [product-manager, product-leadership, technical-program-manager, consultant, forward-deployed-engineer, deployment-strategist]
+      forms:
+        - "Tell me about stakeholders with conflicting priorities, and how you aligned them on a delivery plan."
+        - "When did you get stakeholders with competing priorities to agree on what to deliver?"
+      probes: ["Whose request was deferred or dropped?", "How did you decide?", "How did you keep them aligned afterwards?"]
+      rubric:
+        fit:
+          good: ["Names what each group needed and the constraint that prevented meeting all of those needs."]
+          bad: ["Labels a scheduling issue a conflict without describing incompatible priorities."]
+        decision:
+          good: ["States the basis for sequencing or cutting work and what at least one group gave up."]
+          bad: ["Reports consensus without naming the work that lost priority."]
+        ownership:
+          good: ["Describes what they did to secure commitments and see that the teams followed the plan."]
+          bad: ["Treats sending the new plan as proof that the groups agreed to it."]
       source: "Aced (asked at Amazon, Stripe, Scale AI and seven more)"
 
     - id: q-tradeoff
-      ask: "Tell me about a hard trade-off you made."
       kind: decision
       caps: [strategy-vision, ai-depth]
-      tests: "Names the tension, weighs the cost of being wrong in each direction, and commits with a guardrail or a reversal condition."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a hard trade-off you made."
+        - "Describe a decision where you had to give up something important to protect something else."
       probes: ["What did you give up?", "What would have made you reverse it?"]
+      rubric:
+        decision:
+          good: ["Compares what each option would cost and names the loss they chose to accept."]
+          bad: ["Retells an obvious choice or describes the winning option without explaining its drawback."]
+        evidence:
+          good: ["Names the signal or threshold that would have caused them to revisit the decision."]
+          bad: ["Says they would monitor it without explaining what would warrant a change."]
       source: "Aced, on conflicting metrics: name the tension, compare the cost of being wrong each way, commit with a reversal condition"
 
     - id: q-ambiguity
-      ask: "Tell me about a time you had to act with incomplete information."
-      also: ["Tell me about a decision you made under uncertainty."]
       kind: decision
       caps: [strategy-vision, commercial-gtm]
-      tests: "Judgement under ambiguity: what the candidate knew and assumed, how they reduced uncertainty or limited downside, and how they found out whether they were right."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you had to act with incomplete information."
+        - "Tell me about a decision you made under uncertainty."
       probes: ["What would have told you that you were wrong?", "What did you do to reduce the uncertainty?"]
+      rubric:
+        fit:
+          good: ["Separates what they knew at the time from the assumption they could not verify before acting."]
+          bad: ["Retells the choice with hindsight as though the outcome were already known."]
+        decision:
+          good: ["Shows the cost of waiting and how the first step reduced uncertainty or limited the cost of being wrong."]
+          bad: ["Says they trusted their instincts without explaining why the risk was acceptable."]
+        evidence:
+          good: ["Names a later observation or check that confirmed or challenged the original assumption."]
+          bad: ["Uses an unrelated positive outcome to declare that the initial assumption was right."]
       source: "Aced (frontier AI labs favour questions heavy with constraints)"
 
     - id: q-said-no
-      ask: "Tell me about a time you said no, or stopped something already planned."
-      also: ["Tell me about a time you killed a project.", "What would make you delay a launch under pressure from above?"]
       kind: decision
       caps: [evals-quality, strategy-vision, influence-stakeholders]
-      tests: "Shows when evidence justified stopping work and how the candidate worked with the people whose plan it was."
-      probes: ["Whose plan was it?", "How did they take it?", "What did you do instead?"]
-      source: "Aced (OpenAI: “What would make you delay a major launch even under executive pressure?”)"
+      tags: [product-manager, product-leadership, product-engineer, technical-program-manager, consultant, deployment-strategist]
+      forms:
+        - "Tell me about a time you said no to planned product or delivery work, or stopped it once it was under way."
+        - "When did you decide to reject or stop a piece of product or delivery work that was already planned?"
+      probes: ["Whose plan was it?", "What evidence led to your call?", "What did you do instead?"]
+      rubric:
+        decision:
+          good: ["Names the reason not to proceed and weighs it against the cost of stopping or delaying."]
+          bad: ["Says work was deprioritised without explaining why going ahead was worse."]
+        ownership:
+          good: ["Shows how they communicated the decision to the people invested in the work and settled on what happened next."]
+          bad: ["Presents someone else’s cancellation as their own decision or ignores people affected by it."]
+      source: "Adapted from Aced’s prompt about delaying a major launch under pressure"
 
     - id: q-success
-      ask: "How do you know a launch worked? Give an example."
-      also: ["How did you define success for something you shipped?"]
       kind: decision
       caps: [metrics-experimentation, evals-quality]
-      families: [pm]
-      tests: "Success defined before launch, the metric chosen and the ones rejected, the guardrails, and what the numbers said after."
+      tags: [product-manager, product-leadership, product-engineer, technical-program-manager, consultant, forward-deployed-engineer, deployment-strategist]
+      forms:
+        - "How did you know a launch worked? Give an example, starting with what you set out to measure."
+        - "For something you shipped, how did you define success beforehand and determine whether you met it?"
       probes: ["Which metric did you pick, and which did you reject?", "What happened to the guardrail metrics?"]
+      rubric:
+        decision:
+          good: ["Explains why the chosen measure fit the goal and identifies the downside monitored during launch."]
+          bad: ["Picks a convenient activity count without relating it to the desired outcome."]
+        evidence:
+          good: ["Compares the launch results with the criterion set ahead of time and covers the guardrails."]
+          bad: ["Selects a flattering metric after launch or treats the release itself as success."]
       source: "Amazon’s PM traits (results-driven, data-driven)"
 
     - id: q-wrong
-      ask: "Tell me about a time you were confident and turned out to be wrong."
-      also: ["Tell me about a time data changed your mind."]
       kind: growth
       caps: [evals-quality, discovery-users]
-      tests: "Intellectual honesty: what the candidate believed, the evidence that changed their mind, how fast they changed course, and what it cost."
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you were confident and turned out to be wrong."
+        - "Describe a time new evidence overturned a view you were sure about."
       probes: ["When did you realise?", "What did it cost?", "What do you check now that you didn’t then?"]
+      rubric:
+        ownership:
+          good: ["States the belief they committed to and describes when and how they changed course."]
+          bad: ["Avoids committing to an original belief or frames someone else as the person who got it wrong."]
+        evidence:
+          good: ["Names the observation that contradicted the original belief, not just what happened afterwards."]
+          bad: ["Says they changed their mind without explaining what made the earlier position untenable."]
+        reflection:
+          good: ["Names a check they now run before making a similar assumption."]
+          bad: ["Draws a general lesson about staying open-minded without connecting it to a new practice."]
       source: "Aced (asked at Anthropic)"
 
     - id: q-develop
-      ask: "Tell me about someone you helped grow."
-      also: ["Tell me about a time you mentored someone."]
       kind: people
       caps: [leadership-people]
-      tests: "Developing people: where they started, what they needed, what the candidate did, and where they got to."
+      tags: [behavioral]
+      forms:
+        - "Tell me about someone you helped grow."
+        - "Tell me about a time you mentored someone and helped them develop a skill."
       probes: ["What did you do, specifically?", "What did they find hard?", "What did you learn from it?"]
+      rubric:
+        ownership:
+          good: ["Explains how they identified the person’s need and adapted their coaching to it."]
+          bad: ["Names a regular mentoring meeting without saying what they did to help."]
+        evidence:
+          good: ["Shows what the person could take on independently afterwards that they couldn’t do before."]
+          bad: ["Measures progress by time together or makes the coach’s work the outcome."]
       source: "McKinsey’s Leadership dimension, which includes developing people (StrategyCase)"
 
     - id: q-team-change
-      ask: "Tell me about a time you changed how a team works."
-      also: ["Tell me about leading a team through a difficult change."]
       kind: people
       caps: [leadership-people, ai-native-ops]
-      tests: "Leading people through change: why it changed, how the candidate brought people along, who resisted, and what stuck."
-      probes: ["Who resisted, and why?", "What stuck, and what didn’t?"]
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you changed how a team works."
+        - "Give me an example of leading a team through a change in its way of working."
+      probes: ["What concerns did people raise?", "What stuck, and what didn’t?"]
+      rubric:
+        ownership:
+          good: ["Names the problem with the old way of working and how they helped people try or adapt the new one."]
+          bad: ["Describes rolling out a tool or process without saying how people were involved."]
+        evidence:
+          good: ["Identifies the practice people still used later and what they discarded or kept adjusting."]
+          bad: ["Confuses attendance at training or a kickoff with sustained adoption."]
       source: "McKinsey’s Leadership and Growth dimensions (StrategyCase)"
 
     - id: q-quality-bar
-      ask: "Tell me about a time you raised the quality bar."
       kind: people
       caps: [evals-quality, execution-delivery]
-      tests: "How the candidate defines “good”, makes it testable, and gets others to work to it."
-      probes: ["How did you measure quality?", "Who challenged the bar?"]
+      tags: [behavioral]
+      forms:
+        - "Tell me about a time you raised the quality bar for a team’s work."
+        - "Describe a time you got a team to hold its work to a higher standard."
+      probes: ["How did you measure quality?", "How did the team apply the new standard?"]
+      rubric:
+        decision:
+          good: ["Names what the previous standard missed and explains why the new check covered it."]
+          bad: ["Asks people to be more thorough without defining a check or threshold."]
+        evidence:
+          good: ["Shows that the team used the standard in real decisions and that the targeted problems changed."]
+          bad: ["Treats publishing a standard as proof that work improved."]
       source: "Amazon’s PM traits (high-quality results)"
 
     - id: q-customer-insight
-      ask: "Tell me about a time a customer insight changed what you built."
-      also: ["How do you stay close to users? Give an example."]
       kind: customer
       caps: [discovery-users, commercial-gtm]
-      tests: "Closeness to users: where the insight came from, how the candidate checked it, what they changed, and the result for the customer."
-      probes: ["How many customers said it?", "What did you decide not to build because of it?"]
+      tags: [product-manager, product-leadership, product-engineer, consultant, forward-deployed-engineer, deployment-strategist, solutions-engineer]
+      forms:
+        - "Tell me about a time a customer insight changed what you built."
+        - "When did learning something new about customers change what you decided to build?"
+      probes: ["How did you check it wasn’t just one customer’s experience?", "What changed in the build because of it?"]
+      rubric:
+        fit:
+          good: ["Names what customers actually did or said and identifies the assumption that observation challenged."]
+          bad: ["Repeats a request without establishing what users needed or why it mattered."]
+        decision:
+          good: ["Links what they learned and how they checked it to a specific change in what was built."]
+          bad: ["Talks about research and a release without explaining the connection between them."]
+        evidence:
+          good: ["Reports the result for customers affected by the original problem."]
+          bad: ["Names how much work shipped rather than what changed for those customers."]
       source: "Amazon’s PM traits (user-centric)"
 
     - id: q-difficult-customer
-      ask: "Tell me about a difficult customer situation and how you handled it."
-      also: ["Tell me about a time you had to give a customer bad news."]
       kind: customer
       caps: [discovery-users, commercial-gtm]
-      families: [consulting, fde]
-      tests: "Composure and ownership: what the customer needed, what the candidate promised, and whether they delivered."
-      probes: ["What did the customer need that they weren’t saying?", "What did you promise, and did you deliver?"]
+      tags: [consultant, forward-deployed-engineer, deployment-strategist, solutions-engineer]
+      forms:
+        - "Tell me about a difficult customer situation and how you handled it."
+        - "Describe a time a customer engagement ran into trouble and what you did about it."
+      probes: ["What did the customer need from you?", "What commitment did you make, and what happened after that?"]
+      rubric:
+        fit:
+          good: ["Explains what was at stake for the customer and why their needs were hard to meet."]
+          bad: ["Labels the customer demanding without explaining what made the situation difficult."]
+        ownership:
+          good: ["Names how they communicated the problem and what they took responsibility for delivering."]
+          bad: ["Hands off the issue without showing how they kept the customer informed."]
+        evidence:
+          good: ["Follows the commitment through to what was delivered, or explains how the customer agreed to a revised plan."]
+          bad: ["Assumes a reassuring conversation was itself a resolution."]
       source: "Tech Interview Handbook (Airbnb, Hired); the customer-facing core of forward deployed and consulting roles"
 
     - id: q-initiative
-      ask: "Tell me about a problem you found and solved that nobody asked you to solve."
-      also: ["What’s something you started on your own initiative?"]
       kind: ownership
       caps: [strategy-vision, ai-native-ops]
-      tests: "The senior signal: a problem the candidate identified and pursued rather than being assigned."
-      probes: ["How did you notice it?", "Who did you need to convince?", "Is it still running?"]
+      tags: [behavioral]
+      forms:
+        - "Tell me about a problem you found and solved that nobody asked you to solve."
+        - "When did you spot and fix a problem on your own initiative?"
+      probes: ["How did you notice it?", "Who did you need to convince?", "What happened to the fix after you shipped it?"]
+      rubric:
+        fit:
+          good: ["Identifies how they noticed an unassigned problem and why it was worth acting on."]
+          bad: ["Uses an assigned problem as an example because they chose how to solve it."]
+        ownership:
+          good: ["Names what they did from spotting the problem through making sure the fix reached the people affected."]
+          bad: ["Takes credit for proposing an idea that other people evaluated and delivered."]
       source: "Aced’s senior bar (problems the candidate identified and pursued); McKinsey’s Drive dimension"
 
     - id: q-ai-work
-      ask: "How have you used AI to change how you or your team work?"
       kind: ownership
       caps: [ai-native-ops, ai-depth, hands-on]
-      tests: "A concrete AI workflow, a failure the candidate fixed, the human check they kept, and what it changed."
-      probes: ["What broke?", "How do you know it helps?", "What do you still do by hand?"]
+      tags: [product-manager, product-leadership, product-engineer, software-engineer, consultant, forward-deployed-engineer, deployment-strategist, solutions-engineer]
+      forms:
+        - "How have you used AI to change how you or your team work?"
+        - "Give me an example of changing an everyday workflow for yourself or your team with AI."
+      probes: ["Where did the workflow break down?", "How do you know it helps?", "What do you still do by hand?"]
+      rubric:
+        fit:
+          good: ["Describes a repeatable workflow and which steps changed after introducing AI."]
+          bad: ["Lists tools or demos without showing a change in regular work."]
+        ownership:
+          good: ["Explains how they corrected a failure and where human review or an equivalent check is still needed."]
+          bad: ["Ignores errors or claims automation made review unnecessary without explaining how failures are caught."]
+        evidence:
+          good: ["Compares time, quality or another relevant result with how the work was done before."]
+          bad: ["Assumes using the tool improved the work without checking."]
       source: "Aced (asked at Amazon: “How have you used AI to bring about innovation and change?”)"
 
     - id: q-cross-functional
-      ask: "Tell me about working closely with another function, such as sales, design or data science, to get something done."
       kind: influence
       caps: [commercial-gtm, influence-stakeholders]
-      tests: "How the candidate works across functions: what each side needed, their own part, and what they learned from others."
-      probes: ["What did they need from you?", "Where did you disagree?"]
+      tags: [behavioral]
+      forms:
+        - "Tell me about working closely with another function, such as sales, design or data science, to get something done."
+        - "Give me an example of delivering something that depended on close work with a different function."
+      probes: ["What did they need from you?", "How did their input change what you did?"]
+      rubric:
+        fit:
+          good: ["Names what each function needed from the other and why this affected delivery."]
+          bad: ["Lists teams that attended the same meetings without explaining how the work depended on them."]
+        ownership:
+          good: ["Separates the other function’s contribution from their own and shows where one changed the other."]
+          bad: ["Describes a handoff as collaboration or claims the shared result entirely as their own."]
       source: "IamExpat (teamwork and consensus decisions, “polderen”); Amazon (PMs work cross-functionally)"
 
     - id: q-trust
-      ask: "Tell me about a time you had to win users’ trust in something new."
-      also: ["How do you get users to trust AI output? Give an example."]
       kind: customer
       caps: [trust-governance, ai-depth]
-      tests: "How the candidate finds that trust is the problem, designs for it, and measures it."
+      tags: [product-manager, product-leadership, product-engineer, consultant, forward-deployed-engineer, deployment-strategist, solutions-engineer]
+      forms:
+        - "Tell me about a time you had to win users’ trust in a new AI system."
+        - "When did you need to earn users’ trust before they would rely on a new AI system’s output?"
       probes: ["How did you know trust was the problem?", "How did you measure it?"]
+      rubric:
+        fit:
+          good: ["Names what users hesitated to rely on and how they ruled out an unrelated adoption hurdle."]
+          bad: ["Assumes low usage means low trust without looking at users’ reasons."]
+        decision:
+          good: ["Shows how a specific change addressed what users doubted or could not verify."]
+          bad: ["Adds reassurance or a feature without connecting it to the cause of the hesitation."]
+        evidence:
+          good: ["Looks at whether users became willing to rely on the system for the work they previously held back."]
+          bad: ["Treats a change in overall usage or shipping the fix as proof of trust."]
       source: "Role-specific prompt for work where adoption depends on users trusting a new system"
 
+  # Grounded practice mappings for fictional Morgan Vale; never use calibration excerpts as evidence.
   answers:
     - question: q-data-decision
       entries: [fernhollow-default-model]

@@ -6,6 +6,7 @@ posted: 2026-10-27
 extracted_on: 2026-11-06
 source_status: example posting (fictional)
 family: consulting
+interview_roles: [consultant]
 ---
 
 # AI Delivery Consultant

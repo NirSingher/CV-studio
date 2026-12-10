@@ -37,6 +37,8 @@ Read `tools/cover-letter/SKILL.md` before drafting a letter. Start with the tail
 
 Read `tools/interview-prep/SKILL.md` before practice. Ask one question cold, score the answer, then map newly confirmed evidence back to the bank. Don’t supply an answer for the candidate.
 
+For a new catalog question, use Workflow Q in the interview skill. Validate the draft and calibrate the anchors with fictional or anonymized excerpts, not personal answer records.
+
 ## When someone wants their own design
 
 Read `tools/cv-design/SKILL.md` and follow its loop: interview for the feel in at most three short rounds, turn it into the fourteen design features, scaffold with `new_design.py`, fix the colours with `palette.py`, and iterate with `preview.py` pictures, changing at most three features a round. A design changes how the CV looks, never what it says; it lives in `tools/cv-tailor/designs/<key>.py` and `assets/<key>.css` and is not allowed to edit `build_cv.py` or a rendered file. Run the skill's gates (fit, real text, contrast, photo toggle, phone, fonts) before calling it done.

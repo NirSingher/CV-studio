@@ -3,26 +3,29 @@
 practise, and check an answer against the bank.
 
 Workspace (the cv-tailor workspace, e.g. bank/):
-  bank.yaml   interview.questions   the question bank: what each asks and tests, its kind (the answer's shape), probes
+  bank.yaml   taxonomy.interview_roles   the workspace's position tags
+              interview.questions   audience tags, equivalent forms, probes and feedback anchors
               interview.answers     the graph: a question, the story or CV lines that answer it, the angle to take,
                                     and once practised, the candidate’s beats, scores and what to work on next
               stories, views, achievements, letter.never   as the cv-tailor and cover-letter skills keep them
-  jobs/<job>.md, recipes/<recipe>.yaml   aim the map at one role family or one CV version
+  jobs/<job>.md, recipes/<recipe>.yaml   aim the map at tagged positions or one CV version
 
 Commands:
   interview.py lint                                   the interview section, the story fields it adds, and every
                                                       figure in an angle or a beat against its sources
-  interview.py map  [--job J] [--recipe R] [--caps a,b] [--kind k]
+  interview.py map  [--job J] [--roles a,b] [--recipe R] [--caps a,b] [--kind k]
                                                       questions -> answers -> CV lines; CV lines -> questions; gaps
-  interview.py next [--job J] [--caps a,b] [--kind k] [--question id]
-                                                      the coach's card for the next question to practise
+  interview.py next [--job J] [--roles a,b] [--caps a,b] [--kind k] [--question id] [--form-turn N]
+                                                      the coach's card, with one sampled or rotated form to ask
+  interview.py validate-question draft.yaml [--question id]
+                                                      check a draft (or proposed refinement) without saving
   interview.py check --src id[,id] [--kind k] [answer.txt|-]
                                                       length and spoken time, figures the sources do not state,
                                                       the never list, I and we, hedges
 
 Requires PyYAML.
 """
-import argparse, os, pathlib, re, signal, sys
+import argparse, os, pathlib, random, re, signal, sys
 
 try:
     import yaml
@@ -30,7 +33,8 @@ except ImportError:  # pragma: no cover
     sys.exit("PyYAML is required: pip install pyyaml")
 
 KINDS = ("pitch", "impact", "ownership", "decision", "conflict", "influence", "growth", "people", "customer")
-FAMILIES = ("pm", "consulting", "fde")
+BEHAVIORAL = "behavioral"
+QUESTION_FIELDS = frozenset(("id", "kind", "caps", "tags", "forms", "probes", "rubric", "source", "examples"))
 FITS = ("strong", "partial")
 DIMS = ("fit", "structure", "ownership", "decision", "evidence", "reflection")
 VARIANTS = ("i", "we", "consulting", "deployed", "technical")
@@ -101,10 +105,13 @@ class Bank:
         self.views = {v["id"]: v for v in self.d.get("views") or []}
         iv = self.d.get("interview") or {}
         self.questions = iv.get("questions") or []
-        self.q = {q.get("id"): q for q in self.questions}
+        self.q = {q["id"]: q for q in self.questions
+                  if isinstance(q, dict) and isinstance(q.get("id"), str) and q["id"].strip()}
         self.answers = iv.get("answers") or []
         self.never = (self.d.get("letter") or {}).get("never") or []
-        self.caps = set(((self.d.get("taxonomy") or {}).get("caps") or {}))
+        taxonomy = self.d.get("taxonomy") or {}
+        self.caps = set(taxonomy.get("caps") or {})
+        self.interview_roles = taxonomy.get("interview_roles", {})
 
     def role_text(self, key):
         r = self.d["roles"].get(key) or {}
@@ -181,12 +188,12 @@ def recipe_entries(path):
     return out
 
 
-def select(bank, family=None, caps=None, kind=None):
-    """Questions for a role family and kind, those testing the most of `caps` first, bank order within a tie."""
-    qs = [q for q in bank.questions
-          if (not family or not q.get("families") or family in q["families"]) and (not kind or q.get("kind") == kind)]
+def select(bank, roles=None, caps=None, kind=None):
+    """None means the full catalog; an empty role set means behavioral only."""
+    qs = [q for q in bank.questions if (not kind or q["kind"] == kind)
+          and (roles is None or BEHAVIORAL in q["tags"] or not roles.isdisjoint(q["tags"]))]
     if caps:
-        qs.sort(key=lambda q: -len(set(q.get("caps") or []) & set(caps)))
+        qs.sort(key=lambda q: -len(caps.intersection(q.get("caps") or ())))
     return qs
 
 
@@ -206,36 +213,112 @@ def score_line(a):
 
 # ---------- lint ----------
 
+def _text_list(problems, label, values, min_count=1, max_count=None):
+    if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+        problems.append(f"{label}: expected an array of nonblank strings")
+        return False
+    if len(values) < min_count or (max_count is not None and len(values) > max_count):
+        count = f"{min_count} to {max_count} items" if max_count is not None else f"at least {min_count} item"
+        problems.append(f"{label}: expected {count}")
+        return False
+    distinct = {" ".join(v.casefold().split()).rstrip(".?!") for v in values}
+    if len(distinct) != len(values):
+        problems.append(f"{label}: contains duplicate items")
+        return False
+    return True
+
+
+def _interview_roles_issues(bank):
+    roles = bank.interview_roles
+    if not isinstance(roles, dict):
+        return ["taxonomy.interview_roles: expected role IDs mapped to descriptions"]
+    return [f"taxonomy.interview_roles: invalid role or description for {key!r}" for key, desc in roles.items()
+            if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", key)
+            or key == BEHAVIORAL or not isinstance(desc, str) or not desc.strip()]
+
+
+def _role_issues(bank, label, roles):
+    problems = []
+    if _text_list(problems, label, roles):
+        known = bank.interview_roles if isinstance(bank.interview_roles, dict) else {}
+        for role in roles:
+            if role not in known or role == BEHAVIORAL:
+                problems.append(f"{label}: unknown interview role {role!r}")
+    return problems
+
+
+def _good_bad_issues(problems, label, value):
+    if not isinstance(value, dict) or set(value) != {"good", "bad"}:
+        problems.append(f"{label}: expected exactly good and bad arrays")
+        return
+    for side in ("good", "bad"):
+        _text_list(problems, f"{label}.{side}", value[side])
+
+
+def question_issues(bank, q, *, require_examples=False):
+    if not isinstance(q, dict):
+        return ["question: expected a YAML mapping"]
+    problems = []
+    qid = q.get("id")
+    label = qid if isinstance(qid, str) and qid.strip() else "question"
+    if not isinstance(qid, str) or not qid.strip():
+        problems.append("question: missing a nonblank id")
+    for key in q:
+        if key not in QUESTION_FIELDS:
+            problems.append(f"{label}: unknown question field {key!r}")
+    if q.get("kind") not in KINDS:
+        problems.append(f"{label}: kind must be one of {', '.join(KINDS)}")
+    if not isinstance(q.get("source"), str) or not q["source"].strip():
+        problems.append(f"{label}: missing a nonblank source")
+    tags = q.get("tags")
+    if isinstance(tags, list) and BEHAVIORAL in tags:
+        if tags != [BEHAVIORAL]:
+            problems.append(f"{label}.tags: behavioral must be the only tag")
+    else:
+        problems.extend(_role_issues(bank, f"{label}.tags", tags))
+    if "caps" in q and _text_list(problems, f"{label}.caps", q["caps"], min_count=0):
+        for cap in q["caps"]:
+            if cap not in bank.caps:
+                problems.append(f"{label}: unknown cap {cap!r}")
+    _text_list(problems, f"{label}.forms", q.get("forms"), min_count=2, max_count=3)
+    _text_list(problems, f"{label}.probes", q.get("probes"))
+    rubric = q.get("rubric")
+    if not isinstance(rubric, dict) or not rubric:
+        problems.append(f"{label}.rubric: expected at least one scoring dimension")
+    else:
+        for dimension, anchors in rubric.items():
+            if dimension not in DIMS:
+                problems.append(f"{label}.rubric: unknown dimension {dimension!r}")
+            else:
+                _good_bad_issues(problems, f"{label}.rubric.{dimension}", anchors)
+    if require_examples or "examples" in q:
+        _good_bad_issues(problems, f"{label}.examples", q.get("examples"))
+    return problems
+
+
+def _posting_role_issues(bank, job, metadata):
+    if "interview_roles" in metadata:
+        return _role_issues(bank, f"{job.name}.interview_roles", metadata["interview_roles"])
+    return []
+
+
 def lint(bank):
     problems = []
     taken = {}
     for table, name in ((bank.ach, "achievement"), (bank.stories, "story"), (bank.views, "view")):
         for i in table:
             taken[i] = name
+    problems.extend(_interview_roles_issues(bank))
     for q in bank.questions:
-        qid = q.get("id")
-        if not qid:
-            problems.append(f"a question has no id: {q.get('ask')}")
+        problems.extend(question_issues(bank, q))
+        qid = q.get("id") if isinstance(q, dict) else None
+        if not isinstance(qid, str) or not qid.strip():
             continue
         if qid in taken:
             problems.append(f"{qid}: id already used by a {taken[qid]}")
         taken[qid] = "question"
-        for f in ("ask", "kind", "tests", "source"):
-            if not q.get(f):
-                problems.append(f"{qid}: missing {f}")
-        if q.get("kind") not in KINDS:
-            problems.append(f"{qid}: kind must be one of {', '.join(KINDS)}")
-        for c in q.get("caps") or []:
-            if c not in bank.caps:
-                problems.append(f"{qid}: unknown cap {c}")
-        for fam in q.get("families") or []:
-            if fam not in FAMILIES:
-                problems.append(f"{qid}: unknown family {fam} (use {', '.join(FAMILIES)})")
-        for f in ("also", "probes", "caps", "families"):
-            if f in q and not isinstance(q[f], list):
-                problems.append(f"{qid}: {f} must be a list")
-    if len(bank.q) != len(bank.questions):
-        problems.append("two questions share an id")
+    for job in sorted((bank.ws / "jobs").glob("*.md")):
+        problems.extend(_posting_role_issues(bank, job, front_matter(job)))
 
     pairs = set()
     for a in bank.answers:
@@ -287,7 +370,7 @@ def lint(bank):
             for x in untraced(s.get(f) or "", src):
                 problems.append(f"story {s['id']}: “{x}” in its {f} is not in its entries")
 
-    strong, partial, none = coverage(bank, bank.questions)
+    strong, partial, none = coverage(bank, bank.q.values())
     practised = {a.get("question") for a in bank.answers if a.get("practised")}
     if problems:
         print("\n".join(problems))
@@ -300,13 +383,15 @@ def lint(bank):
 
 # ---------- map ----------
 
-def cmd_map(bank, family, caps, kind, recipe, job):
-    qs = select(bank, family, caps, kind)
+def cmd_map(bank, roles, caps, kind, recipe, job):
+    qs = select(bank, None if roles is None else set(roles), set(caps), kind)
+    qids_selected = {q["id"] for q in qs}
     byq = bank.by_question()
     strong, partial, none = coverage(bank, qs)
     practised = [q["id"] for q in qs if any(a.get("practised") for a in byq.get(q["id"], []))]
     print("# Interview map\n")
-    filt = [f"family {family} ({os.path.relpath(job)})" if job else "", f"caps {', '.join(caps)}" if caps else "",
+    audience = "" if roles is None else (f"roles {', '.join(roles)} plus behavioral" if roles else "behavioral only")
+    filt = [audience, os.path.relpath(job) if job else "", f"caps {', '.join(caps)}" if caps else "",
             f"kind {kind}" if kind else "", f"the CV lines of {os.path.relpath(recipe)}" if recipe else ""]
     if any(filt):
         print("For " + "; ".join(f for f in filt if f) + ".\n")
@@ -315,7 +400,7 @@ def cmd_map(bank, family, caps, kind, recipe, job):
 
     print("## Questions and the answers in the bank\n")
     for q in qs:
-        print(f"**{q['id']}** ({q.get('kind')}) “{q.get('ask')}”")
+        print(f"**{q['id']}** ({q['kind']}; {', '.join(q['tags'])}) “{q['forms'][0]}”")
         ans = byq.get(q["id"], [])
         if not ans:
             print("- none: no story answers it yet. Practise it cold and write the story from what the candidate tells you.")
@@ -331,7 +416,7 @@ def cmd_map(bank, family, caps, kind, recipe, job):
     print("## CV lines and the questions they answer\n")
     told = {}
     for a in bank.answers:
-        if a.get("question") in {q["id"] for q in qs}:
+        if a.get("question") in qids_selected:
             for e in bank.answer_entries(a):
                 told.setdefault(e, []).append(a["question"])
     storied = {e for s in bank.stories.values() for e in s.get("entries") or []}
@@ -359,7 +444,7 @@ def cmd_map(bank, family, caps, kind, recipe, job):
         print(f"- CV lines rated 7 or more with no story: {', '.join(bare)}.")
     uses = {}
     for a in bank.answers:
-        if a.get("story") and a.get("question") in {q["id"] for q in qs}:
+        if a.get("story") and a.get("question") in qids_selected:
             uses[a["story"]] = uses.get(a["story"], 0) + 1
     often = [f"{s} ({n})" for s, n in sorted(uses.items(), key=lambda x: -x[1]) if n >= TOLD_OFTEN]
     if often:
@@ -385,16 +470,60 @@ def pick(bank, qs):
     return min(enumerate(qs), key=key)[1] if qs else None
 
 
-def card(bank, q):
+def question_card(q, form_index):
+    forms = q["forms"]
+    print(f"{q['id']} · {q['kind']} · tags {', '.join(q['tags'])} · caps {', '.join(q.get('caps') or []) or 'none'}")
+    print(f"Ask:     “{forms[form_index]}”")
+    print(f"Form:    {form_index + 1}/{len(forms)}")
+    print("\nCoach only — ask only the prompt above before the candidate answers:")
+    print("Other forms:")
+    for i, form in enumerate(forms):
+        if i != form_index:
+            print(f"  - {form}")
+    print("Probes:")
+    for probe in q["probes"]:
+        print(f"  - {probe}")
+    print(f"Shape: {STRUCTURES}, “{q['kind']}”")
+    print("Feedback anchors:")
+    for dimension, anchors in q["rubric"].items():
+        print(f"  {dimension}:")
+        for side in ("good", "bad"):
+            for anchor in anchors[side]:
+                print(f"    {side}: {anchor}")
+    if q.get("examples"):
+        print("Calibration examples (not candidate evidence):")
+        for side in ("good", "bad"):
+            for example in q["examples"][side]:
+                print(f"  {side}: {example}")
+    print(f"Source: {q['source']}")
+
+
+def validate_question(bank, path, existing_id=None):
+    try:
+        q = yaml.safe_load(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        print(f"{path}: {exc}", file=sys.stderr)
+        return 1
+    problems = _interview_roles_issues(bank) + question_issues(bank, q, require_examples=True)
+    if not problems:
+        qid = q["id"]
+        if existing_id is not None:
+            if existing_id not in bank.q or qid != existing_id:
+                problems.append(f"{qid}: a refinement must use the existing question id {existing_id!r}")
+        elif qid in bank.q or bank.item(qid)[0] is not None:
+            problems.append(f"{qid}: id is already in the bank")
+    if problems:
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    print("Question schema valid. Review the forms and examples with the author before saving.")
+    question_card(q, 0)
+    return 0
+
+
+def card(bank, q, form_turn=None):
+    form_count = len(q["forms"])
+    question_card(q, random.randrange(form_count) if form_turn is None else form_turn % form_count)
     byq = bank.by_question()
-    print(f"{q['id']} · {q.get('kind')} · caps {', '.join(q.get('caps') or []) or 'none'}")
-    print(f"Ask:     “{q.get('ask')}”")
-    if q.get("also"):
-        print("Also:    " + "; ".join(f"“{x}”" for x in q["also"]))
-    print(f"Tests:   {q.get('tests', '').strip()}")
-    if q.get("probes"):
-        print("Probes:  " + "; ".join(f"“{x}”" for x in q["probes"]))
-    print(f"Shape:   {STRUCTURES}, “{q.get('kind')}”")
     ans = byq.get(q["id"], [])
     print("\nIn the bank (for the coach: do not show before the candidate answers):")
     if not ans:
@@ -478,43 +607,64 @@ def check(bank, ids, text, kind):
 def main():
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # `map | head` ends quietly
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["lint", "map", "next", "check"])
-    ap.add_argument("file", nargs="?", help="check: the answer as plain text (default: stdin)")
+    ap.add_argument("cmd", choices=["lint", "map", "next", "check", "validate-question"])
+    ap.add_argument("file", nargs="?", help="check: answer text (default: stdin); validate-question: draft YAML")
     ap.add_argument("--workspace", default=".")
-    ap.add_argument("--job", help="a posting in jobs/: its `family` selects the questions")
+    ap.add_argument("--job", help="a posting in jobs/: its interview_roles select eligible questions")
+    ap.add_argument("--roles", help="comma-separated interview roles; overrides the posting's tags")
     ap.add_argument("--recipe", help="map: list the CV lines of this version")
     ap.add_argument("--caps", help="comma-separated taxonomy caps: questions testing the most of them first")
     ap.add_argument("--kind", choices=KINDS)
-    ap.add_argument("--question", help="next: this question's card")
+    ap.add_argument("--question", help="next: request this card; validate-question: refine this existing ID")
+    ap.add_argument("--form-turn", type=int, help="next: number of prior asks of this question, to rotate its forms")
     ap.add_argument("--src", help="check: the story, entry and view ids the answer draws on")
     a = ap.parse_args()
+    if a.form_turn is not None and (a.cmd != "next" or a.form_turn < 0):
+        ap.error("--form-turn requires next and a nonnegative count")
     ws = pathlib.Path(a.workspace).resolve()
     bank = Bank(ws)
     if a.cmd == "lint":
         sys.exit(lint(bank))
+    if a.cmd == "validate-question":
+        if not a.file:
+            ap.error("validate-question needs a draft YAML file")
+        sys.exit(validate_question(bank, a.file, a.question))
+    if a.cmd == "check":
+        if not a.src:
+            ap.error("check needs --src: the story, entry and view ids the answer draws on")
+        text = pathlib.Path(a.file).read_text(encoding="utf-8") if a.file and a.file != "-" else sys.stdin.read()
+        sys.exit(check(bank, [i.strip() for i in a.src.split(",") if i.strip()], text, a.kind))
     caps = [c.strip() for c in a.caps.split(",") if c.strip()] if a.caps else []
     bad = [c for c in caps if c not in bank.caps]
     if bad:
-        sys.exit(f"unknown caps: {', '.join(bad)}; see taxonomy.caps in bank.yaml")
+        ap.error(f"unknown caps: {', '.join(bad)}; see taxonomy.caps in bank.yaml")
     job = find_file(ws, a.job, "jobs", ".md") if a.job else None
-    family = front_matter(job).get("family") if job else None
+    roles = None
+    if a.roles is not None:
+        roles = [role.strip() for role in a.roles.split(",")]
+        issues = _role_issues(bank, "--roles", roles)
+        if issues:
+            ap.error("\n".join(issues))
+    elif job:
+        metadata = front_matter(job)
+        issues = _posting_role_issues(bank, job, metadata)
+        if issues:
+            ap.error("\n".join(issues))
+        roles = metadata.get("interview_roles", [])
+        if not roles:
+            print(f"{job.name}: no interview_roles; using behavioral questions. Pass --roles to add a position.",
+                  file=sys.stderr)
     if a.cmd == "map":
         recipe = find_file(ws, a.recipe, "recipes", ".yaml") if a.recipe else None
-        sys.exit(cmd_map(bank, family, caps, a.kind, recipe, job))
-    if a.cmd == "next":
-        if a.question:
-            if a.question not in bank.q:
-                sys.exit(f"unknown question {a.question}")
-            sys.exit(card(bank, bank.q[a.question]))
-        q = pick(bank, select(bank, family, caps, a.kind))
-        if not q:
-            sys.exit("no question matches those filters")
-        sys.exit(card(bank, q))
-    if a.cmd == "check":
-        if not a.src:
-            sys.exit("check needs --src: the story, entry and view ids the answer draws on")
-        text = pathlib.Path(a.file).read_text(encoding="utf-8") if a.file and a.file != "-" else sys.stdin.read()
-        sys.exit(check(bank, [i.strip() for i in a.src.split(",") if i.strip()], text, a.kind))
+        sys.exit(cmd_map(bank, roles, caps, a.kind, recipe, job))
+    if a.question:
+        if a.question not in bank.q:
+            ap.error(f"unknown question {a.question}")
+        sys.exit(card(bank, bank.q[a.question], a.form_turn))
+    q = pick(bank, select(bank, set(roles or ()), set(caps), a.kind))
+    if not q:
+        sys.exit("no question matches those filters")
+    sys.exit(card(bank, q, a.form_turn))
 
 
 if __name__ == "__main__":

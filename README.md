@@ -84,15 +84,17 @@ A posting lists what the employer wants already proven. The order of work, in fu
 
 The fictional example maps verified CV achievements to a cover-letter story and to interview answers. A cover letter’s source comments trace its claims to the bank or posting; they do not appear in the rendered letter.
 
+The interview catalog has behavioral questions for any position and questions tagged for one or more roles. Each has two or three forms, follow-up probes, and good/bad feedback anchors. Short fictional excerpts show how to apply the anchors without becoming candidate evidence.
+
 ```bash
 python3 tools/cover-letter/scripts/letter.py --workspace bank lint
 python3 tools/cover-letter/scripts/letter.py --workspace bank build bank/letters/lumen-harbour-staff-pm-agent-platform.md
 python3 tools/interview-prep/scripts/interview.py --workspace bank lint
-python3 tools/interview-prep/scripts/interview.py --workspace bank map
-python3 tools/interview-prep/scripts/interview.py --workspace bank next
+python3 tools/interview-prep/scripts/interview.py --workspace bank map --job lumen-harbour-staff-pm-agent-platform
+python3 tools/interview-prep/scripts/interview.py --workspace bank next --roles product-manager
 ```
 
-See each skill’s `SKILL.md` for the bank fields, practice workflow, and output locations.
+To add a question, follow Workflow Q in `tools/interview-prep/SKILL.md`: draft the forms and feedback anchors, then test strong and weak excerpts against every form before saving. `interview.py --workspace bank validate-question draft.yaml` checks the draft without changing the bank.
 
 ## CV versions in the example
 

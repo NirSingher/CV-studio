@@ -6,6 +6,7 @@ posted: 2026-11-12
 extracted_on: 2026-11-13
 source_status: example posting (fictional)
 family: pm
+interview_roles: [product-manager, product-leadership]
 ---
 
 # Staff Product Manager, Agent Platform

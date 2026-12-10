@@ -1,14 +1,14 @@
 # CV studio
 
-One **achievement bank**, many **tailored CV versions**, five **designs** (and a skill for making your own), and a build tool that turns them into fit-checked HTML and PDF. Every fact lives once, in `bank/bank.yaml`; a small recipe per version picks from it; the build checks each version fits its page.
+One **achievement bank**, many **tailored CV versions**, five **designs**, and a build tool that turns them into fit-checked HTML and PDF. The same bank can support cover letters and interview practice. Every fact lives once in `bank/bank.yaml`; a small recipe per CV version picks from it.
 
-The data here is a **fictional example**: Morgan Vale, invented employers (Fernhollow, Brindlewood Software, Ostrander Risk, Quillon Learning, Halyard Logistics) and invented figures. It shows every feature of the tool. Replace `bank/` with your own bank to build your own CV.
+The data here is a **fictional example**: Morgan Vale, invented employers (Fernhollow, Brindlewood Software, Ostrander Risk, Quillon Learning, Halyard Logistics) and invented figures. Replace `bank/` with your own verified evidence to build your own CV.
 
 | blueprint | cards | newspaper | scrapbook | plain |
 |---|---|---|---|---|
 | <img src="docs/img/blueprint.png" alt="Blueprint design, page 1" width="160"> | <img src="docs/img/cards.png" alt="Index cards design, page 1" width="160"> | <img src="docs/img/newspaper.png" alt="Newspaper design, page 1" width="160"> | <img src="docs/img/scrapbook.png" alt="Scrapbook design, page 1" width="160"> | <img src="docs/img/plain.png" alt="Plain design, one page" width="160"> |
 
-To tailor the CV to a job, follow Workflow A in `tools/cv-tailor/SKILL.md`. To make a design of your own, follow `tools/cv-design/SKILL.md`. Agents start from `AGENTS.md`, which both Claude Code and omp load on their own.
+To tailor a CV, follow `tools/cv-tailor/SKILL.md`. To create a design, follow `tools/cv-design/SKILL.md`. The cover-letter and interview-prep skills reuse the same verified evidence. Agents start from `AGENTS.md`.
 
 ## What is here
 
@@ -17,13 +17,14 @@ CV-studio/
   README.md                 this file
   AGENTS.md                 instructions for agents: where things are, the tailoring order, commands, rules (CLAUDE.md imports it)
   .omp/RULES.md             the few rules that stay in force through a long session and reach subagents
-  .omp/skills, .claude/skills   links to tools/cv-tailor and tools/cv-design, so the skills load as `cv-tailor` and `cv-design`
+  .omp/skills, .claude/skills   links to the four skills below
   docs/
     approach.md             how the system works: principles, the bank, recipes, designs, build, tailoring
   bank/                     the workspace: everything that is content
-    bank.yaml               achievements, figures, profiles, headlines, skills, open gaps
+    bank.yaml               achievements, figures, profiles, headlines, skills, open gaps, letters and interview evidence
     recipes/*.yaml          one file per CV version: which entries, which voice and design
     jobs/*.md               the job descriptions the three versions were written for (fictional)
+    letters/*.md            source for a cover letter, including evidence citations
     assets/                 portrait placeholder and open-licence fonts, each with its licence
     out/                    default build output (not committed); the live site builds into artifacts/cvs instead
   tools/cv-tailor/          the build tool, also usable as a Claude or omp skill
@@ -34,6 +35,8 @@ CV-studio/
     references/             recipe schema, role archetypes with figure sets, and screening.md: what each role family wants proven
   tools/cv-design/          the skill for making your own design: SKILL.md (the loop, the interview, the gates), references/, and scripts
                             new_design.py (scaffold), preview.py (build one design and take pictures), palette.py (colours that go with a paper colour)
+  tools/cover-letter/      source-backed drafting, length and evidence checks, PDF export, and reviewer briefs
+  tools/interview-prep/    question-to-evidence maps, coaching cards, and answer checks
   artifacts/cvs/            the site and the PDFs: a folder per version and design
 ```
 
@@ -77,6 +80,22 @@ A posting lists what the employer wants already proven. The order of work, in fu
 
 `tools/cv-tailor/references/screening.md` holds what product, consulting and forward deployed roles screen for, the requirements that recur with the kind of entry that proves each, and the filters to check first.
 
+## Cover letters and interview prep
+
+The fictional example maps verified CV achievements to a cover-letter story and to interview answers. A cover letter’s source comments trace its claims to the bank or posting; they do not appear in the rendered letter.
+
+The interview catalog has behavioral questions for any position and questions tagged for one or more roles. Each has two or three forms, follow-up probes, and good/bad feedback anchors. Short fictional excerpts show how to apply the anchors without becoming candidate evidence.
+
+```bash
+python3 tools/cover-letter/scripts/letter.py --workspace bank lint
+python3 tools/cover-letter/scripts/letter.py --workspace bank build bank/letters/lumen-harbour-staff-pm-agent-platform.md
+python3 tools/interview-prep/scripts/interview.py --workspace bank lint
+python3 tools/interview-prep/scripts/interview.py --workspace bank map --job lumen-harbour-staff-pm-agent-platform
+python3 tools/interview-prep/scripts/interview.py --workspace bank next --roles product-manager
+```
+
+To add a question, follow Workflow Q in `tools/interview-prep/SKILL.md`: draft the forms and feedback anchors, then test strong and weak excerpts against every form before saving. `interview.py --workspace bank validate-question draft.yaml` checks the draft without changing the bank.
+
 ## CV versions in the example
 
 | Recipe and folder in artifacts/cvs | Purpose | Design |
@@ -103,7 +122,7 @@ Every design keeps every word as real text in the PDF. Upload the plain design t
 
 Keep the structure and replace the content: `bank/bank.yaml` (the header comment documents every field), `bank/recipes/`, `bank/jobs/`, and the portrait at `bank/assets/avatar.jpg` (drop the file to build without a photo). Optional `bank/assets/icons/linkedin.svg` and `github.svg` replace the generic contact glyphs. Run `lint` after every change.
 
-To use the tools as skills elsewhere, copy `tools/cv-tailor/` and `tools/cv-design/` into the skills folder of your agent.
+To use the tools as skills elsewhere, copy the corresponding directories under `tools/` into your agent’s skills folder.
 
 ## Your own design
 

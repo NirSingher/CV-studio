@@ -6,6 +6,7 @@ posted: 2026-11-04
 extracted_on: 2026-11-06
 source_status: example posting (fictional)
 family: pm
+interview_roles: [product-manager]
 ---
 
 # Senior Product Manager, Growth Platform

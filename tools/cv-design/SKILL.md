@@ -19,13 +19,14 @@ tools/cv-tailor/assets/<key>.css     its styles, every rule under .d-<key>
 ## Tools
 
 All from the project root. Python needs the same packages as the build: `uv run -q --with pyyaml --with fonttools --with brotli --with playwright==1.65.2 python <script>`.
+On a fresh CV studio checkout, follow the README's Quick start to copy the example inputs before previewing a design.
 
 | Script | What it does |
 |---|---|
 | `tools/cv-design/scripts/new_design.py <key> "<title>" [--feel "…"]` | Writes the two files from a working starter (name and contact on top, profile, figures, jobs left, side column right). The first build already shows a page. |
 | `tools/cv-design/scripts/preview.py <key> [--recipe default]` | Builds one recipe in your design (even while it overflows), prints the fit line, and writes `page-1.png`, `page-2.png`, `nophoto-1.png`, `phone-top.png`, `phone.png` and the PDF into `/tmp/cv-preview`, plus the first lines of the PDF text. **Look at the images after every round.** |
 | `tools/cv-design/scripts/palette.py --paper "#hex" [--card "#hex"] [--accent "#hex"]` | Asks Colormind and The Color API for colours that go with your paper colour, makes each text-safe (WCAG contrast, default 4.5:1), derives a soft tint, and prints the CSS variables. With `--accent` it only checks a colour you chose. |
-| `build_cv.py serve --workspace bank --out /tmp/site --port 8780` | The live site: it reloads when the design's Python or CSS changes, so you can keep a browser open while you edit. |
+| `build_cv.py serve --workspace bank --port 8780` | The live site in `bank/out/`: it reloads when the design's Python or CSS changes, so you can keep a browser open while you edit. |
 
 ## The loop
 
@@ -35,7 +36,7 @@ All from the project root. Python needs the same packages as the build: `uv run 
 4. **Scaffold, then colour first.** `new_design.py`, then fix the palette with `palette.py` for the paper colour you chose and put the variables at the top of the CSS. Colour carries most of the feel; settle it before spacing.
 5. **Iterate.** Run `preview.py`, read the PNGs, and change **at most three features per round**. After each render tell the person what changed and ask one question: closer or further from the feel, and what is the one thing that feels off. When they are unsure, show two variants side by side (build each under its own key, delete the loser).
 6. **Run the gates** below. A design that looks right but fails a gate is not done.
-7. **Finish.** Point a recipe at it (`design: <key>` or list it under `designs:`), run `lint`, rebuild everything (`build_cv.py all --workspace bank --out artifacts/cvs --pdf-all`), mention the design in the README's design table, and commit the two files, the recipe and the rebuilt `artifacts/` together.
+7. **Finish.** Point a recipe at it (`design: <key>` or list it under `designs:`), run `lint`, and rebuild (`build_cv.py all --workspace bank --pdf-all`). For a design shipped with CV studio, add it to the README's table and commit the design files. If you update the public demo, commit only fictional `.example` inputs and output generated from them. Keep personal recipes and builds local.
 
 ## The interview
 

@@ -4,7 +4,7 @@
 
 A CV that can be retargeted per job in minutes without ever drifting from the facts: one bank of verified achievements, a small recipe for each version, and a build that checks every version fits its page.
 
-The data in `bank/` is a fictional example (Morgan Vale, invented employers and figures) that shows every feature. Swap in a real bank and the same tool builds a real CV.
+The `.example` files in `bank/` describe a fictional candidate, Morgan Vale, with invented employers and figures. Copy them to the ignored local paths using the README's Quick start. Use those paths for a real bank.
 
 ## Principles
 
@@ -53,7 +53,7 @@ The three examples:
 
 `build_cv.py` turns bank + recipe into finished HTML pieces, lays them out in each design, and fit-checks every design in headless Chromium. It chooses where page 1 ends per design: the recipe's preferred break, then every role boundary, then splitting a role's bullets across pages, and it pulls bullets back onto page 1 when they fit so pages do not end in white space. Designs that fit appear in the page's switcher; `--pdf` exports the recipe's design and `--pdf-all` every design that fits.
 
-Output is a folder per version and, inside it, a folder per design; every PDF is named `<First>-<Last>-CV.pdf`. `serve` keeps that tree built in `artifacts/cvs`, serves it at `http://localhost:8765/` and rebuilds on every change to the bank, a recipe, an asset or the tool.
+Output is a folder per version and, inside it, a folder per design; every PDF is named `<First>-<Last>-CV.pdf`. `serve` builds into `bank/out/` by default, serves it at `http://localhost:8765/` and rebuilds on changes to the bank, a recipe, an asset or the tool. `artifacts/cvs/` is reserved for the tracked fictional demo.
 
 ## Designs
 

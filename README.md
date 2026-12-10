@@ -2,7 +2,7 @@
 
 One **achievement bank**, many **tailored CV versions**, five **designs** (and a skill for making your own), and a build tool that turns them into fit-checked HTML and PDF. Every fact lives once, in `bank/bank.yaml`; a small recipe per version picks from it; the build checks each version fits its page.
 
-The data here is a **fictional example**: Morgan Vale, invented employers (Fernhollow, Brindlewood Software, Ostrander Risk, Quillon Learning, Halyard Logistics) and invented figures. It shows every feature of the tool. Replace `bank/` with your own bank to build your own CV.
+The committed `.example` files describe a **fictional candidate**, Morgan Vale, with invented employers and figures. Copy them to local filenames to try the three CV versions, then edit the local copies to build your own. Git ignores the local inputs and build output by default.
 
 | blueprint | cards | newspaper | scrapbook | plain |
 |---|---|---|---|---|
@@ -21,11 +21,11 @@ CV-studio/
   docs/
     approach.md             how the system works: principles, the bank, recipes, designs, build, tailoring
   bank/                     the workspace: everything that is content
-    bank.yaml               achievements, figures, profiles, headlines, skills, open gaps
-    recipes/*.yaml          one file per CV version: which entries, which voice and design
-    jobs/*.md               the job descriptions the three versions were written for (fictional)
-    assets/                 portrait placeholder and open-licence fonts, each with its licence
-    out/                    default build output (not committed); the live site builds into artifacts/cvs instead
+    bank.yaml.example       achievements, figures, profiles, headlines, skills, open gaps
+    recipes/*.yaml.example  one recipe per CV version: which entries, which voice and design
+    jobs/*.md.example       fictional job descriptions the versions were written for
+    assets/                 avatar.jpg.example and open-licence fonts, each with its licence
+    out/                    local build output (ignored by Git)
   tools/cv-tailor/          the build tool, also usable as a Claude or omp skill
     SKILL.md                workflows: tailor to a job, add evidence, mine sources, review against postings; rules
     scripts/build_cv.py     bank + recipe → HTML (all designs, with a switcher) → fit check → PDF; `serve` runs the live site
@@ -34,20 +34,31 @@ CV-studio/
     references/             recipe schema, role archetypes with figure sets, and screening.md: what each role family wants proven
   tools/cv-design/          the skill for making your own design: SKILL.md (the loop, the interview, the gates), references/, and scripts
                             new_design.py (scaffold), preview.py (build one design and take pictures), palette.py (colours that go with a paper colour)
-  artifacts/cvs/            the site and the PDFs: a folder per version and design
+  artifacts/cvs/            the published fictional demo site and PDFs
 ```
 
 ## Quick start
+
+From the project root, copy the examples to the filenames the build expects. This leaves existing local files alone.
+
+```bash
+for example in bank/*.example bank/{recipes,jobs,assets}/*.example; do
+  local_file=${example%.example}
+  if [ ! -e "$local_file" ] && [ ! -L "$local_file" ]; then
+    cp "$example" "$local_file"
+  fi
+done
+```
 
 ```bash
 pip install pyyaml fonttools brotli playwright
 playwright install chromium
 
-# from the project root
+# From the project root, after copying the examples
 python3 tools/cv-tailor/scripts/build_cv.py lint --workspace bank
-python3 tools/cv-tailor/scripts/build_cv.py serve --workspace bank --out artifacts/cvs           # live site: http://localhost:8765/
-python3 tools/cv-tailor/scripts/build_cv.py all --workspace bank --out artifacts/cvs --pdf-all   # one build of every version
-python3 tools/cv-tailor/scripts/build_cv.py cv bank/recipes/default.yaml --workspace bank --out artifacts/cvs --pdf-all
+python3 tools/cv-tailor/scripts/build_cv.py serve --workspace bank                        # live site: http://localhost:8765/
+python3 tools/cv-tailor/scripts/build_cv.py all --workspace bank --pdf-all                # build every version once
+python3 tools/cv-tailor/scripts/build_cv.py cv bank/recipes/default.yaml --workspace bank --pdf-all
 python3 tools/cv-tailor/scripts/build_cv.py rank --workspace bank --jd bank/jobs/tidewater-commerce-senior-pm-growth-platform.md
 python3 tools/cv-tailor/scripts/build_cv.py order --workspace bank bank/recipes/default.yaml     # each job's bullets in print order, with their ratings
 ```
@@ -55,11 +66,11 @@ python3 tools/cv-tailor/scripts/build_cv.py order --workspace bank bank/recipes/
 `serve` builds every version with its PDFs, serves the output folder, and rebuilds when the bank, a recipe, an asset or the tool changes. Open pages reload on their own and show the error when a build fails. Without `--out`, output lands in `bank/out/`.
 
 ```
-artifacts/cvs/
+bank/out/
   index.html                              every version, how each design fits, links to the PDFs
   achievement-bank/index.html             the bank as a browsable table
   <version>/index.html                    the version with a design switcher and Save as PDF
-  <version>/<design>/Morgan-Vale-CV.pdf   design: blueprint, cards, newspaper or plain
+  <version>/<design>/Morgan-Vale-CV.pdf    one PDF per version and design
 ```
 
 Every PDF carries the same file name, so a file you send never names the employer or the variant; the folder tells you which one it is.
@@ -101,7 +112,9 @@ Every design keeps every word as real text in the PDF. Upload the plain design t
 
 ## Your own bank
 
-Keep the structure and replace the content: `bank/bank.yaml` (the header comment documents every field), `bank/recipes/`, `bank/jobs/`, and the portrait at `bank/assets/avatar.jpg` (drop the file to build without a photo). Optional `bank/assets/icons/linkedin.svg` and `github.svg` replace the generic contact glyphs. Run `lint` after every change.
+Edit `bank/bank.yaml`, replace the sample recipes in `bank/recipes/` and postings in `bank/jobs/`, and replace `bank/assets/avatar.jpg` or remove it to build without a photo. Optional `bank/assets/icons/linkedin.svg` and `github.svg` replace the generic contact glyphs. Run `lint` after editing.
+
+Git ignores those local inputs, including new recipes and postings, and the default output in `bank/out/`. Keep personal data out of `.example` files, and do not point a personal build at `artifacts/cvs/`: it is the tracked demo. To refresh the demo, use a fresh checkout with only the examples copied in and run `build_cv.py all --workspace bank --out artifacts/cvs --pdf-all`.
 
 To use the tools as skills elsewhere, copy `tools/cv-tailor/` and `tools/cv-design/` into the skills folder of your agent.
 

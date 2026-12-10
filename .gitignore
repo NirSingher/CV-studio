@@ -1,4 +1,17 @@
-bank/out/
+# Track fictional workspace inputs and shared fonts, not local CV data or output.
+/bank/*
+!/bank/*.example
+!/bank/recipes/
+!/bank/jobs/
+!/bank/assets/
+/bank/recipes/*
+!/bank/recipes/*.example
+/bank/jobs/*
+!/bank/jobs/*.example
+/bank/assets/*
+!/bank/assets/*.example
+!/bank/assets/fonts/
+
 __pycache__/
 *.pyc
 .DS_Store

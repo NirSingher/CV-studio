@@ -1,6 +1,6 @@
 # CV studio: instructions for agents
 
-This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in several designs (blueprint, cards, newspaper, scrapbook, plain, and any you add). Nothing a recruiter sees is written by hand. The data in `bank/` is a fictional example (Morgan Vale, invented employers and numbers); the tool is meant to be used with a real bank in its place.
+This repository builds a CV from an achievement bank. One bank holds every fact; a recipe per version selects from it; a build tool renders each version in several designs. The tracked `.example` files in `bank/` are fictional. Follow the README's Quick start to copy them to local filenames. Keep real data in the ignored local files.
 
 ## Where things are
 
@@ -12,7 +12,7 @@ This repository builds a CV from an achievement bank. One bank holds every fact;
 | `bank/assets/` | Fonts, the optional portrait, optional contact icons. |
 | `tools/cv-tailor/` | The `cv-tailor` skill: `SKILL.md`, `references/`, the build tool `scripts/build_cv.py`, CSS in `assets/`, designs of your own in `designs/`. |
 | `tools/cv-design/` | The `cv-design` skill: make or restyle a design by iterating over design features and the feel the person wants. `SKILL.md`, `references/`, and the scripts `new_design.py`, `preview.py`, `palette.py`. |
-| `artifacts/cvs/` | Generated site and PDFs, committed. `<recipe>/<design>/<First>-<Last>-CV.pdf`. Never edit by hand. |
+| `artifacts/cvs/` | Tracked fictional demo site and PDFs. Never build personal CVs here or edit the files by hand. |
 | `docs/approach.md` | How the system works and why. |
 
 The skills are linked at `.omp/skills/` and `.claude/skills/`, so they load as `cv-tailor` and `cv-design` in both tools.
@@ -40,8 +40,8 @@ Python needs PyYAML, fontTools, Brotli and Playwright. With `uv`:
 ```
 alias cv='uv run -q --with pyyaml --with fonttools --with brotli --with playwright==1.65.2 python tools/cv-tailor/scripts/build_cv.py'
 cv lint  --workspace bank
-cv serve --workspace bank --out artifacts/cvs --port 8765     # live site, rebuilds on every change
-cv all   --workspace bank --out artifacts/cvs --pdf-all       # one full build
+cv serve --workspace bank --port 8765                       # live site, rebuilds on every change
+cv all   --workspace bank --pdf-all                         # one full build into bank/out/
 cv rank  --workspace bank --jd bank/jobs/<file>.md
 cv order --workspace bank [bank/recipes/<file>.yaml]          # each job's bullets in print order, with their ratings
 ```
@@ -61,5 +61,5 @@ Chromium for Playwright is installed once with `uv run --with playwright==1.65.2
 ## Before you finish
 
 - `lint` passes, and each version you touched fits its own design (the build prints the page counts; exit code 2 means overflow).
-- `artifacts/cvs/` is rebuilt and committed together with the bank, recipe and job description that produced it.
+- For demo changes only, rebuild `artifacts/cvs/` from a workspace containing only the fictional inputs. Commit the rebuilt demo with the changed `.example` files. Keep personal builds in `bank/out/`.
 - A gap you closed is removed from `gaps` in the bank; a new one is added.

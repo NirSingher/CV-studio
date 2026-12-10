@@ -5,7 +5,7 @@ description: Tailor a CV to a specific job from an achievement bank. Read the po
 
 # CV tailor
 
-This skill is an engine; the candidate's data lives in a **workspace** folder. In this repository that is `bank/`, which holds a fictional example (Morgan Vale, invented employers and numbers). To use the tool for a real CV, replace the contents of `bank/` with your own bank, recipes, jobs and assets and keep the structure.
+This skill is an engine; the candidate's data lives in a **workspace** folder. In CV studio, follow the README's Quick start to copy the fictional `.example` files to local filenames in `bank/`. Replace the local copies with your own data to build a real CV. Git ignores local inputs and `bank/out/`.
 
 ```
 bank/
@@ -13,12 +13,12 @@ bank/
   recipes/*.yaml       one recipe per CV version (which entries, in which voice, in which design)
   jobs/*.md            job descriptions: the ones versions were tailored to and the ones collected for reviews
   assets/              fonts, avatar.jpg (optional photo), icons/ (optional linkedin.svg and github.svg to replace the generic glyphs)
-  out/                 default output folder (not committed); pass --out to build elsewhere, as this repository does with artifacts/cvs
+  out/                 default local output folder (ignored in CV studio)
 ```
 
 Find the workspace by looking for `bank.yaml` (ask once if there are several).
 
-From the project root: `python3 tools/cv-tailor/scripts/build_cv.py <cmd> --workspace bank [--out artifacts/cvs]`.
+From the project root: `python3 tools/cv-tailor/scripts/build_cv.py <cmd> --workspace bank`. In CV studio, only build the fictional demo into the tracked `artifacts/cvs/`.
 
 Output is one folder per version, and every PDF has the same file name: `<out>/<recipe>/index.html` (the page with the design switcher) and `<out>/<recipe>/<design>/<First>-<Last>-CV.pdf`, where design is `blueprint`, `cards`, `newspaper`, `scrapbook`, `plain` or one of your own (see the `cv-design` skill). The folder says which version it is; the file a recruiter receives never does. Everything under the output folder is generated: change the bank, a recipe or the tool, never the output.
 
@@ -57,7 +57,7 @@ Read `references/screening.md` before choosing entries. It holds what each role 
 7. **Build and fix the fit.** Keep `serve` running while editing, or run `cv … --pdf-all`. Two pages by default; one page, plain, for consulting and for forward deployed. If the recipe's design overflows, drop the lowest-rated items first, never the top-three evidence; then hide a scope or context line; then shorten wording; then use `sections: [additional]` or `[languages]`. A design that does not fit stays out of the switcher, which is fine unless it is the recipe's design.
 8. **Report**: the fit read with each hard filter; the coverage table (requirement, entry ids or **GAP**); which file to send where (`plain` to any application portal, another design to a person); and anything the application form asks for beyond the CV (a profile URL, a note, a project description).
 9. **Ask for what is missing.** At most five questions in one batch. Tie each to the CV line it would change and say what changes with the answer. The candidate often has no access to dashboards from past employers: a figure they would state in an interview is enough, with "about" where it is approximate. Do not put placeholders on the CV while waiting.
-10. When the candidate answers, run Workflow B, rebuild, show what changed, and commit the job description, the recipe, the bank and the rebuilt output together.
+10. When the candidate answers, run Workflow B, rebuild, and show what changed. Keep real data and output local in the public CV studio repository; commit only fictional `.example` inputs and their demo output.
 
 ## Workflow B: add or update evidence
 
